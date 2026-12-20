@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muzaffer Sarıarslan | Yazılım Geliştirici Portföyü</title>
+  <meta name="description" content="Bilgisayar Mühendisliği 4. sınıf öğrencisi Muzaffer Sarıarslan. Backend, mobil ve yapay zeka entegrasyonlu sistemler geliştiren yazılım geliştirici.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="wordmark" href="#top" aria-label="Muzaffer Sarıarslan ana sayfa">Muzaffer Sarıarslan</a>
+      <nav aria-label="Ana menü">
+        <ul class="nav-links">
+          <li><a href="#projeler">Projeler</a></li>
+          <li><a href="#yetenekler">Araçlar</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Backend, mobil ve yapay zeka</h1>
+          <p class="lead">Bilgisayar Mühendisliği 4. sınıf öğrencisi; 2027 bahar dönemi stajı arıyor.</p>
+          <div class="hero-actions">
+            <a class="btn btn--ink" href="#iletisim">İletişime geç</a>
+            <a class="btn" href="#projeler">Projeleri incele</a>
+          </div>
+        </div>
+
+        <aside class="hero-index" aria-label="Öne çıkan projeler dizini">
+          <div class="hero-index__head">Seçilmiş projeler dizini</div>
+          <ol class="index-list">
+            <li>
+              <a class="index-row" href="#projeler" data-select-tab="bistai">
+                <span class="index-row__num">01</span>
+                <span class="index-row__body">
+                  <span class="index-row__title">BISTAI</span>
+                  <span class="index-row__desc">Borsa İstanbul verileri ve yapay zeka Android uygulaması</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="index-row" href="#projeler" data-select-tab="burner-key">
+                <span class="index-row__num">02</span>
+                <span class="index-row__body">
+                  <span class="index-row__title">Burner-Key</span>
+                  <span class="index-row__desc">Geçici ve bütçe limitli LLM API reverse proxy geçidi</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="index-row" href="#projeler" data-select-tab="smart-fleet">
+                <span class="index-row__num">03</span>
+                <span class="index-row__body">
+                  <span class="index-row__title">Smart Fleet Dashboard</span>
+                  <span class="index-row__desc">Genetik algoritmalarla kurye rota optimizasyon paneli</span>
+                </span>
+              </a>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-rule" id="profil" aria-labelledby="profil-title">
+      <div class="container">
+        <div class="head-split">
+          <h2 class="head-split__title" id="profil-title">Profil</h2>
+          <p class="head-split__lead">Kod yazmaya ortaokulda HTML ve C ile başladım. Bugün temiz mimarili, ölçeklenebilir sistemler geliştiriyorum.</p>
+        </div>
+
+        <div class="cells bento">
+          <div class="bento-cell bento-cell--lead">
+            <span class="bento-label">Eğitim</span>
+            <div class="bento-value bento-value--huge">4.</div>
+            <span class="bento-label">Bilgisayar Mühendisliği sınıfı</span>
+          </div>
+
+          <div class="bento-cell bento-cell--wide">
+            <span class="bento-label">Hedeflenen staj</span>
+            <div class="bento-value">2027 Bahar</div>
+          </div>
+
+          <div class="bento-cell bento-cell--half-a">
+            <span class="bento-label">Başlangıç</span>
+            <div class="bento-value bento-value--md">HTML ve C</div>
+          </div>
+
+          <div class="bento-cell bento-cell--half-b bento-cell--ink">
+            <span class="bento-label">Odak alanı</span>
+            <div class="bento-value bento-value--md">Sistem mimarisi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-rule" id="projeler" aria-labelledby="projeler-title">
+      <div class="container">
+        <div class="head-split">
+          <h2 class="head-split__title" id="projeler-title">Projeler</h2>
+          <p class="head-split__lead">Gerçek bir problemi çözen backend, mobil ve optimizasyon çalışmaları.</p>
+        </div>
+
+        <div class="cells case-tabs" role="tablist" aria-label="Proje detayları">
+          <button class="case-tab" type="button" role="tab" id="tab-bistai" aria-selected="true" aria-controls="panel-bistai" data-tab="bistai">
+            <span class="case-tab__num">01</span>
+            <span>BISTAI</span>
+          </button>
+          <button class="case-tab" type="button" role="tab" id="tab-burner-key" aria-selected="false" aria-controls="panel-burner-key" data-tab="burner-key" tabindex="-1">
+            <span class="case-tab__num">02</span>
+            <span>Burner-Key</span>
+          </button>
+          <button class="case-tab" type="button" role="tab" id="tab-smart-fleet" aria-selected="false" aria-controls="panel-smart-fleet" data-tab="smart-fleet" tabindex="-1">
+            <span class="case-tab__num">03</span>
+            <span>Smart Fleet Dashboard</span>
+          </button>
+        </div>
+
+        <article class="case-panel" role="tabpanel" id="panel-bistai" aria-labelledby="tab-bistai">
+          <div class="case-panel__main">
+            <h3 class="case-panel__title">BISTAI</h3>
+            <p class="case-panel__summary">Borsa İstanbul verilerini yapay zeka ile birleştiren Android uygulaması.</p>
+            <p class="case-panel__detail">Mobil tarafta sade ve okunabilir veri akışı, arka planda ise analiz entegrasyonu odaklı bir mimari kuruldu.</p>
+          </div>
+          <div class="case-panel__meta">
+            <dl class="meta-list">
+              <div>
+                <dt>Tür</dt>
+                <dd>Mobil uygulama ve yapay zeka entegrasyonu</dd>
+              </div>
+              <div>
+                <dt>Alan</dt>
+                <dd>Borsa İstanbul veri analizi</dd>
+              </div>
+              <div>
+                <dt>Platform</dt>
+                <dd>Android</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="case-panel" role="tabpanel" id="panel-burner-key" aria-labelledby="tab-burner-key" hidden>
+          <div class="case-panel__main">
+            <h3 class="case-panel__title">Burner-Key</h3>
+            <p class="case-panel__summary">Geçici ve bütçe limitli LLM API anahtarları üreten reverse proxy geçidi.</p>
+            <p class="case-panel__detail">Ana API anahtarlarını paylaşmadan ekiplerin veya test ortamlarının kontrollü token tüketmesini sağlamak için tasarlandı.</p>
+          </div>
+          <div class="case-panel__meta">
+            <dl class="meta-list">
+              <div>
+                <dt>Tür</dt>
+                <dd>Reverse proxy ağ geçidi</dd>
+              </div>
+              <div>
+                <dt>İşlev</dt>
+                <dd>Geçici anahtar ve bütçe sınırı</dd>
+              </div>
+              <div>
+                <dt>Alan</dt>
+                <dd>Backend ve LLM altyapısı</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="case-panel" role="tabpanel" id="panel-smart-fleet" aria-labelledby="tab-smart-fleet" hidden>
+          <div class="case-panel__main">
+            <h3 class="case-panel__title">Smart Fleet Dashboard</h3>
+            <p class="case-panel__summary">Genetik algoritmalarla kurye rota optimizasyonu yapan web paneli.</p>
+            <p class="case-panel__detail">Teslimat noktaları arasında en verimli rotaları üretip operasyonu takip edilebilir bir arayüzde sunar.</p>
+          </div>
+          <div class="case-panel__meta">
+            <dl class="meta-list">
+              <div>
+                <dt>Tür</dt>
+                <dd>Web tabanlı yönetim paneli</dd>
+              </div>
+              <div>
+                <dt>Yöntem</dt>
+                <dd>Genetik algoritma optimizasyonu</dd>
+              </div>
+              <div>
+                <dt>Alan</dt>
+                <dd>Kurye ve filo planlama</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="band--ink" aria-label="Mühendislik yaklaşımı">
+      <div class="container">
+        <p class="statement-text">Sadece çalışan değil, temiz ve ölçeklenebilir ürünler.</p>
+        <p class="statement-sub">Backend servislerden mobil arayüzlere kadar gerçek problemi çözmeye odaklı yazılım mühendisliği.</p>
+      </div>
+    </section>
+
+    <section class="section section--roomy" id="yetenekler" aria-labelledby="yetenekler-title">
+      <div class="container">
+        <div class="head-split">
+          <h2 class="head-split__title" id="yetenekler-title">Araçlar</h2>
+          <p class="head-split__lead">Aktif olarak geliştirme yaptığım diller ve ekosistemler.</p>
+        </div>
+
+        <ol class="stack-table">
+          <li class="stack-row">
+            <h3 class="stack-row__name">Python ve FastAPI</h3>
+            <p class="stack-row__desc">API geliştirme, reverse proxy servisleri ve yapay zeka entegrasyonları.</p>
+          </li>
+          <li class="stack-row">
+            <h3 class="stack-row__name">Kotlin ve Jetpack Compose</h3>
+            <p class="stack-row__desc">Veri odaklı ve modern Android uygulama geliştirme.</p>
+          </li>
+          <li class="stack-row">
+            <h3 class="stack-row__name">C# ve .NET</h3>
+            <p class="stack-row__desc">Yapılandırılmış backend servisleri ve kurumsal mimari temelleri.</p>
+          </li>
+          <li class="stack-row">
+            <h3 class="stack-row__name">React ve TypeScript</h3>
+            <p class="stack-row__desc">Tip güvenli kontrol panelleri ve web arayüzleri.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-rule" id="yasam" aria-labelledby="yasam-title">
+      <div class="container life-split">
+        <div class="life-copy">
+          <h2 id="yasam-title">Kodun dışında</h2>
+          <p>Disiplini düzenli antrenmanlarla, zihnimi ise okuma ve müzikle dengeliyorum.</p>
+          <dl class="life-list">
+            <div>
+              <dt>Ağırlık antrenmanı</dt>
+              <dd>Düzenli çalışma disiplini ve süreklilik.</dd>
+            </div>
+            <div>
+              <dt>Felsefe ve edebiyat</dt>
+              <dd>Felsefe metinleri ve klasik eserler okuyorum.</dd>
+            </div>
+            <div>
+              <dt>DJ miksajı</dt>
+              <dd>Boş zamanlarda müzik ve geçiş teknikleri üzerine çalışıyorum.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="photo-frame">
+          <div class="photo-slot" data-slot="dj-booth" data-alt="Karanlık kabinde dijital mikser üzerinde çalışan eller">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Behringer_X32_Digital_Mixer_in_operation_-_angled_%282017-07-21_17.23.52_%40pxhere_174508%29.jpg/1280px-Behringer_X32_Digital_Mixer_in_operation_-_angled_%282017-07-21_17.23.52_%40pxhere_174508%29.jpg"
+              srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Behringer_X32_Digital_Mixer_in_operation_-_angled_%282017-07-21_17.23.52_%40pxhere_174508%29.jpg/960px-Behringer_X32_Digital_Mixer_in_operation_-_angled_%282017-07-21_17.23.52_%40pxhere_174508%29.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Behringer_X32_Digital_Mixer_in_operation_-_angled_%282017-07-21_17.23.52_%40pxhere_174508%29.jpg/1280px-Behringer_X32_Digital_Mixer_in_operation_-_angled_%282017-07-21_17.23.52_%40pxhere_174508%29.jpg 1280w"
+              sizes="(max-width: 60rem) 100vw, 50vw"
+              width="5760"
+              height="3840"
+              alt="Karanlık kabinde dijital mikser üzerinde çalışan eller"
+              style="object-position: 40% 60%"
+              loading="lazy">
+          </div>
+          <figcaption class="photo-caption">Boş zamanlarda DJ miksajı ve ses düzenleme çalışmaları.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-rule" id="iletisim" aria-labelledby="iletisim-title">
+      <div class="container">
+        <div class="head-split">
+          <h2 class="head-split__title" id="iletisim-title">İletişim</h2>
+          <p class="head-split__lead">2027 bahar dönemi stajı, yeni fikirler veya iş birlikleri için ulaşabilirsiniz.</p>
+        </div>
+
+        <div class="cells contact-grid">
+          <div class="contact-cell contact-cell--ink">
+            <span class="contact-cell__label">GitHub</span>
+            <a class="contact-cell__value" href="https://github.com/mlio-n" target="_blank" rel="noopener noreferrer">github.com/mlio-n</a>
+          </div>
+
+          <div class="contact-cell">
+            <span class="contact-cell__label">Staj durumu</span>
+            <span class="contact-cell__value">2027 bahar dönemine açık</span>
+          </div>
+
+          <div class="contact-cell">
+            <span class="contact-cell__label">E-posta</span>
+            <span class="contact-cell__value"><span class="fill" data-fill="email">E-posta eklenecek</span></span>
+          </div>
+
+          <div class="contact-cell">
+            <span class="contact-cell__label">LinkedIn</span>
+            <span class="contact-cell__value"><span class="fill" data-fill="linkedin">LinkedIn eklenecek</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-wordmark">Muzaffer Sarıarslan</div>
+      <div class="footer-row">
+        <ul class="footer-links">
+          <li><a href="#projeler">Projeler</a></li>
+          <li><a href="#yetenekler">Araçlar</a></li>
+          <li><a href="#yasam">Kodun dışında</a></li>
+          <li><a href="https://github.com/mlio-n" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+        <span>muzaffer.me</span>
+      </div>
+      <p class="footer-credit">Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Behringer_X32_Digital_Mixer_in_operation_-_angled_(2017-07-21_17.23.52_@pxhere_174508).jpg">Unknown author</a> (CC0, Wikimedia Commons).</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(key, focusTab) {
+        tabs.forEach((tab) => {
+          const isMatch = tab.dataset.tab === key;
+          tab.setAttribute('aria-selected', String(isMatch));
+          tab.tabIndex = isMatch ? 0 : -1;
+          if (isMatch && focusTab) tab.focus();
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.id !== 'panel-' + key;
+        });
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activateTab(tab.dataset.tab, false));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const next = e.key === 'ArrowRight' ? (index + 1) % tabs.length : (index - 1 + tabs.length) % tabs.length;
+            activateTab(tabs[next].dataset.tab, true);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-select-tab]').forEach((link) => {
+        link.addEventListener('click', () => activateTab(link.dataset.selectTab, false));
+      });
+    })();
+
+    window.hallmarkSlots = (m) => {
+      for (const [k, v] of Object.entries(m)) {
+        const s = document.querySelector(`[data-slot="${k}"]`);
+        if (!s) continue;
+        const im = new Image();
+        im.src = typeof v === 'string' ? v : v.src;
+        im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || '';
+        s.querySelectorAll(':scope > img').forEach((o) => o.remove());
+        s.prepend(im);
+      }
+    };
+    document.querySelectorAll('[data-slot] img').forEach((i) => {
+      if (i.complete && !i.naturalWidth) i.remove();
+      else i.addEventListener('error', () => i.remove(), { once: true });
+    });
+  </script>
+</body>
+</html>
