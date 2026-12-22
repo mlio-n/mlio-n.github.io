@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="MS Monogram - Split Frame">
+  <g fill="currentColor">
+    <!-- Outer 8px structural frame -->
+    <path fill-rule="evenodd" d="M0,0 H100 V100 H0 Z M8,8 V92 H92 V8 Z"/>
+    <!-- Heavy rectilinear M locked inside frame -->
+    <path d="M12,12 H52 V88 H44 V22 H36 V56 H28 V22 H20 V88 H12 Z"/>
+    <!-- Heavy rectilinear S locked inside frame -->
+    <path d="M58,12 H88 V24 H70 V44 H88 V88 H58 V76 H76 V56 H58 Z"/>
+  </g>
+</svg>

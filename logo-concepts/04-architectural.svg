@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="MS Monogram - Architectural">
+  <g fill="currentColor">
+    <!-- Asymmetric brutalist M colonnade (0..58) -->
+    <rect x="0" y="0" width="58" height="18"/>
+    <rect x="0" y="0" width="14" height="100"/>
+    <rect x="24" y="0" width="10" height="62"/>
+    <rect x="44" y="0" width="14" height="100"/>
+    <!-- Cantilevered brutalist S tower (66..100) -->
+    <path d="M66,0 H100 V16 H80 V42 H100 V100 H66 V84 H86 V58 H66 Z"/>
+  </g>
+</svg>

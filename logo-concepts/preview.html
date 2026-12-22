@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MS Monogram Konseptleri — Önizleme</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px;
+      background: #f5f5f3;
+      color: #000000;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    header {
+      border-bottom: 3px solid #000000;
+      padding-bottom: 16px;
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0;
+      font-size: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      border: 3px solid #000000;
+      background: #ffffff;
+    }
+    .card-head {
+      padding: 14px 18px;
+      background: #000000;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .card-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .card-head code {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+    .surface {
+      padding: 20px;
+      border-top: 3px solid #000000;
+    }
+    .surface--light {
+      background: #ffffff;
+      color: #000000;
+    }
+    .surface--dark {
+      background: #0a0a0a;
+      color: #ffffff;
+    }
+    .surface-label {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      opacity: 0.7;
+    }
+    .sizes {
+      display: flex;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .sample {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .sample span {
+      font-size: 11px;
+      font-family: ui-monospace, monospace;
+      opacity: 0.75;
+    }
+    .sample svg {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MS Brutalist Monogram — 4 Konsept</h1>
+    <p class="sub">viewBox="0 0 100 100" · #000000 / #FFFFFF · 256px / 64px / 32px / 16px</p>
+  </header>
+
+  <main class="grid" id="concepts"></main>
+
+  <script>
+    const concepts = [
+      {
+        title: '01 · Monolith',
+        file: '01-monolith.svg',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M0,0 H100 V100 H0 Z M10,14 H22 L30,44 L38,14 H50 V86 H40 V38 L33,64 H27 L20,38 V86 H10 Z M58,14 H90 V26 H70 V44 H90 V86 H58 V74 H78 V56 H58 Z"/></svg>`
+      },
+      {
+        title: '02 · Grid Matrix',
+        file: '02-grid-matrix.svg',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="currentColor"><rect x="2" y="2" width="12" height="12"/><rect x="30" y="2" width="12" height="12"/><rect x="2" y="16" width="12" height="12"/><rect x="16" y="16" width="12" height="12"/><rect x="30" y="16" width="12" height="12"/><rect x="2" y="30" width="12" height="12"/><rect x="16" y="30" width="12" height="12"/><rect x="30" y="30" width="12" height="12"/><rect x="2" y="44" width="12" height="12"/><rect x="30" y="44" width="12" height="12"/><rect x="2" y="58" width="12" height="12"/><rect x="30" y="58" width="12" height="12"/><rect x="2" y="72" width="12" height="12"/><rect x="30" y="72" width="12" height="12"/><rect x="2" y="86" width="12" height="12"/><rect x="30" y="86" width="12" height="12"/><rect x="58" y="2" width="12" height="12"/><rect x="72" y="2" width="12" height="12"/><rect x="86" y="2" width="12" height="12"/><rect x="58" y="16" width="12" height="12"/><rect x="58" y="30" width="12" height="12"/><rect x="58" y="44" width="12" height="12"/><rect x="72" y="44" width="12" height="12"/><rect x="86" y="44" width="12" height="12"/><rect x="86" y="58" width="12" height="12"/><rect x="86" y="72" width="12" height="12"/><rect x="58" y="86" width="12" height="12"/><rect x="72" y="86" width="12" height="12"/><rect x="86" y="86" width="12" height="12"/></g></svg>`
+      },
+      {
+        title: '03 · Split Frame',
+        file: '03-split-frame.svg',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="currentColor"><path fill-rule="evenodd" d="M0,0 H100 V100 H0 Z M8,8 V92 H92 V8 Z"/><path d="M12,12 H52 V88 H44 V22 H36 V56 H28 V22 H20 V88 H12 Z"/><path d="M58,12 H88 V24 H70 V44 H88 V88 H58 V76 H76 V56 H58 Z"/></g></svg>`
+      },
+      {
+        title: '04 · Architectural',
+        file: '04-architectural.svg',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="currentColor"><rect x="0" y="0" width="58" height="18"/><rect x="0" y="0" width="14" height="100"/><rect x="24" y="0" width="10" height="62"/><rect x="44" y="0" width="14" height="100"/><path d="M66,0 H100 V16 H80 V42 H100 V100 H66 V84 H86 V58 H66 Z"/></g></svg>`
+      }
+    ];
+
+    const sizes = [256, 64, 32, 16];
+    const root = document.getElementById('concepts');
+
+    function renderSizes(svgMarkup) {
+      return sizes.map((sz) => {
+        const sized = svgMarkup.replace('<svg ', `<svg width="${sz}" height="${sz}" `);
+        return `<div class="sample">${sized}<span>${sz}px</span></div>`;
+      }).join('');
+    }
+
+    root.innerHTML = concepts.map((c) => `
+      <article class="card">
+        <div class="card-head">
+          <h2>${c.title}</h2>
+          <code>${c.file}</code>
+        </div>
+        <div class="surface surface--light">
+          <div class="surface-label">Açık zemin (#FFFFFF)</div>
+          <div class="sizes">${renderSizes(c.svg)}</div>
+        </div>
+        <div class="surface surface--dark">
+          <div class="surface-label">Koyu zemin (#0A0A0A)</div>
+          <div class="sizes">${renderSizes(c.svg)}</div>
+        </div>
+      </article>
+    `).join('');
+  </script>
+</body>
+</html>
