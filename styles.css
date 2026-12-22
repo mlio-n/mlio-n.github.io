@@ -148,10 +148,14 @@ label {
 }
 
 .scroll-meter {
-  position: relative;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-1 * var(--rule-bar));
   height: var(--rule-bar);
-  background: var(--color-paper-2);
+  background: transparent;
   overflow: hidden;
+  pointer-events: none;
 }
 
 .scroll-meter__bar {
