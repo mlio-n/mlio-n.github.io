@@ -2,14 +2,14 @@
  * hero: Stage · nav: masthead · footer: mast · imagery: one duotone documentary photograph, product sample in burner-key-live · signature: architectural 3px shared-rule ledger with live Burner-Key reverse proxy state inspector
  * axes: light/grotesk-heavy/chromatic-yellow · posture: committed · contrast: pass · fold: pass · finish-review: subagent · 7 findings · 7 resolved · gap: none · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: S, generic section heads replaced with Muzaffer's concrete engineering nouns and real build artifacts */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=20261222");
+@import url("./base.css?v=20261222");
 
 /* Skip link */
 .skip {
   position: absolute;
   left: var(--space-md);
-  top: calc(-1 * var(--space-3xl));
+  top: calc(-1 * var(--space-4xl));
   z-index: var(--z-toast);
   padding: var(--space-xs) var(--space-md);
   background: var(--color-ink);
@@ -180,9 +180,10 @@ pre {
   align-items: center;
   padding-inline: var(--space-md);
   border-left: var(--rule-bar) solid var(--color-rule);
-  background: var(--color-paper-2);
-  color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
   font-size: var(--text-sm);
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -433,8 +434,8 @@ pre {
 
 .case-lead-slot[data-slot] {
   grid-column: 8 / 13;
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-paper);
+  color: var(--color-ink);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -548,7 +549,8 @@ pre {
   margin: 0;
   padding: 0;
   border: 0;
-  border-bottom: var(--rule-hair) solid var(--color-paper-3);
+  border-bottom: var(--rule-bar) solid var(--color-rule);
+  background: var(--color-paper);
 }
 
 .proxy-radio {
@@ -571,9 +573,9 @@ pre {
   width: 100%;
   min-height: 44px;
   padding: var(--space-xs) var(--space-sm);
-  border-right: var(--rule-hair) solid var(--color-paper-3);
-  background: var(--color-ink-2);
-  color: var(--color-paper);
+  border-right: var(--rule-bar) solid var(--color-rule);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-display);
   font-size: var(--text-sm);
   font-weight: 700;
@@ -585,18 +587,18 @@ pre {
 }
 
 .proxy-radio label:hover {
-  background: var(--color-paper);
-  color: var(--color-ink);
-}
-
-.proxy-radio input:checked + label {
   background: var(--color-accent);
   color: var(--color-accent-ink);
 }
 
+.proxy-radio input:checked + label {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
 .proxy-radio input:focus-visible + label {
   outline: 2px solid var(--color-focus);
-  outline-offset: -2px;
+  outline-offset: -3px;
 }
 
 .proxy-screen {
@@ -606,6 +608,8 @@ pre {
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-md);
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
 .proxy-trace {
@@ -910,8 +914,25 @@ pre {
 
 /* Responsive collapse */
 @media (max-width: 68rem) {
+  .mast-nav {
+    flex-wrap: wrap;
+  }
+
   .mast-status {
-    display: none;
+    border-left: 0;
+    border-top: var(--rule-bar) solid var(--color-rule);
+    padding-block: var(--space-xs);
+    padding-inline: var(--gutter);
+    width: 100%;
+    order: 3;
+  }
+
+  .mast-right {
+    display: contents;
+  }
+
+  .mast-right nav {
+    margin-left: auto;
   }
 }
 
