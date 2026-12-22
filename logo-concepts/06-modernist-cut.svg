@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="MS Monogram - Modernist Squircle">
+  <defs>
+    <mask id="ms-squircle-cut">
+      <rect x="0" y="0" width="100" height="100" fill="#ffffff"/>
+      <!-- Clean geometric M -->
+      <path fill="#000000" d="M16,74 V26 H26.5 L36,47 L45.5,26 H56 V74 H47 V41.5 L38.8,59 H33.2 L25,41.5 V74 Z"/>
+      <!-- Clean smooth geometric S -->
+      <path fill="none" stroke="#000000" stroke-width="9.5" stroke-linecap="round" d="M82,35 C82,27 72,25 66.5,29 C61.5,32.5 62,43 69,46 L76.5,49.5 C83.5,52.8 84,65 77.5,69.5 C71,74 62,71.5 61.5,63.5"/>
+    </mask>
+  </defs>
+  <rect x="2" y="2" width="96" height="96" rx="24" fill="currentColor" mask="url(#ms-squircle-cut)"/>
+</svg>

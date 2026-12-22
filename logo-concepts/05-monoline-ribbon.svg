@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="MS Monogram - Monoline Ribbon">
+  <g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Continuous geometric M -->
+    <path d="M12,78 V24 L31,56 L50,24 V78"/>
+    <!-- Smooth geometric S sharing optical rhythm -->
+    <path d="M87,32 C87,22 76,20 68,24 C60,28 60,41 68,45 L79,51 C88,55 88,71 79,76 C70,81 59,78 58,68"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="MS Monogram - Editorial Serif">
+  <g fill="currentColor">
+    <!-- High-contrast sculpted M -->
+    <path d="M6,82 V78 H12 V22 H6 V18 H24 L36,56 L48,18 H64 V22 H58 V78 H64 V82 H44 V78 H49 V30 L37,68 H33 L20,30 V78 H25 V82 Z"/>
+    <!-- Sculpted editorial S with high stroke contrast -->
+    <path d="M77,17 C85,17 91,20 93,24 L90,33 C87,26 82,23 76,23 C71,23 68,26 68,31 C68,36 72,39 79,42 C88,46 94,52 94,63 C94,75 85,83 74,83 C66,83 60,80 57,76 L60,66 C63,73 68,77 75,77 C81,77 85,73 85,67 C85,61 81,57 74,54 C65,50 60,44 60,34 C60,23 67,17 77,17 Z"/>
+  </g>
+</svg>
