@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="MS Monogram - Diagonal Blades">
+  <g fill="currentColor">
+    <!-- Parallel angular blades: left crown forms M, right stepped ribbon forms S -->
+    <polygon points="8,88 8,12 22,12 22,88"/>
+    <polygon points="22,12 36,12 52,44 38,44"/>
+    <polygon points="38,44 52,44 68,12 54,12"/>
+    <polygon points="54,12 92,12 92,26 54,26"/>
+    <polygon points="44,50 92,50 92,62 44,62"/>
+    <polygon points="78,50 92,50 92,88 78,88"/>
+    <polygon points="44,76 92,76 92,88 44,88"/>
+  </g>
+</svg>

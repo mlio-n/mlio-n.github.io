@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="MS Monogram - Stacked Emblem">
+  <g fill="currentColor">
+    <!-- Upper abstract crown (M) -->
+    <polygon points="10,48 10,8 24,8 50,28 76,8 90,8 90,48 76,48 76,25 50,45 24,25 24,48"/>
+    <!-- Lower geometric wave (S) -->
+    <path d="M10,56 H90 V65 H24 V71 H90 V92 H10 V83 H76 V77 H10 Z"/>
+  </g>
+</svg>
