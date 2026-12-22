@@ -2,10 +2,11 @@
 
 Muzaffer Sarıarslan kişisel portföy sitesi. GitHub Pages üzerinden `muzaffer.me` alan adında yayınlanır.
 
-## Dosyalar
+## Mimari ve Dosyalar
 
-- `index.html` — Ana sayfa ve etkileşimli proje sekmeleri
-- `styles.css` — Brutalist yerleşim ve bileşen stilleri
-- `tokens.css` — Renk, tipografi ve boşluk değişkenleri
-- `base.css` — Temel sıfırlama, erişilebilirlik ve duotone fotoğraf katmanı
+- `index.html` — İsviçre/brutalist ızgara tabanlı tek sayfa portföy ve etkileşimli `Burner-Key` geçit durumu simülatörü
+- `styles.css` — 3px paylaşımlı çizgi sistemi, sıfır yuvarlatma ve duyarlı yerleşim kuralları
+- `tokens.css` — OKLCH renk paleti, tipografi (`Libre Franklin` + `JetBrains Mono`) ve boşluk ölçeği
+- `base.css` — Erişilebilirlik tabanı ve duotone fotoğraf katmanı
+- `assets/` — Yerel optimize edilmiş duotone görsel varlıkları
 - `CNAME` — Özel alan adı tanımı (`muzaffer.me`)

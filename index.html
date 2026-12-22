@@ -3,301 +3,337 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Muzaffer Sarıarslan | Yazılım Geliştirici Portföyü</title>
+  <title>Muzaffer Sarıarslan | Yazılım Geliştirici</title>
   <meta name="description" content="Bilgisayar Mühendisliği 4. sınıf öğrencisi Muzaffer Sarıarslan. Backend, mobil ve yapay zeka entegrasyonlu sistemler geliştiren yazılım geliştirici.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Libre+Franklin:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body id="top">
+  <a class="skip" href="#main">İçeriğe geç</a>
+
   <header class="site-header">
-    <div class="container nav-bar">
+    <div class="container mast-nav">
       <a class="wordmark" href="#top" aria-label="Muzaffer Sarıarslan ana sayfa">Muzaffer Sarıarslan</a>
-      <nav aria-label="Ana menü">
-        <ul class="nav-links">
-          <li><a href="#projeler">Projeler</a></li>
-          <li><a href="#yetenekler">Araçlar</a></li>
-          <li><a href="#iletisim">İletişim</a></li>
-        </ul>
-      </nav>
+      <div class="mast-right">
+        <span class="mast-status">2027 bahar stajına açık</span>
+        <nav aria-label="Ana menü">
+          <ul class="nav-links">
+            <li><a href="#projeler">Projeler</a></li>
+            <li><a href="#yasam">Yaşam</a></li>
+            <li><a href="#mimari">Ekosistem</a></li>
+            <li><a href="#iletisim">İletişim</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1 id="hero-title">Backend, mobil ve yapay zeka</h1>
-          <p class="lead">Bilgisayar Mühendisliği 4. sınıf öğrencisi; 2027 bahar dönemi stajı arıyor.</p>
-          <div class="hero-actions">
-            <a class="btn btn--ink" href="#iletisim">İletişime geç</a>
-            <a class="btn" href="#projeler">Projeleri incele</a>
-          </div>
-        </div>
-
-        <aside class="hero-index" aria-label="Öne çıkan projeler dizini">
-          <div class="hero-index__head">Seçilmiş projeler dizini</div>
-          <ol class="index-list">
-            <li>
-              <a class="index-row" href="#projeler" data-select-tab="bistai">
-                <span class="index-row__num">01</span>
-                <span class="index-row__body">
-                  <span class="index-row__title">BISTAI</span>
-                  <span class="index-row__desc">Borsa İstanbul verileri ve yapay zeka Android uygulaması</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="index-row" href="#projeler" data-select-tab="burner-key">
-                <span class="index-row__num">02</span>
-                <span class="index-row__body">
-                  <span class="index-row__title">Burner-Key</span>
-                  <span class="index-row__desc">Geçici ve bütçe limitli LLM API reverse proxy geçidi</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="index-row" href="#projeler" data-select-tab="smart-fleet">
-                <span class="index-row__num">03</span>
-                <span class="index-row__body">
-                  <span class="index-row__title">Smart Fleet Dashboard</span>
-                  <span class="index-row__desc">Genetik algoritmalarla kurye rota optimizasyon paneli</span>
-                </span>
-              </a>
-            </li>
-          </ol>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section section-rule" id="profil" aria-labelledby="profil-title">
+  <main id="main">
+    <section class="hero-wrap" aria-labelledby="hero-title">
       <div class="container">
-        <div class="head-split">
-          <h2 class="head-split__title" id="profil-title">Profil</h2>
-          <p class="head-split__lead">Kod yazmaya ortaokulda HTML ve C ile başladım. Bugün temiz mimarili, ölçeklenebilir sistemler geliştiriyorum.</p>
-        </div>
-
-        <div class="cells bento">
-          <div class="bento-cell bento-cell--lead">
-            <span class="bento-label">Eğitim</span>
-            <div class="bento-value bento-value--huge">4.</div>
-            <span class="bento-label">Bilgisayar Mühendisliği sınıfı</span>
+        <div class="sheet hero-sheet">
+          <div class="hero-main">
+            <h1 id="hero-title">Vekil geçitler, mobil ve yapay zeka</h1>
+            <div class="hero-bottom">
+              <p class="hero-lead">Backend, mobil ve <mark>yapay zeka sistemleri</mark> geliştiren Bilgisayar Mühendisliği 4. sınıf öğrencisi.</p>
+              <div class="hero-actions">
+                <a class="btn btn--ink" href="#projeler">Projeleri incele</a>
+                <a class="btn" href="#iletisim">İletişime geç</a>
+              </div>
+            </div>
           </div>
 
-          <div class="bento-cell bento-cell--wide">
-            <span class="bento-label">Hedeflenen staj</span>
-            <div class="bento-value">2027 Bahar</div>
-          </div>
-
-          <div class="bento-cell bento-cell--half-a">
-            <span class="bento-label">Başlangıç</span>
-            <div class="bento-value bento-value--md">HTML ve C</div>
-          </div>
-
-          <div class="bento-cell bento-cell--half-b bento-cell--ink">
-            <span class="bento-label">Odak alanı</span>
-            <div class="bento-value bento-value--md">Sistem mimarisi</div>
-          </div>
+          <aside class="hero-directory" aria-label="Proje dizini">
+            <div class="directory-plate">
+              <div class="directory-name">Açık kaynak sistemler</div>
+              <div class="directory-role">Dört güncel mühendislik projesi</div>
+            </div>
+            <ol class="directory-list">
+              <li>
+                <a class="directory-link" href="#case-burner">
+                  <span class="directory-item">
+                    <span class="directory-title">Burner-Key</span>
+                    <span class="directory-meta">Bütçe limitli LLM reverse proxy geçidi</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="directory-link" href="#case-bistai">
+                  <span class="directory-item">
+                    <span class="directory-title">BISTAI ve Paper Trading API</span>
+                    <span class="directory-meta">Android terminali ve .NET 10 muhasebe servisi</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="directory-link" href="#case-fleet">
+                  <span class="directory-item">
+                    <span class="directory-title">Smart Fleet Dashboard</span>
+                    <span class="directory-meta">Genetik algoritma ile kurye rota optimizasyonu</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="directory-link" href="#case-turtle">
+                  <span class="directory-item">
+                    <span class="directory-title">TurtleFace-ID</span>
+                    <span class="directory-meta">Siamese Network ve FAISS görüntü tanıma</span>
+                  </span>
+                </a>
+              </li>
+            </ol>
+          </aside>
         </div>
       </div>
     </section>
 
-    <section class="section section-rule" id="projeler" aria-labelledby="projeler-title">
+    <section class="section-work" id="projeler" aria-labelledby="projeler-title">
       <div class="container">
-        <div class="head-split">
-          <h2 class="head-split__title" id="projeler-title">Projeler</h2>
-          <p class="head-split__lead">Gerçek bir problemi çözen backend, mobil ve optimizasyon çalışmaları.</p>
+        <div class="ledger-bar">
+          <h2 id="projeler-title">Dört açık kaynak sistem</h2>
+          <a href="https://github.com/mlio-n" target="_blank" rel="noopener noreferrer">github.com/mlio-n</a>
         </div>
 
-        <div class="cells case-tabs" role="tablist" aria-label="Proje detayları">
-          <button class="case-tab" type="button" role="tab" id="tab-bistai" aria-selected="true" aria-controls="panel-bistai" data-tab="bistai">
-            <span class="case-tab__num">01</span>
-            <span>BISTAI</span>
-          </button>
-          <button class="case-tab" type="button" role="tab" id="tab-burner-key" aria-selected="false" aria-controls="panel-burner-key" data-tab="burner-key" tabindex="-1">
-            <span class="case-tab__num">02</span>
-            <span>Burner-Key</span>
-          </button>
-          <button class="case-tab" type="button" role="tab" id="tab-smart-fleet" aria-selected="false" aria-controls="panel-smart-fleet" data-tab="smart-fleet" tabindex="-1">
-            <span class="case-tab__num">03</span>
-            <span>Smart Fleet Dashboard</span>
-          </button>
-        </div>
-
-        <article class="case-panel" role="tabpanel" id="panel-bistai" aria-labelledby="tab-bistai">
-          <div class="case-panel__main">
-            <h3 class="case-panel__title">BISTAI</h3>
-            <p class="case-panel__summary">Borsa İstanbul verilerini yapay zeka ile birleştiren Android uygulaması.</p>
-            <p class="case-panel__detail">Mobil tarafta sade ve okunabilir veri akışı, arka planda ise analiz entegrasyonu odaklı bir mimari kuruldu.</p>
-          </div>
-          <div class="case-panel__meta">
-            <dl class="meta-list">
-              <div>
-                <dt>Tür</dt>
-                <dd>Mobil uygulama ve yapay zeka entegrasyonu</dd>
-              </div>
-              <div>
-                <dt>Alan</dt>
-                <dd>Borsa İstanbul veri analizi</dd>
-              </div>
-              <div>
-                <dt>Platform</dt>
-                <dd>Android</dd>
-              </div>
-            </dl>
-          </div>
-        </article>
-
-        <article class="case-panel" role="tabpanel" id="panel-burner-key" aria-labelledby="tab-burner-key" hidden>
-          <div class="case-panel__main">
-            <h3 class="case-panel__title">Burner-Key</h3>
-            <p class="case-panel__summary">Geçici ve bütçe limitli LLM API anahtarları üreten reverse proxy geçidi.</p>
-            <p class="case-panel__detail">Ana API anahtarlarını paylaşmadan ekiplerin veya test ortamlarının kontrollü token tüketmesini sağlamak için tasarlandı.</p>
-          </div>
-          <div class="case-panel__meta">
-            <dl class="meta-list">
-              <div>
-                <dt>Tür</dt>
-                <dd>Reverse proxy ağ geçidi</dd>
-              </div>
-              <div>
-                <dt>İşlev</dt>
-                <dd>Geçici anahtar ve bütçe sınırı</dd>
-              </div>
-              <div>
-                <dt>Alan</dt>
-                <dd>Backend ve LLM altyapısı</dd>
-              </div>
-            </dl>
-          </div>
-        </article>
-
-        <article class="case-panel" role="tabpanel" id="panel-smart-fleet" aria-labelledby="tab-smart-fleet" hidden>
-          <div class="case-panel__main">
-            <h3 class="case-panel__title">Smart Fleet Dashboard</h3>
-            <p class="case-panel__summary">Genetik algoritmalarla kurye rota optimizasyonu yapan web paneli.</p>
-            <p class="case-panel__detail">Teslimat noktaları arasında en verimli rotaları üretip operasyonu takip edilebilir bir arayüzde sunar.</p>
-          </div>
-          <div class="case-panel__meta">
-            <dl class="meta-list">
-              <div>
-                <dt>Tür</dt>
-                <dd>Web tabanlı yönetim paneli</dd>
-              </div>
-              <div>
-                <dt>Yöntem</dt>
-                <dd>Genetik algoritma optimizasyonu</dd>
-              </div>
-              <div>
-                <dt>Alan</dt>
-                <dd>Kurye ve filo planlama</dd>
-              </div>
-            </dl>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="band--ink" aria-label="Mühendislik yaklaşımı">
-      <div class="container">
-        <p class="statement-text">Sadece çalışan değil, temiz ve ölçeklenebilir ürünler.</p>
-        <p class="statement-sub">Backend servislerden mobil arayüzlere kadar gerçek problemi çözmeye odaklı yazılım mühendisliği.</p>
-      </div>
-    </section>
-
-    <section class="section section--roomy" id="yetenekler" aria-labelledby="yetenekler-title">
-      <div class="container">
-        <div class="head-split">
-          <h2 class="head-split__title" id="yetenekler-title">Araçlar</h2>
-          <p class="head-split__lead">Aktif olarak geliştirme yaptığım diller ve ekosistemler.</p>
-        </div>
-
-        <ol class="stack-table">
-          <li class="stack-row">
-            <h3 class="stack-row__name">Python ve FastAPI</h3>
-            <p class="stack-row__desc">API geliştirme, reverse proxy servisleri ve yapay zeka entegrasyonları.</p>
-          </li>
-          <li class="stack-row">
-            <h3 class="stack-row__name">Kotlin ve Jetpack Compose</h3>
-            <p class="stack-row__desc">Veri odaklı ve modern Android uygulama geliştirme.</p>
-          </li>
-          <li class="stack-row">
-            <h3 class="stack-row__name">C# ve .NET</h3>
-            <p class="stack-row__desc">Yapılandırılmış backend servisleri ve kurumsal mimari temelleri.</p>
-          </li>
-          <li class="stack-row">
-            <h3 class="stack-row__name">React ve TypeScript</h3>
-            <p class="stack-row__desc">Tip güvenli kontrol panelleri ve web arayüzleri.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section section-rule" id="yasam" aria-labelledby="yasam-title">
-      <div class="container life-split">
-        <div class="life-copy">
-          <h2 id="yasam-title">Kodun dışında</h2>
-          <p>Disiplini düzenli antrenmanlarla, zihnimi ise okuma ve müzikle dengeliyorum.</p>
-          <dl class="life-list">
+        <div class="sheet ledger-grid">
+          <article class="case-lead-copy" id="case-burner">
             <div>
+              <h3 class="case-title">Burner-Key</h3>
+              <p class="case-summary">Gerçek LLM anahtarlarını paylaşmadan bütçe, süre ve istek limitli geçici anahtarlar üreten tek süreçli reverse proxy.</p>
+              <p class="case-notes">SQLite WAL atomik rezervasyonlarıyla yarış durumlarını önler; SSE akışı sırasında Kill Switch tetiklendiğinde bağlantıyı anında keser.</p>
+            </div>
+            <div class="case-foot">
+              <ul class="tag-row" aria-label="Burner-Key teknolojileri">
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>SQLite WAL</li>
+                <li>SSE Proxy</li>
+              </ul>
+              <div class="repo-links">
+                <a href="https://github.com/mlio-n/Burner-Key" target="_blank" rel="noopener noreferrer">GitHub deposu</a>
+              </div>
+            </div>
+          </article>
+
+          <div class="case-lead-slot" data-slot="burner-key-live" data-kind="product" data-alt="Burner-Key reverse proxy kontrol paneli ekran görüntüsü">
+            <div>
+              <div class="proxy-head">
+                <span>Burner-Key geçit durumu</span>
+                <span id="proxy-badge">HTTP 200</span>
+              </div>
+              <fieldset class="proxy-modes">
+                <legend class="visually-hidden">Geçit senaryoları</legend>
+                <span class="proxy-radio">
+                  <input type="radio" name="proxy-mode" id="pm-ok" value="ok" checked>
+                  <label for="pm-ok">Akış aktif</label>
+                </span>
+                <span class="proxy-radio">
+                  <input type="radio" name="proxy-mode" id="pm-cap" value="cap">
+                  <label for="pm-cap">Bütçe sınırı</label>
+                </span>
+                <span class="proxy-radio">
+                  <input type="radio" name="proxy-mode" id="pm-kill" value="kill">
+                  <label for="pm-kill">Kill switch</label>
+                </span>
+              </fieldset>
+            </div>
+
+            <div class="proxy-screen">
+              <pre class="proxy-trace" id="proxy-trace"><code>POST /v1/chat/completions
+Authorization: Bearer brk_live_7c91a4
+SQLite WAL: BEGIN IMMEDIATE -> $0.04 ayrıldı
+SSE akışı: açık (OpenRouter / Gemini)</code></pre>
+
+              <dl class="proxy-meters">
+                <div class="proxy-meter">
+                  <dt>Harcanan</dt>
+                  <dd id="proxy-spent">$1.42 / $5.00</dd>
+                </div>
+                <div class="proxy-meter">
+                  <dt>Süre</dt>
+                  <dd id="proxy-ttl">14 dk</dd>
+                </div>
+                <div class="proxy-meter">
+                  <dt>Durum</dt>
+                  <dd id="proxy-state">İletiliyor</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <article class="case-col-a" id="case-bistai">
+            <div>
+              <h3 class="case-title">BISTAI ve Paper Trading API</h3>
+              <p class="case-summary">Borsa İstanbul verilerini Gemini Flash analizleriyle birleştiren Android terminali ve çift kayıtlı muhasebe mikroservisi.</p>
+              <p class="case-notes">Jetpack Compose istemcisi hisse takibi ve sohbet sunar; .NET 10 ve PostgreSQL servisi idempotent uç noktalarla sanal TRY emirlerini işler.</p>
+            </div>
+            <div class="case-foot">
+              <ul class="tag-row" aria-label="BISTAI teknolojileri">
+                <li>Kotlin</li>
+                <li>Compose</li>
+                <li>.NET 10</li>
+                <li>PostgreSQL</li>
+              </ul>
+              <div class="repo-links">
+                <a href="https://github.com/mlio-n/BISTAI" target="_blank" rel="noopener noreferrer">Android</a>
+                <a href="https://github.com/mlio-n/bistai-paper-trading-api" target="_blank" rel="noopener noreferrer">Ledger API</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-col-b" id="case-fleet">
+            <div>
+              <h3 class="case-title">Smart Fleet Dashboard</h3>
+              <p class="case-summary">Yük bağımlı genetik algoritma ve OSRM yol ağları üzerinde çalışan kurye rota optimizasyonu paneli.</p>
+              <p class="case-notes">Nominatim ile adresleri çözümler, Shapely ile coğrafi anomalileri ayıklar ve OX1 ile 2-Opt operatörleriyle rotayı sıralar.</p>
+            </div>
+            <div class="case-foot">
+              <ul class="tag-row" aria-label="Smart Fleet teknolojileri">
+                <li>FastAPI</li>
+                <li>React</li>
+                <li>OX1 / 2-Opt</li>
+                <li>OSRM</li>
+              </ul>
+              <div class="repo-links">
+                <a href="https://github.com/mlio-n/smart-fleet-dashboard" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-strip" id="case-turtle">
+            <div>
+              <h3 class="case-title">TurtleFace-ID</h3>
+              <p class="case-notes">Deniz kaplumbağalarını pul desenlerinden Siamese Network ve FAISS ile tanıyan görüntü işleme hattı.</p>
+            </div>
+            <a class="btn" href="https://github.com/mlio-n/TurtleFace-ID" target="_blank" rel="noopener noreferrer">Projeyi aç</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band" aria-label="Mühendislik yaklaşımı ve mimari ilkeler">
+      <div class="container">
+        <p class="manifesto-head">Ortaokulda C ile başladı, bugün atomik ve ölçülebilir servisler kuruyor.</p>
+        <div class="origin-strip">
+          <div class="origin-item">
+            <span class="origin-figure">HTML ve C</span>
+            <span class="origin-caption">Ortaokulda başlayan ilk sistem temeli</span>
+          </div>
+          <div class="origin-item">
+            <span class="origin-figure">WAL ve ACID</span>
+            <span class="origin-caption">Atomik SQLite ve çift kayıtlı PostgreSQL defteri</span>
+          </div>
+          <div class="origin-item">
+            <span class="origin-figure">CVRP ve FAISS</span>
+            <span class="origin-caption">Genetik rota çözücüsü ve Siamese vektör arama</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-life" id="yasam" aria-labelledby="yasam-title">
+      <div class="container life-grid">
+        <figure class="photo-card">
+          <div class="photo-box" data-slot="dj-booth" data-alt="Karanlık kabinde dijital mikser üzerinde çalışan eller">
+            <img
+              src="./assets/behringer-x32-digital-mixer-in-operation-angled-2017-07-21-1-1920.jpg"
+              width="1920"
+              height="1280"
+              alt="Karanlık kabinde dijital mikser üzerinde çalışan eller"
+              style="object-position: 40% 60%">
+          </div>
+          <figcaption class="photo-note">Karanlık kabinde canlı mikser kontrolü ve frekans dengesi.</figcaption>
+        </figure>
+
+        <div class="life-text">
+          <h2 id="yasam-title">Antrenman, kitap ve mikser</h2>
+          <p class="life-lead">Yazılım temposunu üç sabit alışkanlıkla dengeliyorum.</p>
+          <dl class="ritual-list">
+            <div class="ritual-row">
               <dt>Ağırlık antrenmanı</dt>
-              <dd>Düzenli çalışma disiplini ve süreklilik.</dd>
+              <dd>Programlı serbest ağırlık ve kuvvet idmanları.</dd>
             </div>
-            <div>
-              <dt>Felsefe ve edebiyat</dt>
-              <dd>Felsefe metinleri ve klasik eserler okuyorum.</dd>
+            <div class="ritual-row">
+              <dt>Felsefe ve klasikler</dt>
+              <dd>Düşünce tarihi incelemeleri ve klasik romanlar.</dd>
             </div>
-            <div>
+            <div class="ritual-row">
               <dt>DJ miksajı</dt>
-              <dd>Boş zamanlarda müzik ve geçiş teknikleri üzerine çalışıyorum.</dd>
+              <dd>BPM eşleme, EQ geçişleri ve set kurgusu.</dd>
             </div>
           </dl>
         </div>
-
-        <figure class="photo-frame">
-          <div class="photo-slot" data-slot="dj-booth" data-alt="Karanlık kabinde dijital mikser üzerinde çalışan eller">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Behringer_X32_Digital_Mixer_in_operation_-_angled_%282017-07-21_17.23.52_%40pxhere_174508%29.jpg/1280px-Behringer_X32_Digital_Mixer_in_operation_-_angled_%282017-07-21_17.23.52_%40pxhere_174508%29.jpg"
-              srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Behringer_X32_Digital_Mixer_in_operation_-_angled_%282017-07-21_17.23.52_%40pxhere_174508%29.jpg/960px-Behringer_X32_Digital_Mixer_in_operation_-_angled_%282017-07-21_17.23.52_%40pxhere_174508%29.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Behringer_X32_Digital_Mixer_in_operation_-_angled_%282017-07-21_17.23.52_%40pxhere_174508%29.jpg/1280px-Behringer_X32_Digital_Mixer_in_operation_-_angled_%282017-07-21_17.23.52_%40pxhere_174508%29.jpg 1280w"
-              sizes="(max-width: 60rem) 100vw, 50vw"
-              width="5760"
-              height="3840"
-              alt="Karanlık kabinde dijital mikser üzerinde çalışan eller"
-              style="object-position: 40% 60%"
-              loading="lazy">
-          </div>
-          <figcaption class="photo-caption">Boş zamanlarda DJ miksajı ve ses düzenleme çalışmaları.</figcaption>
-        </figure>
       </div>
     </section>
 
-    <section class="section section-rule" id="iletisim" aria-labelledby="iletisim-title">
+    <section class="section-stack" id="mimari" aria-labelledby="mimari-title">
       <div class="container">
-        <div class="head-split">
-          <h2 class="head-split__title" id="iletisim-title">İletişim</h2>
-          <p class="head-split__lead">2027 bahar dönemi stajı, yeni fikirler veya iş birlikleri için ulaşabilirsiniz.</p>
+        <div class="sheet stack-layout">
+          <div class="stack-intro">
+            <h2 id="mimari-title">Üretimdeki dört yığın</h2>
+            <p>Projeleri taşıyan dil ve çerçeveler.</p>
+          </div>
+
+          <div class="stack-matrix">
+            <div class="stack-cell">
+              <h3>Python ve FastAPI</h3>
+              <p>Asenkron API geçitleri, SSE kontrolü, genetik çözücüler ve derin öğrenme servisleri.</p>
+            </div>
+            <div class="stack-cell">
+              <h3>Kotlin ve Compose</h3>
+              <p>Veri odaklı yerel Android uygulamaları ve LLM destekli mobil arayüzler.</p>
+            </div>
+            <div class="stack-cell">
+              <h3>C# ve .NET 10</h3>
+              <p>Katmanlı mimari, çift kayıtlı finansal muhasebe modelleri, EF Core ve PostgreSQL.</p>
+            </div>
+            <div class="stack-cell">
+              <h3>React ve TypeScript</h3>
+              <p>GIS anomali ekranları, operasyon panelleri ve tip güvenli istemci mimarileri.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-contact" id="iletisim" aria-labelledby="iletisim-title">
+      <div class="container">
+        <div class="dispatch-head">
+          <h2 id="iletisim-title">2027 bahar stajı ve iletişim</h2>
+          <p>Gerçek katkı sunabileceğim staj ve iş birlikleri için ulaşabilirsiniz.</p>
         </div>
 
-        <div class="cells contact-grid">
-          <div class="contact-cell contact-cell--ink">
-            <span class="contact-cell__label">GitHub</span>
-            <a class="contact-cell__value" href="https://github.com/mlio-n" target="_blank" rel="noopener noreferrer">github.com/mlio-n</a>
+        <div class="sheet dispatch-cells">
+          <div class="dispatch-cell">
+            <div>
+              <div class="dispatch-label">Doğrudan e-posta</div>
+              <div class="dispatch-value">muzaffersariarslan@gmail.com</div>
+            </div>
+            <div class="dispatch-actions">
+              <a class="btn btn--ink" href="mailto:muzaffersariarslan@gmail.com">E-posta gönder</a>
+              <button class="btn" type="button" id="copy-email" data-email="muzaffersariarslan@gmail.com">Kopyala</button>
+            </div>
           </div>
 
-          <div class="contact-cell">
-            <span class="contact-cell__label">Staj durumu</span>
-            <span class="contact-cell__value">2027 bahar dönemine açık</span>
+          <div class="dispatch-cell">
+            <div>
+              <div class="dispatch-label">Kod ve açık kaynak</div>
+              <div class="dispatch-value">github.com/mlio-n</div>
+            </div>
+            <div class="dispatch-actions">
+              <a class="btn" href="https://github.com/mlio-n" target="_blank" rel="noopener noreferrer">GitHub profilini aç</a>
+            </div>
           </div>
 
-          <div class="contact-cell">
-            <span class="contact-cell__label">E-posta</span>
-            <a class="contact-cell__value" href="mailto:muzaffersariarslan@gmail.com">muzaffersariarslan@gmail.com</a>
-          </div>
-
-          <div class="contact-cell">
-            <span class="contact-cell__label">LinkedIn</span>
-            <a class="contact-cell__value" href="https://www.linkedin.com/in/muzaffer-sariarslan/" target="_blank" rel="noopener noreferrer">linkedin.com/in/muzaffer-sariarslan</a>
+          <div class="dispatch-cell">
+            <div>
+              <div class="dispatch-label">Profesyonel ağ</div>
+              <div class="dispatch-value">in/muzaffer-sariarslan</div>
+            </div>
+            <div class="dispatch-actions">
+              <a class="btn" href="https://www.linkedin.com/in/muzaffer-sariarslan/" target="_blank" rel="noopener noreferrer">LinkedIn üzerinden yaz</a>
+            </div>
           </div>
         </div>
       </div>
@@ -306,53 +342,77 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-wordmark">Muzaffer Sarıarslan</div>
-      <div class="footer-row">
+      <div class="footer-mast">Muzaffer Sarıarslan</div>
+      <div class="footer-meta">
         <ul class="footer-links">
           <li><a href="#projeler">Projeler</a></li>
-          <li><a href="#yetenekler">Araçlar</a></li>
-          <li><a href="#yasam">Kodun dışında</a></li>
+          <li><a href="#yasam">Yaşam</a></li>
+          <li><a href="#mimari">Ekosistem</a></li>
           <li><a href="https://github.com/mlio-n" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/muzaffer-sariarslan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           <li><a href="mailto:muzaffersariarslan@gmail.com">E-posta</a></li>
         </ul>
         <span>muzaffer.me</span>
       </div>
-      <p class="footer-credit">Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Behringer_X32_Digital_Mixer_in_operation_-_angled_(2017-07-21_17.23.52_@pxhere_174508).jpg">Unknown author</a> (CC0, Wikimedia Commons).</p>
+      <p class="footer-credits" data-credits>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Behringer_X32_Digital_Mixer_in_operation_-_angled_(2017-07-21_17.23.52_@pxhere_174508).jpg">Unknown author</a> (CC0, Wikimedia Commons).</p>
     </div>
   </footer>
 
   <script>
     (function () {
-      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
-      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+      const states = {
+        ok: {
+          badge: 'HTTP 200',
+          trace: 'POST /v1/chat/completions\nAuthorization: Bearer brk_live_7c91a4\nSQLite WAL: BEGIN IMMEDIATE -> $0.04 ayrıldı\nSSE akışı: açık (OpenRouter / Gemini / Claude)',
+          spent: '$1.42 / $5.00',
+          ttl: '14 dk 20 sn',
+          state: 'İletiliyor'
+        },
+        cap: {
+          badge: 'HTTP 402',
+          trace: 'POST /v1/chat/completions\nAuthorization: Bearer brk_live_7c91a4\nSQLite WAL: limit kontrolü -> bütçe doldu\nHata: budget_exceeded (üst sağlayıcıya çıkılmadı)',
+          spent: '$5.00 / $5.00',
+          ttl: '09 dk 12 sn',
+          state: 'Reddedildi'
+        },
+        kill: {
+          badge: 'HTTP 403',
+          trace: 'POST /v1/chat/completions (stream: true)\nAuthorization: Bearer brk_live_7c91a4\nKill Switch sinyali algılandı -> aktif SSE kesildi\nHata: key_revoked (anında iptal)',
+          spent: '$2.18 / $5.00',
+          ttl: 'İptal edildi',
+          state: 'Durduruldu'
+        }
+      };
 
-      function activateTab(key, focusTab) {
-        tabs.forEach((tab) => {
-          const isMatch = tab.dataset.tab === key;
-          tab.setAttribute('aria-selected', String(isMatch));
-          tab.tabIndex = isMatch ? 0 : -1;
-          if (isMatch && focusTab) tab.focus();
+      const radios = Array.from(document.querySelectorAll('input[name="proxy-mode"]'));
+      const badge = document.getElementById('proxy-badge');
+      const trace = document.getElementById('proxy-trace');
+      const spent = document.getElementById('proxy-spent');
+      const ttl = document.getElementById('proxy-ttl');
+      const stateEl = document.getElementById('proxy-state');
+
+      radios.forEach((radio) => {
+        radio.addEventListener('change', () => {
+          if (!radio.checked) return;
+          const mode = states[radio.value];
+          if (!mode) return;
+          badge.textContent = mode.badge;
+          trace.textContent = mode.trace;
+          spent.textContent = mode.spent;
+          ttl.textContent = mode.ttl;
+          stateEl.textContent = mode.state;
         });
-        panels.forEach((panel) => {
-          panel.hidden = panel.id !== 'panel-' + key;
+      });
+
+      const copyBtn = document.getElementById('copy-email');
+      if (copyBtn && navigator.clipboard) {
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(copyBtn.dataset.email).then(() => {
+            copyBtn.textContent = 'Kopyalandı';
+            setTimeout(() => { copyBtn.textContent = 'Kopyala'; }, 1800);
+          }).catch(() => {});
         });
       }
-
-      tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => activateTab(tab.dataset.tab, false));
-        tab.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-            e.preventDefault();
-            const next = e.key === 'ArrowRight' ? (index + 1) % tabs.length : (index - 1 + tabs.length) % tabs.length;
-            activateTab(tabs[next].dataset.tab, true);
-          }
-        });
-      });
-
-      document.querySelectorAll('[data-select-tab]').forEach((link) => {
-        link.addEventListener('click', () => activateTab(link.dataset.selectTab, false));
-      });
     })();
 
     window.hallmarkSlots = (m) => {
