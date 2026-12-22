@@ -247,10 +247,9 @@ label {
   background: var(--color-accent);
   transform-origin: left center;
   transform: translateX(0) scaleX(0);
-  opacity: 0;
   pointer-events: none;
   z-index: 0;
-  transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+  transition: transform var(--dur-short) var(--ease-out);
 }
 
 .nav-links a {
@@ -270,10 +269,6 @@ label {
 
 .nav-links a[aria-current="location"] {
   color: var(--color-accent-ink);
-}
-
-html:not(.js) .nav-links a[aria-current="location"] {
-  background: var(--color-accent);
 }
 
 /* Section rhythm: varied gaps and surface ladder */
