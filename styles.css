@@ -704,6 +704,7 @@ pre {
 
 .stack-intro h2 {
   color: var(--color-paper);
+  font-size: clamp(1.75rem, 2.1vw + 0.5rem, 2.75rem);
 }
 
 .stack-intro p {
