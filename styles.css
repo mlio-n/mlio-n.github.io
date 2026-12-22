@@ -190,8 +190,8 @@ label {
 }
 
 .brand-mark {
-  width: 24px;
-  height: 24px;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
 }
 
@@ -223,6 +223,7 @@ label {
 }
 
 .nav-links {
+  position: relative;
   display: flex;
   align-items: stretch;
   list-style: none;
@@ -230,9 +231,26 @@ label {
   padding: 0;
 }
 
-.nav-links li {
+.nav-links li:not(.nav-indicator) {
+  position: relative;
+  z-index: var(--z-base);
   display: flex;
   border-left: var(--rule-bar) solid var(--color-rule);
+}
+
+.nav-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--color-accent);
+  transform-origin: left center;
+  transform: translateX(0) scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
 }
 
 .nav-links a {
@@ -245,10 +263,17 @@ label {
   white-space: nowrap;
 }
 
-.nav-links a:hover,
-.nav-links a[aria-current="location"] {
+.nav-links a:hover {
   background: var(--color-accent);
   color: var(--color-accent-ink);
+}
+
+.nav-links a[aria-current="location"] {
+  color: var(--color-accent-ink);
+}
+
+html:not(.js) .nav-links a[aria-current="location"] {
+  background: var(--color-accent);
 }
 
 /* Section rhythm: varied gaps and surface ladder */
@@ -689,6 +714,10 @@ label {
   .scroll-meter {
     display: none;
   }
+
+  .nav-indicator {
+    transition: none;
+  }
 }
 
 .proxy-trace {
@@ -1093,6 +1122,11 @@ label {
     font-size: var(--text-md);
   }
 
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+
   .mast-status {
     padding-block: var(--space-2xs);
     font-size: var(--text-xs);
@@ -1102,11 +1136,11 @@ label {
     width: 100%;
   }
 
-  .nav-links li {
+  .nav-links li:not(.nav-indicator) {
     flex: 1;
   }
 
-  .nav-links li:first-child {
+  .nav-links li:nth-child(2) {
     border-left: 0;
   }
 

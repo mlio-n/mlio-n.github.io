@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Libre+Franklin:wght@400;700;900&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="./styles.css?v=20261222e">
+  <link rel="stylesheet" href="./styles.css?v=20261222f">
 </head>
 <body id="top">
   <a class="skip" href="#main">İçeriğe geç</a>
@@ -21,7 +21,7 @@
   <header class="site-header">
     <div class="container mast-nav">
       <a class="wordmark" href="#top" aria-label="Muzaffer Sarıarslan ana sayfa">
-        <svg class="brand-mark" width="24" height="24" viewBox="0 0 100 100" aria-hidden="true">
+        <svg class="brand-mark" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true">
           <g fill="currentColor">
             <polygon points="4,88 22,12 40,12 22,88"/>
             <polygon points="44,12 60,12 48,64 32,64"/>
@@ -33,7 +33,8 @@
       <div class="mast-right">
         <span class="mast-status">2027 bahar stajına açık</span>
         <nav aria-label="Ana menü">
-          <ul class="nav-links">
+          <ul class="nav-links" id="nav-links">
+            <li class="nav-indicator" id="nav-indicator" aria-hidden="true"></li>
             <li><a href="#projeler">Projeler</a></li>
             <li><a href="#yasam">Yaşam</a></li>
             <li><a href="#mimari">Ekosistem</a></li>
@@ -459,17 +460,46 @@ SSE akışı: açık (OpenRouter / Gemini)</code></pre>
         revealEls.forEach((el) => el.classList.add('is-in'));
       }
 
+      const navList = document.getElementById('nav-links');
+      const navIndicator = document.getElementById('nav-indicator');
       const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
       const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      let activeLink = null;
+
+      function syncIndicator(link) {
+        if (!navList || !navIndicator || !link) return;
+        const listRect = navList.getBoundingClientRect();
+        const linkRect = link.getBoundingClientRect();
+        const x = linkRect.left - listRect.left;
+        const w = linkRect.width;
+        navIndicator.style.transform = 'translateX(' + x.toFixed(2) + 'px) scaleX(' + w.toFixed(2) + ')';
+        navIndicator.style.opacity = '1';
+      }
+
+      function setActiveLink(link) {
+        if (!link) return;
+        activeLink = link;
+        navLinks.forEach((a) => {
+          if (a === link) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+        syncIndicator(link);
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => setActiveLink(link));
+      });
+
+      window.addEventListener('resize', () => {
+        if (activeLink) syncIndicator(activeLink);
+      }, { passive: true });
+
       if ('IntersectionObserver' in window && sections.length) {
         const navIo = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
-            const id = '#' + entry.target.id;
-            navLinks.forEach((a) => {
-              if (a.getAttribute('href') === id) a.setAttribute('aria-current', 'location');
-              else a.removeAttribute('aria-current');
-            });
+            const match = navLinks.find((a) => a.getAttribute('href') === '#' + entry.target.id);
+            if (match) setActiveLink(match);
           });
         }, { rootMargin: '-35% 0px -55% 0px' });
         sections.forEach((s) => navIo.observe(s));
