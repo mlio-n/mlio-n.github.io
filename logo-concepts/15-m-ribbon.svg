@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="M Monogram - Folded Ribbon">
+  <g fill="currentColor">
+    <!-- Left vertical stem + descending fold -->
+    <polygon points="8,88 8,12 26,12 50,52 50,76 26,38 26,88"/>
+    <!-- Right ascending fold + right vertical stem, separated by sharp negative slash -->
+    <polygon points="56,64 74,34 74,88 92,88 92,12 74,12 56,42"/>
+  </g>
+</svg>

@@ -115,18 +115,21 @@
 </head>
 <body>
   <header>
-    <h1>MS Monogram — 12 Konsept</h1>
+    <h1>MS &amp; M Monogram — 20 Konsept</h1>
     <p class="sub">viewBox="0 0 100 100" · #000000 / #FFFFFF · 256px / 64px / 32px / 16px</p>
   </header>
 
-  <h2 class="group-title">A · Brutalist (01–04)</h2>
+  <h2 class="group-title">A · Brutalist MS (01–04)</h2>
   <section class="grid" id="brutalist"></section>
 
-  <h2 class="group-title">B · Modern &amp; Zamansız (05–08)</h2>
+  <h2 class="group-title">B · Modern &amp; Zamansız MS (05–08)</h2>
   <section class="grid" id="modern"></section>
 
   <h2 class="group-title">C · Gizli / Optik MS (09–12)</h2>
   <section class="grid" id="hidden"></section>
+
+  <h2 class="group-title">D · Sadece M (13–20)</h2>
+  <section class="grid" id="monom"></section>
 
   <script>
     const brutalist = [
@@ -228,9 +231,53 @@
       }
     ];
 
+    const monom = [
+      {
+        title: '13 · M Monolith',
+        file: '13-m-monolith.svg',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M0,0 H100 V100 H0 Z M14,16 H32 L50,50 L68,16 H86 V84 H68 V46 L54,72 H46 L32,46 V84 H14 Z"/></svg>`
+      },
+      {
+        title: '14 · M Colonnade',
+        file: '14-m-colonade.svg',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="currentColor"><rect x="4" y="4" width="92" height="20"/><rect x="4" y="4" width="22" height="92"/><rect x="39" y="4" width="22" height="62"/><rect x="74" y="4" width="22" height="92"/></g></svg>`
+      },
+      {
+        title: '15 · M Folded Ribbon',
+        file: '15-m-ribbon.svg',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="currentColor"><polygon points="8,88 8,12 26,12 50,52 50,76 26,38 26,88"/><polygon points="56,64 74,34 74,88 92,88 92,12 74,12 56,42"/></g></svg>`
+      },
+      {
+        title: '16 · M Twin Peaks',
+        file: '16-m-negative-peaks.svg',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon fill="currentColor" points="4,92 4,8 28,8 50,48 72,8 96,8 96,92 72,92 72,48 50,86 28,48 28,92"/></svg>`
+      },
+      {
+        title: '17 · M 5x5 Matrix',
+        file: '17-m-grid-5x5.svg',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="currentColor"><rect x="2" y="2" width="16" height="16"/><rect x="82" y="2" width="16" height="16"/><rect x="2" y="22" width="16" height="16"/><rect x="22" y="22" width="16" height="16"/><rect x="62" y="22" width="16" height="16"/><rect x="82" y="22" width="16" height="16"/><rect x="2" y="42" width="16" height="16"/><rect x="42" y="42" width="16" height="16"/><rect x="82" y="42" width="16" height="16"/><rect x="2" y="62" width="16" height="16"/><rect x="82" y="62" width="16" height="16"/><rect x="2" y="82" width="16" height="16"/><rect x="82" y="82" width="16" height="16"/></g></svg>`
+      },
+      {
+        title: '18 · M Kinetic Blades',
+        file: '18-m-kinetic-slash.svg',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="currentColor"><polygon points="4,88 22,12 40,12 22,88"/><polygon points="44,12 60,12 48,64 32,64"/><polygon points="62,88 80,12 96,12 78,88"/></g></svg>`
+      },
+      {
+        title: '19 · M Editorial Serif',
+        file: '19-m-editorial-crown.svg',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="currentColor" d="M6,88 V82 H15 V18 H6 V12 H31 L50,60 L69,12 H94 V18 H85 V82 H94 V88 H65 V82 H73 V28 L52,80 H46 L25,28 V82 H33 V88 Z"/></svg>`
+      },
+      {
+        title: '20 · M Stealth Keystone',
+        file: '20-m-stealth-frame.svg',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="currentColor"><path d="M6,92 V8 H36 V26 H24 V92 Z"/><path d="M94,92 V8 H64 V26 H76 V92 Z"/><polygon points="36,8 64,8 50,58"/></g></svg>`
+      }
+    ];
+
     renderGroup('brutalist', brutalist);
     renderGroup('modern', modern);
     renderGroup('hidden', hidden);
+    renderGroup('monom', monom);
   </script>
 </body>
 </html>

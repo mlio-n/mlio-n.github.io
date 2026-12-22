@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="M Monogram - Stealth Keystone">
+  <g fill="currentColor">
+    <!-- Subtle architectural gate + floating central keystone forming hidden M -->
+    <path d="M6,92 V8 H36 V26 H24 V92 Z"/>
+    <path d="M94,92 V8 H64 V26 H76 V92 Z"/>
+    <polygon points="36,8 64,8 50,58"/>
+  </g>
+</svg>
