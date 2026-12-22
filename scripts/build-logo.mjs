@@ -20,6 +20,12 @@ const makeSvg = (fill) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
 fs.writeFileSync(path.join(distDir, 'ms-logo-dark.svg'), makeSvg('#000000'));
 fs.writeFileSync(path.join(distDir, 'ms-logo-light.svg'), makeSvg('#FFFFFF'));
 fs.writeFileSync(path.join(distDir, 'ms-logo-currentcolor.svg'), makeSvg('currentColor'));
+fs.writeFileSync(path.join(distDir, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Muzaffer Sarıarslan M Monogram">
+  <rect width="100" height="100" fill="#FFFFFF"/>
+  <g fill="#000000" transform="translate(12 12) scale(0.76)">${innerPolys}
+  </g>
+</svg>
+`);
 
 // Pack multiple PNG buffers into a standard multi-layer ICO container
 function packIco(pngBuffers) {
@@ -120,13 +126,13 @@ try {
   fs.writeFileSync(path.join(distDir, 'ms-logo-1024-light-bg.png'), await renderPng(1024, '#000000', '#FFFFFF', 0.12));
   fs.writeFileSync(path.join(distDir, 'ms-logo-1024-dark-bg.png'), await renderPng(1024, '#FFFFFF', '#000000', 0.12));
 
-  // Apple touch icon (180x180, crisp white on solid black)
-  fs.writeFileSync(path.join(distDir, 'apple-touch-icon.png'), await renderPng(180, '#FFFFFF', '#000000', 0.16));
+  // Apple touch icon (180x180, crisp black mark on solid white square)
+  fs.writeFileSync(path.join(distDir, 'apple-touch-icon.png'), await renderPng(180, '#000000', '#FFFFFF', 0.14));
 
-  // Multi-layer favicon.ico (16x16, 32x32, 48x48 — crisp white mark on solid black square for dark & light tabs)
+  // Multi-layer favicon.ico (16x16, 32x32, 48x48 — crisp black mark inside solid white square)
   const icoFrames = [];
   for (const sz of [16, 32, 48]) {
-    icoFrames.push({ size: sz, buf: await renderPng(sz, '#FFFFFF', '#000000', 0.12) });
+    icoFrames.push({ size: sz, buf: await renderPng(sz, '#000000', '#FFFFFF', 0.12) });
   }
   const icoBuf = packIco(icoFrames);
   fs.writeFileSync(path.join(distDir, 'favicon.ico'), icoBuf);
