@@ -358,10 +358,33 @@ label {
 }
 
 .directory-plate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
   padding: var(--space-lg);
   background: var(--color-ink);
   color: var(--color-paper);
   border-bottom: var(--rule-bar) solid var(--color-rule);
+}
+
+.plate-cv {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--space-md);
+  border: var(--rule-bar) solid var(--color-paper);
+  color: var(--color-paper);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.plate-cv:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 .directory-name {
@@ -941,6 +964,25 @@ label {
   font-size: var(--text-lead);
   color: var(--color-paper-3);
   line-height: 1.45;
+}
+
+.dispatch-head__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.btn--paper-on-ink {
+  background: transparent;
+  color: var(--color-paper);
+  border-color: var(--color-paper);
+}
+
+.btn--paper-on-ink:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 .dispatch-cells {
