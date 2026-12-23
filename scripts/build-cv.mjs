@@ -82,17 +82,34 @@ const cvHtml = `<!doctype html>
     font-weight: 600;
     color: #3f3e3a;
   }
-  .badge {
+  .head-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+  }
+  .site-cta {
     display: inline-block;
     background: #e8f020;
     color: #111110;
     font-weight: 900;
-    font-size: 8.2pt;
-    padding: 4px 8px;
-    border: 1.5px solid #111110;
+    font-size: 13pt;
+    line-height: 1;
+    padding: 8px 14px;
+    border: 2.5px solid #111110;
     text-transform: uppercase;
-    letter-spacing: 0.01em;
-    margin-bottom: 4px;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .badge {
+    display: inline-block;
+    background: #111110;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 7.8pt;
+    padding: 3px 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
   .contact-grid {
     display: flex;
@@ -244,12 +261,12 @@ const cvHtml = `<!doctype html>
             <span>Denizli, Türkiye</span>
             <span>+90 551 979 23 84</span>
             <span><a href="mailto:muzaffersariarslan@gmail.com">muzaffersariarslan@gmail.com</a></span>
-            <span><a href="https://muzaffer.me">muzaffer.me</a></span>
             <span><a href="https://github.com/mlio-n">github.com/mlio-n</a></span>
             <span><a href="https://www.linkedin.com/in/muzaffer-sariarslan/">linkedin.com/in/muzaffer-sariarslan</a></span>
           </div>
         </div>
-        <div style="text-align:right">
+        <div class="head-right">
+          <a class="site-cta" href="https://muzaffer.me">muzaffer.me</a>
           <div class="badge">2027 Bahar Stajına Açık</div>
         </div>
       </header>
@@ -267,7 +284,6 @@ const cvHtml = `<!doctype html>
           <span class="edu-title">Pamukkale Üniversitesi — Bilgisayar Mühendisliği (Lisans)</span>
           <span class="edu-meta">4. Sınıf · Beklenen Mezuniyet: 2027</span>
         </div>
-        <div class="edu-meta" style="margin-top:2px;">Genel Not Ortalaması (GNO): 2.66 / 4.00</div>
       </section>
 
       <section>
