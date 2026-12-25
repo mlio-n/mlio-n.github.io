@@ -9,7 +9,7 @@ const profDir = path.join(root, '.hallmark', 'og_build_prof_' + Date.now());
 fs.mkdirSync(profDir, { recursive: true });
 
 const ogHtml = `<!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;900&display=swap" rel="stylesheet">
@@ -67,17 +67,17 @@ const ogHtml = `<!doctype html>
   }
   h1 {
     margin: 0;
-    font-size: 76px;
+    font-size: 80px;
     font-weight: 900;
-    line-height: 1.04;
+    line-height: 1.03;
     letter-spacing: -0.03em;
     text-transform: uppercase;
   }
   .sub {
     margin: 22px 0 0;
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 700;
-    color: #3f3e3a;
+    color: #2f2e2b;
   }
   .sub mark {
     background: #e8f020;
@@ -129,11 +129,11 @@ const ogHtml = `<!doctype html>
         </svg>
         <span class="brand-name">Muzaffer Sarıarslan</span>
       </div>
-      <span class="status">2027 Bahar Stajı</span>
+      <span class="status">Spring 2027 Internship</span>
     </div>
     <div class="mid">
-      <h1>Proxy Sistemleri,<br>Mobil ve Yapay Zeka</h1>
-      <p class="sub">Temiz mimari ve <mark>ölçeklenebilir sistemler</mark> geliştiren Bilgisayar Mühendisliği öğrencisi.</p>
+      <h1>Proxy Systems,<br>Mobile &amp; AI</h1>
+      <p class="sub">CS senior building <mark>backend, mobile &amp; AI systems.</mark></p>
     </div>
     <div class="bottom">
       <div class="stack">
