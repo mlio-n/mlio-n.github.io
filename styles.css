@@ -1198,12 +1198,6 @@ label {
   font-weight: 700;
 }
 
-.footer-credits {
-  margin-top: var(--space-md);
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
 /* Prevent sticky hover on touch devices (iOS Safari) */
 @media (hover: none) {
   a:hover,
