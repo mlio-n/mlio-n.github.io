@@ -118,8 +118,8 @@ pre {
 
 .btn:hover,
 .btn:focus-visible {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
   transform: translate(calc(-4px + var(--mx, 0px)), calc(-4px + var(--my, 0px)));
   box-shadow: calc(4px - var(--mx, 0px) * 0.45) calc(4px - var(--my, 0px) * 0.45) 0 var(--color-rule);
 }
@@ -134,8 +134,8 @@ pre {
 }
 
 .btn:active {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
   transform: translate(0, 0);
   box-shadow: none;
 }
@@ -150,14 +150,6 @@ pre {
 .btn--ink {
   background: var(--color-ink);
   color: var(--color-paper);
-}
-
-.btn--ink:hover,
-.btn--ink:focus-visible {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
-  transform: translate(calc(-4px + var(--mx, 0px)), calc(-4px + var(--my, 0px)));
-  box-shadow: calc(4px - var(--mx, 0px) * 0.45) calc(4px - var(--my, 0px) * 0.45) 0 var(--color-rule);
 }
 
 .btn--ink:active {
