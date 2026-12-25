@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Libre+Franklin:wght@400;700;900&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="./styles.css?v=20261226f">
+  <link rel="stylesheet" href="./styles.css?v=20261226g">
   <script defer src="./gravity.js"></script>
 </head>
 <body id="top">
@@ -811,6 +811,27 @@ SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
       const langToggle = document.getElementById('lang-toggle');
       const metaDesc = document.querySelector('meta[name="description"]');
 
+      function setFlapLabel(el, nextText) {
+        if (!el) return;
+        let wrap = el.querySelector('.flap-wrap');
+        const text = (typeof nextText === 'string' ? nextText : (wrap ? wrap.firstChild.textContent : el.textContent)).trim();
+        if (!text) return;
+        if (!wrap) {
+          el.textContent = '';
+          wrap = document.createElement('span');
+          wrap.className = 'flap-wrap';
+          const a = document.createElement('span');
+          a.className = 'flap-a';
+          const b = document.createElement('span');
+          b.className = 'flap-b';
+          b.setAttribute('aria-hidden', 'true');
+          wrap.append(a, b);
+          el.appendChild(wrap);
+        }
+        wrap.firstChild.textContent = text;
+        wrap.lastChild.textContent = text;
+      }
+
       function applyLanguage(lang, persist) {
         const targetLang = dict[lang] ? lang : 'tr';
         const pack = dict[targetLang];
@@ -822,7 +843,10 @@ SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
 
         document.querySelectorAll('[data-i18n]').forEach((el) => {
           const val = getNested(pack, el.dataset.i18n);
-          if (typeof val === 'string') el.textContent = val;
+          if (typeof val === 'string') {
+            if (el.matches('.btn, .plate-cv')) setFlapLabel(el, val);
+            else el.textContent = val;
+          }
         });
 
         document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
@@ -920,11 +944,11 @@ SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
         copyBtn.addEventListener('click', () => {
           navigator.clipboard.writeText(copyBtn.dataset.email).then(() => {
             const pack = dict[currentLang] || dict.tr;
-            copyBtn.textContent = pack.contact.copied;
+            setFlapLabel(copyBtn, pack.contact.copied);
             trackEvent('copy_email', { lang: currentLang });
             setTimeout(() => {
               const latest = dict[currentLang] || dict.tr;
-              copyBtn.textContent = latest.contact.copy;
+              setFlapLabel(copyBtn, latest.contact.copy);
             }, 1800);
           }).catch(() => {});
         });
@@ -982,7 +1006,7 @@ SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
 
           submitBtn.disabled = true;
           submitBtn.setAttribute('aria-busy', 'true');
-          submitBtn.textContent = pack.sending;
+          setFlapLabel(submitBtn, pack.sending);
 
           try {
             const formData = new FormData(form);
@@ -1011,7 +1035,7 @@ SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
             const latest = (dict[currentLang] || dict.tr).contact;
             submitBtn.disabled = false;
             submitBtn.removeAttribute('aria-busy');
-            submitBtn.textContent = latest.submit;
+            setFlapLabel(submitBtn, latest.submit);
           }
         });
       }

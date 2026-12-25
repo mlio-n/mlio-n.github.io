@@ -9,6 +9,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* 3. Architectural 24px micro-dot print stock (pure SVG, zero gradients) */
+body {
+  background-color: var(--color-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='11' y='11' width='1.5' height='1.5' fill='%23111110' fill-opacity='0.14'/%3E%3C/svg%3E");
+}
+
 /* Skip link */
 .skip {
   position: absolute;
@@ -62,12 +68,69 @@ h3 {
   background: var(--color-accent);
   transform-origin: left center;
   transform: scaleX(1);
-  animation: mark-sweep 420ms var(--ease-out) both;
+  animation: mark-sweep 380ms var(--ease-out) 220ms both;
 }
 
 @keyframes mark-sweep {
   0% { transform: scaleX(0); }
   100% { transform: scaleX(1); }
+}
+
+/* 1. Opening Swiss print choreography (JS-scoped; instant if JS off or reduced motion) */
+.js .hero-main h1 {
+  animation: hero-print-in 380ms var(--ease-out) 20ms both;
+}
+
+.js .hero-lead {
+  animation: hero-rise 300ms var(--ease-out) 120ms both;
+}
+
+.js .hero-actions {
+  animation: hero-rise 280ms var(--ease-out) 220ms both;
+}
+
+.js .directory-list li {
+  animation: dir-slide-in 260ms var(--ease-out) both;
+}
+
+.js .directory-list li:nth-child(1) { animation-delay: 110ms; }
+.js .directory-list li:nth-child(2) { animation-delay: 165ms; }
+.js .directory-list li:nth-child(3) { animation-delay: 220ms; }
+.js .directory-list li:nth-child(4) { animation-delay: 275ms; }
+
+@keyframes hero-print-in {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dir-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 a {
@@ -127,6 +190,39 @@ pre {
 [data-mag="on"] {
   transition-duration: 65ms;
   transition-timing-function: linear;
+}
+
+/* 4b. Mechanical split-flap text roll on primary buttons */
+.flap-wrap {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.15;
+}
+
+.flap-a,
+.flap-b {
+  grid-area: 1 / 1;
+  display: inline-block;
+  transition: transform 180ms var(--ease-out);
+}
+
+.flap-b {
+  transform: translateY(120%);
+}
+
+.btn:hover .flap-a,
+.btn:focus-visible .flap-a,
+.plate-cv:hover .flap-a,
+.plate-cv:focus-visible .flap-a {
+  transform: translateY(-120%);
+}
+
+.btn:hover .flap-b,
+.btn:focus-visible .flap-b,
+.plate-cv:hover .flap-b,
+.plate-cv:focus-visible .flap-b {
+  transform: translateY(0);
 }
 
 .btn:active {
@@ -546,7 +642,15 @@ label {
   padding: var(--space-sm) var(--space-lg);
   text-decoration: none;
   color: var(--color-ink);
-  transition: transform 180ms var(--ease-out);
+  transition: transform 180ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+
+/* 4a. Focus contrast: dim non-active directory rows on hover/focus */
+@media (hover: hover) {
+  .directory-list:has(.directory-link:hover) .directory-link:not(:hover),
+  .directory-list:has(.directory-link:focus-visible) .directory-link:not(:focus-visible) {
+    opacity: 0.44;
+  }
 }
 
 .directory-link::before {
@@ -991,9 +1095,28 @@ label {
     scroll-behavior: auto;
   }
 
-  .hero-lead mark::before {
+  .hero-lead mark::before,
+  .js .hero-main h1,
+  .js .hero-lead,
+  .js .hero-actions,
+  .js .directory-list li {
     animation: none;
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+  }
+
+  .hero-lead mark::before {
     transform: scaleX(1);
+  }
+
+  .flap-b {
+    display: none;
+  }
+
+  .flap-a {
+    transform: none !important;
+    transition: none;
   }
 
   .js [data-reveal] {
@@ -1650,6 +1773,14 @@ html:has(.gravity[open]) { overflow: hidden; }
   .lang-toggle:hover {
     background: transparent;
     color: inherit;
+  }
+
+  .flap-b {
+    display: none;
+  }
+
+  .flap-a {
+    transform: none;
   }
 
   .btn:hover,
