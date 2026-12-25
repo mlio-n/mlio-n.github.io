@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Libre+Franklin:wght@400;700;900&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="./styles.css?v=20261225c">
+  <link rel="stylesheet" href="./styles.css?v=20261225d">
 </head>
 <body id="top">
   <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
@@ -161,7 +161,7 @@
               <dl class="case-facts">
                 <div>
                   <dt data-i18n="projects.roleLabel">4 kişilik ekipteki rol</dt>
-                  <dd><span class="fill-slot" data-fill="burner-role" data-i18n="projects.rolePending">Rol bilgisi eklenecek</span></dd>
+                  <dd data-i18n="projects.burnerRole">Proje Sahibi &amp; Lead: Reverse proxy motoru, auth, çekirdek mimari, CI/Docker</dd>
                 </div>
                 <div>
                   <dt data-i18n="projects.outcomeLabel">Ölçülebilir sonuç</dt>
@@ -242,9 +242,6 @@ SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
                   <dd><span class="fill-slot" data-fill="bistai-outcome" data-i18n="projects.outcomePending">Metrik eklenecek</span></dd>
                 </div>
               </dl>
-              <div class="project-media" data-slot="screen-bistai" data-kind="product" data-alt="BISTAI Android uygulaması ekran görüntüsü">
-                <span class="project-media__hint" data-i18n="projects.screenBistaiSlot">Ekran görüntüsü alanı: assets/screens/bistai.png (16:10)</span>
-              </div>
             </div>
             <div class="case-foot">
               <ul class="tag-row" aria-label="BISTAI teknolojileri">
@@ -271,9 +268,6 @@ SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
                   <dd><span class="fill-slot" data-fill="fleet-outcome" data-i18n="projects.outcomePending">Metrik eklenecek</span></dd>
                 </div>
               </dl>
-              <div class="project-media" data-slot="screen-fleet" data-kind="product" data-alt="Smart Fleet Dashboard rota haritası ekran görüntüsü">
-                <span class="project-media__hint" data-i18n="projects.screenFleetSlot">Ekran görüntüsü alanı: assets/screens/smart-fleet.png (16:10)</span>
-              </div>
             </div>
             <div class="case-foot">
               <ul class="tag-row" aria-label="Smart Fleet teknolojileri">
@@ -289,33 +283,28 @@ SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
           </article>
 
           <article class="case-strip" id="case-turtle" data-reveal style="--i:2">
-            <div class="case-strip__copy">
-              <div>
-                <h3 class="case-title">TurtleFace-ID</h3>
-                <p class="case-summary" data-i18n="projects.turtleSummary">Deniz kaplumbağalarını göz çevresi (post-ocular) pul desenlerinden bireysel olarak tanıyan yapay zeka kimlik eşleştirme hattı.</p>
-                <p class="case-notes" data-i18n="projects.turtleNotes">FaceDetector, ScuteExtractor, SiameseNetwork, IdentityMatcher ve TurtleDatabase bileşenleriyle SOLID mimaride kurgulandı; etkileşimli Streamlit demo arayüzü içerir.</p>
-                <dl class="case-facts case-facts--single">
-                  <div>
-                    <dt data-i18n="projects.outcomeLabel">Ölçülebilir sonuç</dt>
-                    <dd><span class="fill-slot" data-fill="turtle-outcome" data-i18n="projects.outcomePending">Metrik eklenecek</span></dd>
-                  </div>
-                </dl>
-              </div>
-              <div class="case-foot">
-                <ul class="tag-row" aria-label="TurtleFace-ID teknolojileri">
-                  <li>Python</li>
-                  <li>PyTorch</li>
-                  <li>OpenCV</li>
-                  <li>FAISS</li>
-                  <li>Streamlit</li>
-                </ul>
-                <div class="repo-links">
-                  <a href="https://github.com/mlio-n/TurtleFace-ID" target="_blank" rel="noopener noreferrer" data-track="outbound_click" data-track-label="repo_turtleface" data-i18n="projects.repoGithub">GitHub deposu</a>
+            <div>
+              <h3 class="case-title">TurtleFace-ID</h3>
+              <p class="case-summary" data-i18n="projects.turtleSummary">Deniz kaplumbağalarını göz çevresi (post-ocular) pul desenlerinden bireysel olarak tanıyan yapay zeka kimlik eşleştirme hattı.</p>
+              <p class="case-notes" data-i18n="projects.turtleNotes">FaceDetector, ScuteExtractor, SiameseNetwork, IdentityMatcher ve TurtleDatabase bileşenleriyle SOLID mimaride kurgulandı; etkileşimli Streamlit demo arayüzü içerir.</p>
+              <dl class="case-facts case-facts--single">
+                <div>
+                  <dt data-i18n="projects.outcomeLabel">Ölçülebilir sonuç</dt>
+                  <dd><span class="fill-slot" data-fill="turtle-outcome" data-i18n="projects.outcomePending">Metrik eklenecek</span></dd>
                 </div>
-              </div>
+              </dl>
             </div>
-            <div class="project-media" data-slot="screen-turtle" data-kind="product" data-alt="TurtleFace-ID Streamlit demo ekran görüntüsü">
-              <span class="project-media__hint" data-i18n="projects.screenTurtleSlot">Ekran görüntüsü alanı: assets/screens/turtleface.png (16:10)</span>
+            <div class="case-foot">
+              <ul class="tag-row" aria-label="TurtleFace-ID teknolojileri">
+                <li>Python</li>
+                <li>PyTorch</li>
+                <li>OpenCV</li>
+                <li>FAISS</li>
+                <li>Streamlit</li>
+              </ul>
+              <div class="repo-links">
+                <a href="https://github.com/mlio-n/TurtleFace-ID" target="_blank" rel="noopener noreferrer" data-track="outbound_click" data-track-label="repo_turtleface" data-i18n="projects.repoGithub">GitHub deposu</a>
+              </div>
             </div>
           </article>
         </div>
@@ -522,7 +511,7 @@ SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
     </div>
   </footer>
 
-  <script src="./i18n.js?v=20261225c"></script>
+  <script src="./i18n.js?v=20261225d"></script>
   <script>
     (function () {
       const dict = window.SITE_I18N || {};

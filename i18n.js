@@ -33,7 +33,7 @@ window.SITE_I18N = {
       burnerSummary: 'Gerçek LLM anahtarlarını paylaşmadan bütçe, süre ve istek limitli geçici anahtarlar üreten tek süreçli reverse proxy.',
       burnerNotes: 'SQLite WAL atomik rezervasyonlarıyla yarış durumlarını önler; SSE akışı sırasında Kill Switch ile bağlantıyı anında keser. İlk olarak 4 kişilik bir hackathon projesi olarak doğdu; etkinlik sonrası potansiyelini görüp geliştirmeyi sürdürdük.',
       roleLabel: '4 kişilik ekipteki rol',
-      rolePending: 'Rol bilgisi eklenecek',
+      burnerRole: 'Proje Sahibi & Lead: Reverse proxy motoru, auth, çekirdek mimari, CI/Docker',
       outcomeLabel: 'Ölçülebilir sonuç',
       outcomePending: 'Metrik eklenecek',
       repoGithub: 'GitHub deposu',
@@ -53,9 +53,6 @@ window.SITE_I18N = {
       fleetNotes: 'Nominatim ile adresleri çözümler, Shapely ile coğrafi anomalileri ayıklar ve OX1 ile 2-Opt operatörleriyle rotayı sıralar.',
       turtleSummary: 'Deniz kaplumbağalarını göz çevresi (post-ocular) pul desenlerinden bireysel olarak tanıyan yapay zeka kimlik eşleştirme hattı.',
       turtleNotes: 'FaceDetector, ScuteExtractor, SiameseNetwork, IdentityMatcher ve TurtleDatabase bileşenleriyle SOLID mimaride kurgulandı; etkileşimli Streamlit demo arayüzü içerir.',
-      screenBistaiSlot: 'Ekran görüntüsü alanı: assets/screens/bistai.png (16:10)',
-      screenFleetSlot: 'Ekran görüntüsü alanı: assets/screens/smart-fleet.png (16:10)',
-      screenTurtleSlot: 'Ekran görüntüsü alanı: assets/screens/turtleface.png (16:10)',
       openProject: 'Projeyi aç'
     },
     proxyStates: {
@@ -205,7 +202,7 @@ window.SITE_I18N = {
       burnerSummary: 'Single-process reverse proxy minting temporary, budget- and rate-capped LLM API keys without exposing master credentials.',
       burnerNotes: 'Prevents race conditions with SQLite WAL atomic reservations and cuts active SSE streams immediately on Kill Switch. Started as a 4-person hackathon idea and evolved into an ongoing production build.',
       roleLabel: 'Role in 4-person team',
-      rolePending: 'Role to be added',
+      burnerRole: 'Creator & Tech Lead: Reverse proxy engine, auth, core architecture, CI/Docker',
       outcomeLabel: 'Measurable outcome',
       outcomePending: 'Metric to be added',
       repoGithub: 'GitHub repository',
@@ -225,9 +222,6 @@ window.SITE_I18N = {
       fleetNotes: 'Geocodes addresses via Nominatim, screens spatial anomalies with Shapely, and sequences routes using OX1 crossover and 2-Opt mutation.',
       turtleSummary: 'Computer vision pipeline identifying individual sea turtles from post-ocular facial scute patterns.',
       turtleNotes: 'Engineered with SOLID modules (FaceDetector, ScuteExtractor, SiameseNetwork, IdentityMatcher, TurtleDatabase) and an interactive Streamlit demo interface.',
-      screenBistaiSlot: 'Screenshot slot: assets/screens/bistai.png (16:10)',
-      screenFleetSlot: 'Screenshot slot: assets/screens/smart-fleet.png (16:10)',
-      screenTurtleSlot: 'Screenshot slot: assets/screens/turtleface.png (16:10)',
       openProject: 'Open project'
     },
     proxyStates: {
