@@ -291,7 +291,7 @@ label {
   width: 1px;
   background: var(--color-accent);
   transform-origin: left center;
-  transform: translateX(0) scaleX(0);
+  transform: translate3d(0, 0, 0) scaleX(0);
   pointer-events: none;
   z-index: 0;
   transition: transform var(--dur-short) var(--ease-out);

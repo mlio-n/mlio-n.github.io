@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Libre+Franklin:wght@400;700;900&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="./styles.css?v=20261225e">
+  <link rel="stylesheet" href="./styles.css?v=20261225f">
 </head>
 <body id="top">
   <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
@@ -491,7 +491,15 @@ SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
       let activeLink = null;
       let simTimer = null;
       let simStep = 0;
-      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      let reducedMotion = reducedMotionQuery ? reducedMotionQuery.matches : false;
+      if (reducedMotionQuery && typeof reducedMotionQuery.addEventListener === 'function') {
+        reducedMotionQuery.addEventListener('change', (e) => {
+          reducedMotion = e.matches;
+          if (reducedMotion) stopSimTicker();
+          else if (currentProxyMode === 'ok') startSimTicker();
+        });
+      }
 
       function trackEvent(eventName, params) {
         if (typeof window.gtag === 'function') {
@@ -584,47 +592,200 @@ SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
         });
       });
 
+      const siteHeader = document.querySelector('.site-header');
       const navList = document.getElementById('nav-links');
       const navIndicator = document.getElementById('nav-indicator');
       const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-      const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      const navItems = navLinks
+        .map((link) => {
+          const id = link.getAttribute('href').slice(1);
+          const section = document.getElementById(id);
+          const li = link.closest('li');
+          return section && li ? { id, link, li, section, top: 0 } : null;
+        })
+        .filter(Boolean);
 
-      function syncIndicator(link) {
-        if (!navList || !navIndicator || !link) return;
-        const listRect = navList.getBoundingClientRect();
-        const linkRect = link.getBoundingClientRect();
-        const x = linkRect.left - listRect.left;
-        const w = linkRect.width;
-        navIndicator.style.transform = 'translateX(' + x.toFixed(2) + 'px) scaleX(' + w.toFixed(2) + ')';
-      }
+      let headerHeight = 60;
+      let indicatorReady = false;
+      let scrollLocked = false;
+      let lockFallbackTimer = null;
+      let lockIdleTimer = null;
+      let scrollEndHandler = null;
+      let spyTicking = false;
+      const INTERRUPT_KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Spacebar']);
 
-      function setActiveLink(link) {
-        if (!link) return;
-        activeLink = link;
-        navLinks.forEach((a) => {
-          if (a === link) a.setAttribute('aria-current', 'location');
-          else a.removeAttribute('aria-current');
+      function measureSections() {
+        headerHeight = siteHeader ? siteHeader.offsetHeight : 60;
+        navItems.forEach((item) => {
+          let top = 0;
+          let node = item.section;
+          while (node) {
+            top += node.offsetTop;
+            node = node.offsetParent;
+          }
+          item.top = top;
         });
-        syncIndicator(link);
       }
 
-      navLinks.forEach((link) => {
-        link.addEventListener('click', () => setActiveLink(link));
+      function syncIndicator(link, instant) {
+        if (!navList || !navIndicator || !link) return;
+        const li = link.closest('li');
+        if (!li || li.offsetParent !== navList) return;
+        // Exclude the 3px border-left (clientLeft) so the fill stays strictly inside the cell walls
+        const x = li.offsetLeft + li.clientLeft;
+        const w = li.offsetWidth - li.clientLeft;
+        const noAnim = instant || !indicatorReady || reducedMotion;
+        if (noAnim) navIndicator.style.transition = 'none';
+        navIndicator.style.transform = 'translate3d(' + x + 'px, 0, 0) scaleX(' + w + ')';
+        if (noAnim) {
+          void navIndicator.offsetWidth;
+          navIndicator.style.transition = '';
+        }
+        indicatorReady = true;
+      }
+
+      function setActiveLink(link, instant) {
+        if (!link) return;
+        const changed = activeLink !== link;
+        activeLink = link;
+        if (changed) {
+          navLinks.forEach((a) => {
+            if (a === link) a.setAttribute('aria-current', 'location');
+            else a.removeAttribute('aria-current');
+          });
+        }
+        syncIndicator(link, instant);
+      }
+
+      function resolveActiveFromScroll() {
+        if (!navItems.length) return null;
+        const scrollY = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight;
+        if (scrollY + window.innerHeight >= docHeight - 2) {
+          return navItems[navItems.length - 1].link;
+        }
+        const triggerY = scrollY + headerHeight + Math.min(180, window.innerHeight * 0.22);
+        let matched = navItems[0].link;
+        for (let i = 0; i < navItems.length; i++) {
+          if (navItems[i].top <= triggerY) matched = navItems[i].link;
+          else break;
+        }
+        return matched;
+      }
+
+      function syncFromScroll(instant) {
+        if (scrollLocked) return;
+        const next = resolveActiveFromScroll();
+        if (next) setActiveLink(next, instant);
+      }
+
+      function unlockScrollSpy(syncNow) {
+        if (!scrollLocked) return;
+        scrollLocked = false;
+        if (lockFallbackTimer) {
+          clearTimeout(lockFallbackTimer);
+          lockFallbackTimer = null;
+        }
+        if (lockIdleTimer) {
+          clearTimeout(lockIdleTimer);
+          lockIdleTimer = null;
+        }
+        if (scrollEndHandler) {
+          window.removeEventListener('scrollend', scrollEndHandler);
+          scrollEndHandler = null;
+        }
+        window.removeEventListener('wheel', onUserInterrupt);
+        window.removeEventListener('touchstart', onUserInterrupt);
+        window.removeEventListener('keydown', onKeyInterrupt);
+        if (syncNow) syncFromScroll(false);
+      }
+
+      function onUserInterrupt() {
+        unlockScrollSpy(true);
+      }
+
+      function onKeyInterrupt(e) {
+        if (INTERRUPT_KEYS.has(e.key)) {
+          unlockScrollSpy(true);
+        }
+      }
+
+      function lockScrollSpy(targetItem) {
+        unlockScrollSpy(false);
+        if (!targetItem) return;
+        setActiveLink(targetItem.link, false);
+
+        const currentY = window.scrollY;
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const expectedY = Math.min(maxY, Math.max(0, targetItem.top - headerHeight));
+        if (reducedMotion || Math.abs(expectedY - currentY) < 4) return;
+
+        scrollLocked = true;
+        window.addEventListener('wheel', onUserInterrupt, { passive: true });
+        window.addEventListener('touchstart', onUserInterrupt, { passive: true });
+        window.addEventListener('keydown', onKeyInterrupt);
+
+        if ('onscrollend' in window) {
+          scrollEndHandler = () => unlockScrollSpy(false);
+          window.addEventListener('scrollend', scrollEndHandler, { once: true });
+          lockFallbackTimer = setTimeout(() => unlockScrollSpy(true), 1600);
+        } else {
+          lockFallbackTimer = setTimeout(() => unlockScrollSpy(true), 1200);
+        }
+      }
+
+      function remeasureLayout() {
+        measureSections();
+        if (scrollLocked && activeLink) {
+          syncIndicator(activeLink, true);
+        } else {
+          syncFromScroll(true);
+        }
+      }
+
+      navItems.forEach((item) => {
+        item.link.addEventListener('click', () => lockScrollSpy(item));
       });
 
-      window.addEventListener('resize', () => {
-        if (activeLink) syncIndicator(activeLink);
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        if (anchor.closest('.nav-links')) return;
+        const targetId = anchor.getAttribute('href').slice(1);
+        const match = navItems.find((item) => item.id === targetId);
+        if (match) {
+          anchor.addEventListener('click', () => lockScrollSpy(match));
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        if (scrollLocked && !('onscrollend' in window)) {
+          if (lockIdleTimer) clearTimeout(lockIdleTimer);
+          lockIdleTimer = setTimeout(() => unlockScrollSpy(false), 140);
+          return;
+        }
+        if (!spyTicking) {
+          spyTicking = true;
+          requestAnimationFrame(() => {
+            spyTicking = false;
+            syncFromScroll(false);
+          });
+        }
       }, { passive: true });
 
-      if ('IntersectionObserver' in window && sections.length) {
-        const navIo = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const match = navLinks.find((a) => a.getAttribute('href') === '#' + entry.target.id);
-            if (match) setActiveLink(match);
+      let resizeTicking = false;
+      window.addEventListener('resize', () => {
+        if (!resizeTicking) {
+          resizeTicking = true;
+          requestAnimationFrame(() => {
+            resizeTicking = false;
+            remeasureLayout();
           });
-        }, { rootMargin: '-35% 0px -55% 0px' });
-        sections.forEach((s) => navIo.observe(s));
+        }
+      }, { passive: true });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          requestAnimationFrame(remeasureLayout);
+        });
       }
 
       const langToggle = document.getElementById('lang-toggle');
@@ -655,7 +816,7 @@ SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
         }
 
         renderProxyState(currentProxyMode, false);
-        if (activeLink) requestAnimationFrame(() => syncIndicator(activeLink));
+        requestAnimationFrame(remeasureLayout);
 
         if (persist) {
           try { localStorage.setItem(STORAGE_KEY, targetLang); } catch (_) {}
@@ -668,6 +829,7 @@ SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
         if (stored === 'tr' || stored === 'en') savedLang = stored;
       } catch (_) {}
       applyLanguage(savedLang, false);
+      remeasureLayout();
 
       if (langToggle) {
         langToggle.addEventListener('click', () => {
