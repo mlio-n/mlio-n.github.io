@@ -1269,6 +1269,7 @@ label {
 
 .contact-sheet__info h3 {
   font-size: var(--text-title);
+  margin-bottom: var(--space-sm);
 }
 
 .contact-sheet__info p {

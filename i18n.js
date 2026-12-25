@@ -115,7 +115,7 @@ window.SITE_I18N = {
       dd3: 'BPM eşleme, EQ geçişleri ve set kurgusu.'
     },
     stack: {
-      heading: 'Üretimdeki dört yığın',
+      heading: 'Kullandığım dört teknoloji',
       lead: 'Projeleri taşıyan dil ve çerçeveler.',
       h1: 'Python ve FastAPI',
       p1: 'Asenkron API geçitleri, SSE kontrolü, genetik çözücüler ve derin öğrenme servisleri.',
@@ -141,7 +141,7 @@ window.SITE_I18N = {
       formHeading: 'Doğrudan mesaj gönder',
       formLead: 'Staj fırsatları, proje fikirleri veya teknik iş birlikleri için formu doldurabilirsiniz.',
       metaPeriodLabel: 'Staj dönemi',
-      metaPeriodVal: '15 Şubat / 13 Haziran 2027 (İME)',
+      metaPeriodVal: '15 Şubat – 13 Haziran 2027 (İşletmede Mesleki Eğitim)',
       nameLabel: 'Ad Soyad',
       namePlaceholder: 'Adınız ve soyadınız',
       emailFieldLabel: 'E-posta',
@@ -278,7 +278,7 @@ window.SITE_I18N = {
       dd3: 'BPM matching, EQ transitions, and live set crafting.'
     },
     stack: {
-      heading: 'Four production stacks',
+      heading: 'Four technologies I use',
       lead: 'Core languages and frameworks powering these systems.',
       h1: 'Python & FastAPI',
       p1: 'Async API gateways, SSE stream control, genetic solvers, and deep learning services.',
@@ -304,7 +304,7 @@ window.SITE_I18N = {
       formHeading: 'Send a direct message',
       formLead: 'Use the form below for internship roles, project ideas, or collaborations.',
       metaPeriodLabel: 'Internship period',
-      metaPeriodVal: 'Feb 15 / Jun 13, 2027 (Co-op)',
+      metaPeriodVal: 'Feb 15 – Jun 13, 2027 (Vocational Training / Co-op)',
       nameLabel: 'Full Name',
       namePlaceholder: 'Your name',
       emailFieldLabel: 'Email',
