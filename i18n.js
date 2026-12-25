@@ -1,0 +1,280 @@
+window.SITE_I18N = {
+  tr: {
+    pageTitle: 'Muzaffer Sarıarslan | Yazılım Geliştirici',
+    metaDescription: 'Bilgisayar Mühendisliği 4. sınıf öğrencisi Muzaffer Sarıarslan. Backend, mobil ve yapay zeka entegrasyonlu sistemler geliştiren yazılım geliştirici.',
+    skip: 'İçeriğe geç',
+    status: '2027 bahar stajına açık',
+    nav: {
+      projects: 'Projeler',
+      life: 'Yaşam',
+      stack: 'Ekosistem',
+      contact: 'İletişim'
+    },
+    langToggle: 'EN',
+    langAria: 'Switch language to English',
+    hero: {
+      title: 'Proxy sistemleri, mobil ve yapay zeka',
+      leadBefore: 'Backend, mobil ve ',
+      leadMark: 'yapay zeka sistemleri',
+      leadAfter: ' geliştiren Bilgisayar Mühendisliği 4. sınıf öğrencisi.',
+      ctaProjects: 'Projeleri incele',
+      ctaContact: 'İletişime geç',
+      dirName: 'Açık kaynak sistemler',
+      dirRole: 'Dört güncel mühendislik projesi',
+      cvShort: 'Özgeçmiş',
+      dirBurnerMeta: 'Bütçe limitli LLM reverse proxy geçidi',
+      dirBistaiTitle: 'BISTAI ve Paper Trading API',
+      dirBistaiMeta: 'Android terminali ve .NET 10 muhasebe servisi',
+      dirFleetMeta: 'Genetik algoritma ile kurye rota optimizasyonu',
+      dirTurtleMeta: 'Siamese Network ve FAISS görüntü tanıma'
+    },
+    projects: {
+      heading: 'Dört açık kaynak sistem',
+      burnerSummary: 'Gerçek LLM anahtarlarını paylaşmadan bütçe, süre ve istek limitli geçici anahtarlar üreten tek süreçli reverse proxy.',
+      burnerNotes: 'SQLite WAL atomik rezervasyonlarıyla yarış durumlarını önler; SSE akışı sırasında Kill Switch ile bağlantıyı anında keser. İlk olarak 4 kişilik bir hackathon projesi olarak doğdu; etkinlik sonrası potansiyelini görüp geliştirmeyi sürdürdük.',
+      repoGithub: 'GitHub deposu',
+      proxyTitle: 'Burner-Key geçit durumu',
+      proxyLegend: 'Geçit senaryoları',
+      proxyOk: 'Akış aktif',
+      proxyCap: 'Bütçe sınırı',
+      proxyKill: 'Kill switch',
+      meterSpent: 'Harcanan',
+      meterTtl: 'Süre',
+      meterState: 'Durum',
+      bistaiTitle: 'BISTAI ve Paper Trading API',
+      bistaiSummary: 'Borsa İstanbul verilerini BYOK (kendi API anahtarını getir) mimarisiyle yapay zeka analizine bağlayan Android terminali ve çift kayıtlı muhasebe mikroservisi.',
+      bistaiNotes: 'Jetpack Compose istemcisinde kullanıcılar kendi portföyünü girip takip eder, kendi API anahtarıyla analiz çalıştırır; .NET 10 ve PostgreSQL servisi idempotent uç noktalarla sanal TRY emirlerini işler.',
+      fleetSummary: 'Yük bağımlı genetik algoritma ve OSRM yol ağları üzerinde çalışan kurye rota optimizasyonu paneli.',
+      fleetNotes: 'Nominatim ile adresleri çözümler, Shapely ile coğrafi anomalileri ayıklar ve OX1 ile 2-Opt operatörleriyle rotayı sıralar.',
+      turtleNotes: 'Deniz kaplumbağalarını pul desenlerinden Siamese Network ve FAISS ile tanıyan görüntü işleme hattı.',
+      openProject: 'Projeyi aç'
+    },
+    proxyStates: {
+      ok: {
+        badge: 'HTTP 200',
+        trace: 'POST /v1/chat/completions\nAuthorization: Bearer brk_live_7c91a4\nSQLite WAL: BEGIN IMMEDIATE -> $0.04 ayrıldı\nSSE akışı: açık (OpenRouter / Gemini / Claude)',
+        spent: '$1.42 / $5.00',
+        ttl: '14 dk 20 sn',
+        state: 'İletiliyor'
+      },
+      cap: {
+        badge: 'HTTP 402',
+        trace: 'POST /v1/chat/completions\nAuthorization: Bearer brk_live_7c91a4\nSQLite WAL: limit kontrolü -> bütçe doldu\nHata: budget_exceeded (üst sağlayıcıya çıkılmadı)',
+        spent: '$5.00 / $5.00',
+        ttl: '09 dk 12 sn',
+        state: 'Reddedildi'
+      },
+      kill: {
+        badge: 'HTTP 403',
+        trace: 'POST /v1/chat/completions (stream: true)\nAuthorization: Bearer brk_live_7c91a4\nKill Switch sinyali algılandı -> aktif SSE kesildi\nHata: key_revoked (anında iptal)',
+        spent: '$2.18 / $5.00',
+        ttl: 'İptal edildi',
+        state: 'Durduruldu'
+      }
+    },
+    manifesto: {
+      head: 'Ortaokulda C ile başladı, bugün atomik ve ölçülebilir servisler kuruyor.',
+      fig1: 'HTML ve C',
+      cap1: 'Ortaokulda başlayan ilk sistem temeli',
+      fig2: 'WAL ve ACID',
+      cap2: 'Atomik SQLite ve çift kayıtlı PostgreSQL defteri',
+      fig3: 'CVRP ve FAISS',
+      cap3: 'Genetik rota çözücüsü ve Siamese vektör arama'
+    },
+    life: {
+      caption: 'Karanlık kabinde canlı mikser kontrolü ve frekans dengesi.',
+      heading: 'Antrenman, kitap ve mikser',
+      lead: 'Yazılım temposunu üç sabit alışkanlıkla dengeliyorum.',
+      dt1: 'Ağırlık antrenmanı',
+      dd1: 'Programlı serbest ağırlık ve kuvvet idmanları.',
+      dt2: 'Felsefe ve klasikler',
+      dd2: 'Düşünce tarihi incelemeleri ve klasik romanlar.',
+      dt3: 'DJ miksajı',
+      dd3: 'BPM eşleme, EQ geçişleri ve set kurgusu.'
+    },
+    stack: {
+      heading: 'Üretimdeki dört yığın',
+      lead: 'Projeleri taşıyan dil ve çerçeveler.',
+      h1: 'Python ve FastAPI',
+      p1: 'Asenkron API geçitleri, SSE kontrolü, genetik çözücüler ve derin öğrenme servisleri.',
+      h2: 'Kotlin ve Compose',
+      p2: 'Veri odaklı yerel Android uygulamaları ve LLM destekli mobil arayüzler.',
+      h3: 'C# ve .NET 10',
+      p3: 'Katmanlı mimari, çift kayıtlı finansal muhasebe modelleri, EF Core ve PostgreSQL.',
+      h4: 'React ve TypeScript',
+      p4: 'GIS anomali ekranları, operasyon panelleri ve tip güvenli istemci mimarileri.'
+    },
+    contact: {
+      heading: '2027 bahar stajı ve iletişim',
+      lead: 'Gerçek katkı sunabileceğim staj ve iş birlikleri için ulaşabilirsiniz.',
+      cvBtn: 'CV indir (PDF)',
+      emailLabel: 'Doğrudan e-posta',
+      emailSend: 'E-posta gönder',
+      copy: 'Kopyala',
+      copied: 'Kopyalandı',
+      githubLabel: 'Kod ve açık kaynak',
+      githubBtn: 'GitHub profilini aç',
+      linkedinLabel: 'Profesyonel ağ',
+      linkedinBtn: 'LinkedIn üzerinden yaz',
+      formHeading: 'Doğrudan mesaj gönder',
+      formLead: 'Staj fırsatları, proje fikirleri veya teknik iş birlikleri için formu doldurabilirsiniz.',
+      nameLabel: 'Ad Soyad',
+      namePlaceholder: 'Adınız ve soyadınız',
+      emailFieldLabel: 'E-posta',
+      emailPlaceholder: 'ornek@eposta.com',
+      messageLabel: 'Mesaj',
+      messagePlaceholder: 'Kısaca konudan bahsedin...',
+      submit: 'Mesaj gönder',
+      sending: 'Gönderiliyor…',
+      success: 'Mesajınız iletildi. En kısa sürede dönüş yapacağım.',
+      error: 'Mesaj gönderilemedi. Lütfen doğrudan e-posta ile ulaşın.',
+      invalidName: 'Lütfen adınızı ve soyadınızı girin.',
+      invalidEmail: 'Lütfen geçerli bir e-posta adresi girin.',
+      invalidMessage: 'Lütfen mesaj alanını doldurun.',
+      notConfigured: 'Form henüz aktif değil: WEB3FORMS_ACCESS_KEY anahtarı tanımlanmalı.'
+    },
+    footer: {
+      email: 'E-posta',
+      cv: 'Özgeçmiş'
+    }
+  },
+  en: {
+    pageTitle: 'Muzaffer Sarıarslan | Software Engineer',
+    metaDescription: 'Computer Engineering senior Muzaffer Sarıarslan. Software developer building backend, mobile, and AI-integrated systems.',
+    skip: 'Skip to content',
+    status: 'Open for Spring 2027 Internship',
+    nav: {
+      projects: 'Projects',
+      life: 'Life',
+      stack: 'Stack',
+      contact: 'Contact'
+    },
+    langToggle: 'TR',
+    langAria: 'Dili Türkçeye çevir',
+    hero: {
+      title: 'Proxy systems, mobile and AI',
+      leadBefore: 'Computer Engineering senior building backend, mobile, and ',
+      leadMark: 'AI-integrated systems',
+      leadAfter: '.',
+      ctaProjects: 'Explore projects',
+      ctaContact: 'Get in touch',
+      dirName: 'Open-source systems',
+      dirRole: 'Four recent engineering builds',
+      cvShort: 'Resume',
+      dirBurnerMeta: 'Budget-capped LLM API reverse proxy gateway',
+      dirBistaiTitle: 'BISTAI & Paper Trading API',
+      dirBistaiMeta: 'Android terminal and .NET 10 double-entry ledger service',
+      dirFleetMeta: 'Genetic algorithm courier route optimization',
+      dirTurtleMeta: 'Siamese Network and FAISS visual recognition'
+    },
+    projects: {
+      heading: 'Four open-source systems',
+      burnerSummary: 'Single-process reverse proxy minting temporary, budget- and rate-capped LLM API keys without exposing master credentials.',
+      burnerNotes: 'Prevents race conditions with SQLite WAL atomic reservations and cuts active SSE streams immediately on Kill Switch. Started as a 4-person hackathon idea and evolved into an ongoing production build.',
+      repoGithub: 'GitHub repository',
+      proxyTitle: 'Burner-Key gateway state',
+      proxyLegend: 'Gateway scenarios',
+      proxyOk: 'Stream active',
+      proxyCap: 'Budget cap',
+      proxyKill: 'Kill switch',
+      meterSpent: 'Spent',
+      meterTtl: 'TTL',
+      meterState: 'Status',
+      bistaiTitle: 'BISTAI & Paper Trading API',
+      bistaiSummary: 'Borsa İstanbul Android terminal pairing BYOK (Bring Your Own Key) AI analysis and personal portfolio tracking with a double-entry ledger microservice.',
+      bistaiNotes: 'Users manage their own portfolios and run AI analysis with their own API keys in Jetpack Compose, backed by a .NET 10 and PostgreSQL service with ACID locking and idempotent TRY order endpoints.',
+      fleetSummary: 'Courier delivery route optimization and GIS anomaly dashboard built on a load-dependent genetic algorithm and OSRM road networks.',
+      fleetNotes: 'Geocodes addresses via Nominatim, screens spatial anomalies with Shapely, and sequences routes using OX1 crossover and 2-Opt mutation.',
+      turtleNotes: 'SOLID-structured computer vision pipeline identifying individual sea turtles from facial scute patterns via Siamese Network and FAISS.',
+      openProject: 'Open project'
+    },
+    proxyStates: {
+      ok: {
+        badge: 'HTTP 200',
+        trace: 'POST /v1/chat/completions\nAuthorization: Bearer brk_live_7c91a4\nSQLite WAL: BEGIN IMMEDIATE -> $0.04 reserved\nSSE stream: open (OpenRouter / Gemini / Claude)',
+        spent: '$1.42 / $5.00',
+        ttl: '14m 20s',
+        state: 'Forwarding'
+      },
+      cap: {
+        badge: 'HTTP 402',
+        trace: 'POST /v1/chat/completions\nAuthorization: Bearer brk_live_7c91a4\nSQLite WAL: cap check -> budget exhausted\nError: budget_exceeded (upstream not called)',
+        spent: '$5.00 / $5.00',
+        ttl: '09m 12s',
+        state: 'Rejected'
+      },
+      kill: {
+        badge: 'HTTP 403',
+        trace: 'POST /v1/chat/completions (stream: true)\nAuthorization: Bearer brk_live_7c91a4\nKill Switch signal -> active SSE terminated\nError: key_revoked (instant revocation)',
+        spent: '$2.18 / $5.00',
+        ttl: 'Revoked',
+        state: 'Halted'
+      }
+    },
+    manifesto: {
+      head: 'Started with C in middle school, now engineering atomic and scalable services.',
+      fig1: 'HTML & C',
+      cap1: 'Early systems foundation started in middle school',
+      fig2: 'WAL & ACID',
+      cap2: 'Atomic SQLite reservations and double-entry PostgreSQL ledgers',
+      fig3: 'CVRP & FAISS',
+      cap3: 'Genetic route solvers and Siamese vector matching'
+    },
+    life: {
+      caption: 'Live digital mixer control and frequency balance in a dark booth.',
+      heading: 'Training, books and mixer',
+      lead: 'Balancing intensive engineering work with three steady habits.',
+      dt1: 'Strength training',
+      dd1: 'Structured free-weight and resistance workouts.',
+      dt2: 'Philosophy & classics',
+      dd2: 'History of thought and classical literature reading.',
+      dt3: 'DJ mixing',
+      dd3: 'BPM matching, EQ transitions, and live set crafting.'
+    },
+    stack: {
+      heading: 'Four production stacks',
+      lead: 'Core languages and frameworks powering these systems.',
+      h1: 'Python & FastAPI',
+      p1: 'Async API gateways, SSE stream control, genetic solvers, and deep learning services.',
+      h2: 'Kotlin & Compose',
+      p2: 'Data-driven native Android applications and LLM-assisted mobile interfaces.',
+      h3: 'C# & .NET 10',
+      p3: 'Layered architecture, double-entry financial ledger models, EF Core, and PostgreSQL.',
+      h4: 'React & TypeScript',
+      p4: 'GIS anomaly interfaces, operations dashboards, and type-safe web clients.'
+    },
+    contact: {
+      heading: 'Spring 2027 internship & contact',
+      lead: 'Reach out for challenging engineering internships, ideas, or collaborations.',
+      cvBtn: 'Download CV (PDF)',
+      emailLabel: 'Direct email',
+      emailSend: 'Send email',
+      copy: 'Copy',
+      copied: 'Copied',
+      githubLabel: 'Code & open source',
+      githubBtn: 'Open GitHub profile',
+      linkedinLabel: 'Professional network',
+      linkedinBtn: 'Message on LinkedIn',
+      formHeading: 'Send a direct message',
+      formLead: 'Use the form below for internship roles, project ideas, or collaborations.',
+      nameLabel: 'Full Name',
+      namePlaceholder: 'Your name',
+      emailFieldLabel: 'Email',
+      emailPlaceholder: 'you@example.com',
+      messageLabel: 'Message',
+      messagePlaceholder: 'Briefly describe what you have in mind...',
+      submit: 'Send message',
+      sending: 'Sending…',
+      success: 'Message sent. I will get back to you soon.',
+      error: 'Could not send message. Please email me directly instead.',
+      invalidName: 'Please enter your full name.',
+      invalidEmail: 'Please enter a valid email address.',
+      invalidMessage: 'Please write a message.',
+      notConfigured: 'Form not connected yet: replace WEB3FORMS_ACCESS_KEY first.'
+    },
+    footer: {
+      email: 'Email',
+      cv: 'Resume'
+    }
+  }
+};
