@@ -12,7 +12,7 @@ html {
 /* 3. Architectural 24px micro-dot print stock (pure SVG, zero gradients) */
 body {
   background-color: var(--color-paper);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='11' y='11' width='1.5' height='1.5' fill='%23111110' fill-opacity='0.14'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='11' y='11' width='2' height='2' fill='%23111110' fill-opacity='0.26'/%3E%3C/svg%3E");
 }
 
 /* Skip link */
@@ -68,7 +68,7 @@ h3 {
   background: var(--color-accent);
   transform-origin: left center;
   transform: scaleX(1);
-  animation: mark-sweep 380ms var(--ease-out) 220ms both;
+  animation: mark-sweep 640ms var(--ease-out) 320ms both;
 }
 
 @keyframes mark-sweep {
@@ -76,33 +76,33 @@ h3 {
   100% { transform: scaleX(1); }
 }
 
-/* 1. Opening Swiss print choreography (JS-scoped; instant if JS off or reduced motion) */
+/* 1. Opening Swiss print choreography (calm cadence; instant if JS off or reduced motion) */
 .js .hero-main h1 {
-  animation: hero-print-in 380ms var(--ease-out) 20ms both;
+  animation: hero-print-in 620ms var(--ease-out) 40ms both;
 }
 
 .js .hero-lead {
-  animation: hero-rise 300ms var(--ease-out) 120ms both;
+  animation: hero-rise 560ms var(--ease-out) 180ms both;
 }
 
 .js .hero-actions {
-  animation: hero-rise 280ms var(--ease-out) 220ms both;
+  animation: hero-rise 520ms var(--ease-out) 300ms both;
 }
 
 .js .directory-list li {
-  animation: dir-slide-in 260ms var(--ease-out) both;
+  animation: dir-slide-in 480ms var(--ease-out) both;
 }
 
-.js .directory-list li:nth-child(1) { animation-delay: 110ms; }
-.js .directory-list li:nth-child(2) { animation-delay: 165ms; }
-.js .directory-list li:nth-child(3) { animation-delay: 220ms; }
-.js .directory-list li:nth-child(4) { animation-delay: 275ms; }
+.js .directory-list li:nth-child(1) { animation-delay: 140ms; }
+.js .directory-list li:nth-child(2) { animation-delay: 225ms; }
+.js .directory-list li:nth-child(3) { animation-delay: 310ms; }
+.js .directory-list li:nth-child(4) { animation-delay: 395ms; }
 
 @keyframes hero-print-in {
   0% {
     opacity: 0;
     clip-path: inset(0 0 100% 0);
-    transform: translateY(16px);
+    transform: translateY(8px);
   }
   100% {
     opacity: 1;
@@ -114,7 +114,7 @@ h3 {
 @keyframes hero-rise {
   0% {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(6px);
   }
   100% {
     opacity: 1;
@@ -125,7 +125,7 @@ h3 {
 @keyframes dir-slide-in {
   0% {
     opacity: 0;
-    transform: translateX(14px);
+    transform: translateX(8px);
   }
   100% {
     opacity: 1;
@@ -204,7 +204,7 @@ pre {
 .flap-b {
   grid-area: 1 / 1;
   display: inline-block;
-  transition: transform 180ms var(--ease-out);
+  transition: transform 240ms var(--ease-out);
 }
 
 .flap-b {
