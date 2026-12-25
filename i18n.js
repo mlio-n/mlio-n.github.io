@@ -172,8 +172,8 @@ window.SITE_I18N = {
     }
   },
   en: {
-    pageTitle: 'Muzaffer Sarıarslan | Software Engineer',
-    metaDescription: 'Computer Engineering senior Muzaffer Sarıarslan. Software developer building backend, mobile, and AI-integrated systems.',
+    pageTitle: 'Muzaffer Sarıarslan | Junior Software Engineer',
+    metaDescription: 'Junior software developer and 4th-year Computer Engineering student Muzaffer Sarıarslan. Building backend, mobile, and AI-integrated systems.',
     skip: 'Skip to content',
     status: 'Open for Spring 2027 Internship',
     nav: {
@@ -186,7 +186,7 @@ window.SITE_I18N = {
     langAria: 'Dili Türkçeye çevir',
     hero: {
       title: 'Proxy systems, mobile and AI',
-      leadBefore: 'Computer Engineering senior building backend, mobile, and ',
+      leadBefore: 'Junior software developer (4th-year CS student) building backend, mobile, and ',
       leadMark: 'AI-integrated systems',
       leadAfter: '.',
       ctaProjects: 'Explore projects',

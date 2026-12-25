@@ -133,7 +133,7 @@ const ogHtml = `<!doctype html>
     </div>
     <div class="mid">
       <h1>Proxy Systems,<br>Mobile &amp; AI</h1>
-      <p class="sub">CS senior building <mark>backend, mobile &amp; AI systems.</mark></p>
+      <p class="sub">Junior developer building <mark>backend, mobile &amp; AI systems.</mark></p>
     </div>
     <div class="bottom">
       <div class="stack">
