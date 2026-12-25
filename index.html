@@ -54,7 +54,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Libre+Franklin:wght@400;700;900&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="./styles.css?v=20261226e">
+  <link rel="stylesheet" href="./styles.css?v=20261226f">
+  <script defer src="./gravity.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
@@ -490,10 +491,16 @@ SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
             <li><a href="./dist/Muzaffer-Sariarslan-CV.pdf" target="_blank" rel="noopener noreferrer" data-track="cv_download" data-track-label="footer_cv" data-i18n="footer.cv">Özgeçmiş</a></li>
           </ul>
         </nav>
+        <button type="button" class="gravity-trigger" lang="en">[ GRAVITY ]</button>
         <span>muzaffer.me</span>
       </div>
     </div>
   </footer>
+
+  <dialog class="gravity" aria-labelledby="void-link" lang="en">
+    <div class="gravity-pieces" inert aria-hidden="true"></div>
+    <a id="void-link" href="/void.html" autofocus><span>[ ENTER VOID → ]</span></a>
+  </dialog>
 
   <script src="./i18n.js?v=20261226a"></script>
   <script>

@@ -1553,6 +1553,93 @@ label {
   font-weight: 700;
 }
 
+.gravity-trigger {
+  display: none;
+  border: 0;
+  padding: var(--space-xs);
+  min-height: 44px;
+  background: transparent;
+  color: inherit;
+  font: var(--text-sm) var(--font-outlier);
+  cursor: pointer;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .js .gravity-trigger { display: inline-block; }
+  .gravity-trigger:is(:active, :focus-visible) { background: var(--color-accent); }
+}
+
+html:has(.gravity[open]) { overflow: hidden; }
+
+.gravity {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.gravity-pieces {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform-origin: bottom;
+}
+
+.gravity-pieces > * {
+  position: fixed;
+  margin: 0;
+  max-width: none;
+  overflow: hidden;
+  outline: 2px solid var(--color-rule);
+  transition: none;
+}
+
+:where(.gravity-pieces) > * { background-color: var(--color-paper); }
+.gravity-pieces :is(.manifesto-head, .origin-item) { background: var(--color-ink); }
+
+#void-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  outline: none;
+  color: var(--color-accent-ink);
+  text-decoration: none;
+  font: 700 var(--text-md) var(--font-outlier);
+}
+
+#void-link span {
+  padding: var(--space-sm) var(--space-lg);
+  border: var(--rule-bar) solid var(--color-rule);
+  background: var(--color-accent);
+  box-shadow: 5px 5px var(--color-ink);
+  animation: enter-void 180ms 480ms var(--ease-out) backwards;
+}
+
+#void-link span:hover,
+#void-link:focus-visible span {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 7px;
+}
+
+@keyframes enter-void {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #void-link span { animation: none; }
+}
+
 /* Prevent sticky hover on touch devices (iOS Safari) */
 @media (hover: none) {
   a:hover,
