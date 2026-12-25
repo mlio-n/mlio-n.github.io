@@ -124,16 +124,7 @@ pre {
   box-shadow: calc(4px - var(--mx, 0px) * 0.45) calc(4px - var(--my, 0px) * 0.45) 0 var(--color-rule);
 }
 
-.btn[data-mag="on"],
-.plate-cv[data-mag="on"],
-.wordmark[data-mag="on"],
-.nav-links a[data-mag="on"],
-.lang-toggle[data-mag="on"],
-.directory-link[data-mag="on"],
-.proxy-radio label[data-mag="on"],
-.ledger-bar a[data-mag="on"],
-.repo-links a[data-mag="on"],
-.footer-links a[data-mag="on"] {
+[data-mag="on"] {
   transition-duration: 65ms;
   transition-timing-function: linear;
 }
@@ -665,13 +656,22 @@ label {
   grid-template-columns: repeat(12, minmax(0, 1fr));
 }
 
-.case-lead-copy {
-  grid-column: 1 / 8;
+.case-lead-copy,
+.case-col-a,
+.case-col-b,
+.case-strip {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-lg);
   padding: var(--space-xl);
+  background: var(--color-paper);
+  transition: transform 180ms var(--ease-out);
+}
+
+.case-lead-copy {
+  grid-column: 1 / 8;
 }
 
 .case-lead-slot {
@@ -687,30 +687,26 @@ label {
 
 .case-col-a {
   grid-column: 1 / 8;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-lg);
-  padding: var(--space-xl);
 }
 
 .case-col-b {
   grid-column: 8 / 13;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-lg);
-  padding: var(--space-xl);
   background: var(--color-paper-2);
 }
 
 .case-strip {
   grid-column: 1 / -1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-lg);
-  padding: var(--space-xl);
+}
+
+.case-lead-copy:hover,
+.case-col-a:hover,
+.case-col-b:hover,
+.case-strip:hover {
+  z-index: var(--z-raised);
+  transform: translate(calc(-4px + var(--mx, 0px)), calc(-4px + var(--my, 0px)));
+  box-shadow: calc(4px - var(--mx, 0px) * 0.45) calc(4px - var(--my, 0px) * 0.45) 0 var(--color-rule);
+  outline: var(--rule-bar) solid var(--color-rule);
+  outline-offset: calc(-1 * var(--rule-bar));
 }
 
 /* Role metadata */
@@ -779,11 +775,21 @@ label {
 }
 
 .tag-row li {
+  position: relative;
   padding: var(--space-2xs) var(--space-sm);
   border: var(--rule-hair) solid var(--color-rule);
   background: var(--color-paper);
   font-size: var(--text-sm);
   font-weight: 700;
+  transition: transform 180ms var(--ease-out);
+}
+
+.tag-row li:hover {
+  z-index: var(--z-raised);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  transform: translate(calc(-3px + var(--mx, 0px)), calc(-3px + var(--my, 0px)));
+  box-shadow: calc(3px - var(--mx, 0px) * 0.45) calc(3px - var(--my, 0px) * 0.45) 0 var(--color-rule);
 }
 
 .repo-links {
@@ -1026,6 +1032,14 @@ label {
   .repo-links a,
   .footer-links a,
   .directory-arrow,
+  .case-lead-copy,
+  .case-col-a,
+  .case-col-b,
+  .case-strip,
+  .tag-row li,
+  .origin-item,
+  .photo-box,
+  .ritual-row,
   .stack-cell,
   .dispatch-cell {
     transition: none;
@@ -1085,6 +1099,15 @@ label {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
+  transition: transform 180ms var(--ease-out);
+}
+
+.origin-item:hover {
+  transform: translate(calc(-3px + var(--mx, 0px)), calc(-3px + var(--my, 0px)));
+}
+
+.origin-item:hover .origin-figure {
+  color: var(--color-accent);
 }
 
 .origin-item + .origin-item {
@@ -1165,8 +1188,10 @@ label {
   z-index: var(--z-raised);
   background: var(--color-accent);
   color: var(--color-accent-ink);
-  transform: translate(-4px, -4px);
-  box-shadow: 4px 4px 0 var(--color-rule);
+  transform: translate(calc(-4px + var(--mx, 0px)), calc(-4px + var(--my, 0px)));
+  box-shadow: calc(4px - var(--mx, 0px) * 0.45) calc(4px - var(--my, 0px) * 0.45) 0 var(--color-rule);
+  outline: var(--rule-bar) solid var(--color-rule);
+  outline-offset: calc(-1 * var(--rule-bar));
 }
 
 .stack-cell h3 {
@@ -1202,6 +1227,12 @@ label {
   min-height: 380px;
   border: var(--rule-bar) solid var(--color-rule);
   border-radius: var(--radius-card);
+  transition: transform 180ms var(--ease-out);
+}
+
+.photo-box:hover {
+  transform: translate(calc(-4px + var(--mx, 0px)), calc(-4px + var(--my, 0px)));
+  box-shadow: calc(4px - var(--mx, 0px) * 0.45) calc(4px - var(--my, 0px) * 0.45) 0 var(--color-rule);
 }
 
 .photo-note {
@@ -1227,11 +1258,27 @@ label {
 }
 
 .ritual-row {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--space-md);
-  padding-block: var(--space-md);
+  padding: var(--space-md) var(--space-sm);
   border-bottom: var(--rule-hair) solid var(--color-rule);
+  transition: transform 180ms var(--ease-out);
+}
+
+.ritual-row:hover {
+  z-index: var(--z-raised);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  transform: translate(calc(-3px + var(--mx, 0px)), calc(-3px + var(--my, 0px)));
+  box-shadow: calc(3px - var(--mx, 0px) * 0.45) calc(3px - var(--my, 0px) * 0.45) 0 var(--color-rule);
+  outline: var(--rule-bar) solid var(--color-rule);
+  outline-offset: calc(-1 * var(--rule-bar));
+}
+
+.ritual-row:hover dd {
+  color: var(--color-accent-ink);
 }
 
 .ritual-row dt {
@@ -1309,8 +1356,10 @@ label {
 .dispatch-cell:hover,
 .dispatch-cell:focus-within {
   z-index: var(--z-raised);
-  transform: translate(-4px, -4px);
-  box-shadow: 4px 4px 0 var(--color-rule);
+  transform: translate(calc(-4px + var(--mx, 0px)), calc(-4px + var(--my, 0px)));
+  box-shadow: calc(4px - var(--mx, 0px) * 0.45) calc(4px - var(--my, 0px) * 0.45) 0 var(--color-rule);
+  outline: var(--rule-bar) solid var(--color-rule);
+  outline-offset: calc(-1 * var(--rule-bar));
 }
 
 .dispatch-label {
@@ -1522,6 +1571,14 @@ label {
   .lang-toggle:hover,
   .directory-link:hover,
   .proxy-radio label:hover,
+  .case-lead-copy:hover,
+  .case-col-a:hover,
+  .case-col-b:hover,
+  .case-strip:hover,
+  .tag-row li:hover,
+  .origin-item:hover,
+  .photo-box:hover,
+  .ritual-row:hover,
   .stack-cell:hover,
   .dispatch-cell:hover,
   .plate-cv:hover {
