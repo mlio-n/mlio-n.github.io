@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Libre+Franklin:wght@400;700;900&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="./styles.css?v=20261226c">
+  <link rel="stylesheet" href="./styles.css?v=20261226d">
 </head>
 <body id="top">
   <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
@@ -1009,11 +1009,13 @@ SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
         });
       }
 
-      // Mechanical magnetic pull on standalone clickable controls (fine pointer only)
+      // Mechanical magnetic pull on clickable controls and links (fine pointer only)
       const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       if (finePointer) {
         const magneticTargets = [
           { sel: '.btn, .plate-cv', maxX: 7, maxY: 5, strength: 0.24 },
+          { sel: '.wordmark, .nav-links a, .lang-toggle, .proxy-radio label', maxX: 5, maxY: 3, strength: 0.2 },
+          { sel: '.directory-link', maxX: 6, maxY: 4, strength: 0.14 },
           { sel: '.ledger-bar a, .repo-links a, .footer-links a', maxX: 5, maxY: 3, strength: 0.2 }
         ];
         magneticTargets.forEach(({ sel, maxX, maxY, strength }) => {

@@ -126,6 +126,11 @@ pre {
 
 .btn[data-mag="on"],
 .plate-cv[data-mag="on"],
+.wordmark[data-mag="on"],
+.nav-links a[data-mag="on"],
+.lang-toggle[data-mag="on"],
+.directory-link[data-mag="on"],
+.proxy-radio label[data-mag="on"],
 .ledger-bar a[data-mag="on"],
 .repo-links a[data-mag="on"],
 .footer-links a[data-mag="on"] {
@@ -218,10 +223,11 @@ label {
 }
 
 .wordmark {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
-  padding-right: var(--space-lg);
+  padding-inline: var(--space-sm) var(--space-lg);
   font-family: var(--font-display);
   font-size: var(--text-lg);
   font-weight: 900;
@@ -230,6 +236,7 @@ label {
   line-height: 1.05;
   text-decoration: none;
   white-space: nowrap;
+  transition: transform 180ms var(--ease-out);
 }
 
 .brand-mark {
@@ -240,8 +247,12 @@ label {
 
 .wordmark:hover,
 .wordmark:focus-visible {
+  z-index: var(--z-raised);
   background: var(--color-accent);
   color: var(--color-accent-ink);
+  transform: translate(calc(-3px + var(--mx, 0px)), calc(-3px + var(--my, 0px)));
+  box-shadow: calc(3px - var(--mx, 0px) * 0.45) calc(3px - var(--my, 0px) * 0.45) 0 var(--color-rule);
+  outline: var(--rule-bar) solid var(--color-rule);
   outline-offset: calc(-1 * var(--rule-bar));
 }
 
@@ -283,6 +294,11 @@ label {
   border-left: var(--rule-bar) solid var(--color-rule);
 }
 
+.nav-links li:not(.nav-indicator):hover,
+.nav-links li:not(.nav-indicator):focus-within {
+  z-index: var(--z-raised);
+}
+
 .nav-indicator {
   position: absolute;
   top: 0;
@@ -298,6 +314,7 @@ label {
 }
 
 .nav-links a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   padding-inline: var(--space-lg);
@@ -305,13 +322,22 @@ label {
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  transition: transform 180ms var(--ease-out);
 }
 
 .nav-links a:hover,
 .nav-links a:focus-visible {
   background: var(--color-accent);
   color: var(--color-accent-ink);
+  transform: translate(calc(-3px + var(--mx, 0px)), calc(-3px + var(--my, 0px)));
+  box-shadow: calc(3px - var(--mx, 0px) * 0.45) calc(3px - var(--my, 0px) * 0.45) 0 var(--color-rule);
+  outline: var(--rule-bar) solid var(--color-rule);
   outline-offset: calc(-1 * var(--rule-bar));
+}
+
+.nav-links a:active {
+  transform: translate(0, 0);
+  box-shadow: none;
 }
 
 .nav-links a[aria-current="location"] {
@@ -319,6 +345,7 @@ label {
 }
 
 .lang-toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -336,18 +363,25 @@ label {
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
+  transition: transform 180ms var(--ease-out);
 }
 
 .lang-toggle:hover,
 .lang-toggle:focus-visible {
+  z-index: var(--z-raised);
   background: var(--color-accent);
   color: var(--color-accent-ink);
+  transform: translate(calc(-3px + var(--mx, 0px)), calc(-3px + var(--my, 0px)));
+  box-shadow: calc(3px - var(--mx, 0px) * 0.45) calc(3px - var(--my, 0px) * 0.45) 0 var(--color-rule);
+  outline: var(--rule-bar) solid var(--color-rule);
   outline-offset: calc(-1 * var(--rule-bar));
 }
 
 .lang-toggle:active {
   background: var(--color-ink);
   color: var(--color-paper);
+  transform: translate(0, 0);
+  box-shadow: none;
 }
 
 /* Section rhythm: tighter hero-to-work handoff */
@@ -496,9 +530,15 @@ label {
 }
 
 .directory-list li {
+  position: relative;
   counter-increment: hero-idx;
   display: flex;
   flex: 1;
+}
+
+.directory-list li:hover,
+.directory-list li:focus-within {
+  z-index: var(--z-raised);
 }
 
 .directory-list li + li {
@@ -506,6 +546,7 @@ label {
 }
 
 .directory-link {
+  position: relative;
   display: grid;
   grid-template-columns: 76px minmax(0, 1fr) 28px;
   align-items: center;
@@ -514,6 +555,7 @@ label {
   padding: var(--space-sm) var(--space-lg);
   text-decoration: none;
   color: var(--color-ink);
+  transition: transform 180ms var(--ease-out);
 }
 
 .directory-link::before {
@@ -541,6 +583,15 @@ label {
 .directory-link:focus-visible {
   background: var(--color-accent);
   color: var(--color-accent-ink);
+  transform: translate(calc(-4px + var(--mx, 0px)), calc(-4px + var(--my, 0px)));
+  box-shadow: calc(4px - var(--mx, 0px) * 0.45) calc(4px - var(--my, 0px) * 0.45) 0 var(--color-rule);
+  outline: var(--rule-bar) solid var(--color-rule);
+  outline-offset: calc(-1 * var(--rule-bar));
+}
+
+.directory-link:active {
+  transform: translate(0, 0);
+  box-shadow: none;
 }
 
 .directory-link:hover .directory-arrow,
@@ -625,7 +676,6 @@ label {
 
 .case-lead-slot {
   position: relative;
-  overflow: hidden;
   grid-column: 8 / 13;
   background: var(--color-paper);
   color: var(--color-ink);
@@ -790,6 +840,11 @@ label {
   display: flex;
 }
 
+.proxy-radio:hover,
+.proxy-radio:focus-within {
+  z-index: var(--z-raised);
+}
+
 .proxy-radio input {
   position: absolute;
   opacity: 0;
@@ -799,6 +854,7 @@ label {
 }
 
 .proxy-radio label {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -812,6 +868,7 @@ label {
   font-size: var(--text-sm);
   font-weight: 700;
   cursor: pointer;
+  transition: transform 180ms var(--ease-out);
 }
 
 .proxy-radio:last-child label {
@@ -821,11 +878,25 @@ label {
 .proxy-radio label:hover {
   background: var(--color-accent);
   color: var(--color-accent-ink);
+  transform: translate(calc(-3px + var(--mx, 0px)), calc(-3px + var(--my, 0px)));
+  box-shadow: calc(3px - var(--mx, 0px) * 0.45) calc(3px - var(--my, 0px) * 0.45) 0 var(--color-rule);
+  outline: var(--rule-bar) solid var(--color-rule);
+  outline-offset: calc(-1 * var(--rule-bar));
 }
 
 .proxy-radio input:checked + label {
   background: var(--color-ink);
   color: var(--color-paper);
+}
+
+.proxy-radio input:checked + label:hover {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.proxy-radio label:active {
+  transform: translate(0, 0);
+  box-shadow: none;
 }
 
 .proxy-radio input:focus-visible + label {
@@ -946,6 +1017,11 @@ label {
   .nav-indicator,
   .btn,
   .plate-cv,
+  .wordmark,
+  .nav-links a,
+  .lang-toggle,
+  .directory-link,
+  .proxy-radio label,
   .ledger-bar a,
   .repo-links a,
   .footer-links a,
@@ -1441,11 +1517,17 @@ label {
   }
 
   .btn:hover,
+  .wordmark:hover,
+  .nav-links a:hover,
+  .lang-toggle:hover,
+  .directory-link:hover,
+  .proxy-radio label:hover,
   .stack-cell:hover,
   .dispatch-cell:hover,
   .plate-cv:hover {
     transform: none;
     box-shadow: none;
+    outline: none;
   }
 
   .btn:hover {
