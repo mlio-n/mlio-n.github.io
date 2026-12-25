@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Libre+Franklin:wght@400;700;900&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="./styles.css?v=20261225">
+  <link rel="stylesheet" href="./styles.css?v=20261225c">
 </head>
 <body id="top">
   <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
@@ -109,6 +109,7 @@
                     <span class="directory-title">Burner-Key</span>
                     <span class="directory-meta" data-i18n="hero.dirBurnerMeta">Bütçe limitli LLM reverse proxy geçidi</span>
                   </span>
+                  <svg class="directory-arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/></svg>
                 </a>
               </li>
               <li>
@@ -117,6 +118,7 @@
                     <span class="directory-title" data-i18n="hero.dirBistaiTitle">BISTAI ve Paper Trading API</span>
                     <span class="directory-meta" data-i18n="hero.dirBistaiMeta">Android terminali ve .NET 10 muhasebe servisi</span>
                   </span>
+                  <svg class="directory-arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/></svg>
                 </a>
               </li>
               <li>
@@ -125,6 +127,7 @@
                     <span class="directory-title">Smart Fleet Dashboard</span>
                     <span class="directory-meta" data-i18n="hero.dirFleetMeta">Genetik algoritma ile kurye rota optimizasyonu</span>
                   </span>
+                  <svg class="directory-arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/></svg>
                 </a>
               </li>
               <li>
@@ -133,6 +136,7 @@
                     <span class="directory-title">TurtleFace-ID</span>
                     <span class="directory-meta" data-i18n="hero.dirTurtleMeta">Siamese Network ve FAISS görüntü tanıma</span>
                   </span>
+                  <svg class="directory-arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/></svg>
                 </a>
               </li>
             </ol>
@@ -149,11 +153,21 @@
         </div>
 
         <div class="sheet ledger-grid">
-          <article class="case-lead-copy" id="case-burner">
+          <article class="case-lead-copy" id="case-burner" data-reveal style="--i:0">
             <div>
               <h3 class="case-title">Burner-Key</h3>
               <p class="case-summary" data-i18n="projects.burnerSummary">Gerçek LLM anahtarlarını paylaşmadan bütçe, süre ve istek limitli geçici anahtarlar üreten tek süreçli reverse proxy.</p>
               <p class="case-notes" data-i18n="projects.burnerNotes">SQLite WAL atomik rezervasyonlarıyla yarış durumlarını önler; SSE akışı sırasında Kill Switch ile bağlantıyı anında keser. İlk olarak 4 kişilik bir hackathon projesi olarak doğdu; etkinlik sonrası potansiyelini görüp geliştirmeyi sürdürdük.</p>
+              <dl class="case-facts">
+                <div>
+                  <dt data-i18n="projects.roleLabel">4 kişilik ekipteki rol</dt>
+                  <dd><span class="fill-slot" data-fill="burner-role" data-i18n="projects.rolePending">Rol bilgisi eklenecek</span></dd>
+                </div>
+                <div>
+                  <dt data-i18n="projects.outcomeLabel">Ölçülebilir sonuç</dt>
+                  <dd><span class="fill-slot" data-fill="burner-outcome" data-i18n="projects.outcomePending">Metrik eklenecek</span></dd>
+                </div>
+              </dl>
             </div>
             <div class="case-foot">
               <ul class="tag-row" aria-label="Burner-Key teknolojileri">
@@ -168,11 +182,14 @@
             </div>
           </article>
 
-          <div class="case-lead-slot" data-slot="burner-key-live" data-kind="product" data-alt="Burner-Key reverse proxy kontrol paneli ekran görüntüsü">
+          <div class="case-lead-slot" data-slot="burner-key-live" data-kind="product" data-alt="Burner-Key reverse proxy kontrol paneli ekran görüntüsü" data-reveal style="--i:1">
             <div>
               <div class="proxy-head">
-                <span data-i18n="projects.proxyTitle">Burner-Key geçit durumu</span>
-                <span id="proxy-badge">HTTP 200</span>
+                <span data-i18n="projects.proxyTitle">Burner-Key geçit simülasyonu</span>
+                <span class="proxy-head__meta">
+                  <span class="proxy-sim-tag" data-i18n="projects.proxySimNote">Simülasyon verisi</span>
+                  <span id="proxy-badge">HTTP 200</span>
+                </span>
               </div>
               <fieldset class="proxy-modes">
                 <legend class="visually-hidden" data-i18n="projects.proxyLegend">Geçit senaryoları</legend>
@@ -195,15 +212,15 @@
               <pre class="proxy-trace" id="proxy-trace"><code>POST /v1/chat/completions
 Authorization: Bearer brk_live_7c91a4
 SQLite WAL: BEGIN IMMEDIATE -> $0.04 ayrıldı
-SSE akışı: açık (OpenRouter / Gemini)</code></pre>
+SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
 
               <dl class="proxy-meters">
                 <div class="proxy-meter">
-                  <dt data-i18n="projects.meterSpent">Harcanan</dt>
+                  <dt data-i18n="projects.meterSpent">Harcanan (sim.)</dt>
                   <dd id="proxy-spent">$1.42 / $5.00</dd>
                 </div>
                 <div class="proxy-meter">
-                  <dt data-i18n="projects.meterTtl">Süre</dt>
+                  <dt data-i18n="projects.meterTtl">Süre (sim.)</dt>
                   <dd id="proxy-ttl">14 dk 20 sn</dd>
                 </div>
                 <div class="proxy-meter">
@@ -214,11 +231,20 @@ SSE akışı: açık (OpenRouter / Gemini)</code></pre>
             </div>
           </div>
 
-          <article class="case-col-a" id="case-bistai">
+          <article class="case-col-a" id="case-bistai" data-reveal style="--i:1">
             <div>
               <h3 class="case-title" data-i18n="projects.bistaiTitle">BISTAI ve Paper Trading API</h3>
               <p class="case-summary" data-i18n="projects.bistaiSummary">Borsa İstanbul verilerini BYOK (kendi API anahtarını getir) mimarisiyle yapay zeka analizine bağlayan Android terminali ve çift kayıtlı muhasebe mikroservisi.</p>
               <p class="case-notes" data-i18n="projects.bistaiNotes">Jetpack Compose istemcisinde kullanıcılar kendi portföyünü girip takip eder, kendi API anahtarıyla analiz çalıştırır; .NET 10 ve PostgreSQL servisi idempotent uç noktalarla sanal TRY emirlerini işler.</p>
+              <dl class="case-facts case-facts--single">
+                <div>
+                  <dt data-i18n="projects.outcomeLabel">Ölçülebilir sonuç</dt>
+                  <dd><span class="fill-slot" data-fill="bistai-outcome" data-i18n="projects.outcomePending">Metrik eklenecek</span></dd>
+                </div>
+              </dl>
+              <div class="project-media" data-slot="screen-bistai" data-kind="product" data-alt="BISTAI Android uygulaması ekran görüntüsü">
+                <span class="project-media__hint" data-i18n="projects.screenBistaiSlot">Ekran görüntüsü alanı: assets/screens/bistai.png (16:10)</span>
+              </div>
             </div>
             <div class="case-foot">
               <ul class="tag-row" aria-label="BISTAI teknolojileri">
@@ -234,11 +260,20 @@ SSE akışı: açık (OpenRouter / Gemini)</code></pre>
             </div>
           </article>
 
-          <article class="case-col-b" id="case-fleet">
+          <article class="case-col-b" id="case-fleet" data-reveal style="--i:2">
             <div>
               <h3 class="case-title">Smart Fleet Dashboard</h3>
               <p class="case-summary" data-i18n="projects.fleetSummary">Yük bağımlı genetik algoritma ve OSRM yol ağları üzerinde çalışan kurye rota optimizasyonu paneli.</p>
               <p class="case-notes" data-i18n="projects.fleetNotes">Nominatim ile adresleri çözümler, Shapely ile coğrafi anomalileri ayıklar ve OX1 ile 2-Opt operatörleriyle rotayı sıralar.</p>
+              <dl class="case-facts case-facts--single">
+                <div>
+                  <dt data-i18n="projects.outcomeLabel">Ölçülebilir sonuç</dt>
+                  <dd><span class="fill-slot" data-fill="fleet-outcome" data-i18n="projects.outcomePending">Metrik eklenecek</span></dd>
+                </div>
+              </dl>
+              <div class="project-media" data-slot="screen-fleet" data-kind="product" data-alt="Smart Fleet Dashboard rota haritası ekran görüntüsü">
+                <span class="project-media__hint" data-i18n="projects.screenFleetSlot">Ekran görüntüsü alanı: assets/screens/smart-fleet.png (16:10)</span>
+              </div>
             </div>
             <div class="case-foot">
               <ul class="tag-row" aria-label="Smart Fleet teknolojileri">
@@ -253,12 +288,35 @@ SSE akışı: açık (OpenRouter / Gemini)</code></pre>
             </div>
           </article>
 
-          <article class="case-strip" id="case-turtle">
-            <div>
-              <h3 class="case-title">TurtleFace-ID</h3>
-              <p class="case-notes" data-i18n="projects.turtleNotes">Deniz kaplumbağalarını pul desenlerinden Siamese Network ve FAISS ile tanıyan görüntü işleme hattı.</p>
+          <article class="case-strip" id="case-turtle" data-reveal style="--i:2">
+            <div class="case-strip__copy">
+              <div>
+                <h3 class="case-title">TurtleFace-ID</h3>
+                <p class="case-summary" data-i18n="projects.turtleSummary">Deniz kaplumbağalarını göz çevresi (post-ocular) pul desenlerinden bireysel olarak tanıyan yapay zeka kimlik eşleştirme hattı.</p>
+                <p class="case-notes" data-i18n="projects.turtleNotes">FaceDetector, ScuteExtractor, SiameseNetwork, IdentityMatcher ve TurtleDatabase bileşenleriyle SOLID mimaride kurgulandı; etkileşimli Streamlit demo arayüzü içerir.</p>
+                <dl class="case-facts case-facts--single">
+                  <div>
+                    <dt data-i18n="projects.outcomeLabel">Ölçülebilir sonuç</dt>
+                    <dd><span class="fill-slot" data-fill="turtle-outcome" data-i18n="projects.outcomePending">Metrik eklenecek</span></dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="case-foot">
+                <ul class="tag-row" aria-label="TurtleFace-ID teknolojileri">
+                  <li>Python</li>
+                  <li>PyTorch</li>
+                  <li>OpenCV</li>
+                  <li>FAISS</li>
+                  <li>Streamlit</li>
+                </ul>
+                <div class="repo-links">
+                  <a href="https://github.com/mlio-n/TurtleFace-ID" target="_blank" rel="noopener noreferrer" data-track="outbound_click" data-track-label="repo_turtleface" data-i18n="projects.repoGithub">GitHub deposu</a>
+                </div>
+              </div>
             </div>
-            <a class="btn" href="https://github.com/mlio-n/TurtleFace-ID" target="_blank" rel="noopener noreferrer" data-track="outbound_click" data-track-label="repo_turtleface" data-i18n="projects.openProject">Projeyi aç</a>
+            <div class="project-media" data-slot="screen-turtle" data-kind="product" data-alt="TurtleFace-ID Streamlit demo ekran görüntüsü">
+              <span class="project-media__hint" data-i18n="projects.screenTurtleSlot">Ekran görüntüsü alanı: assets/screens/turtleface.png (16:10)</span>
+            </div>
           </article>
         </div>
       </div>
@@ -328,19 +386,19 @@ SSE akışı: açık (OpenRouter / Gemini)</code></pre>
           </div>
 
           <div class="stack-matrix">
-            <div class="stack-cell">
+            <div class="stack-cell" tabindex="0" data-reveal style="--i:0">
               <h3 data-i18n="stack.h1">Python ve FastAPI</h3>
               <p data-i18n="stack.p1">Asenkron API geçitleri, SSE kontrolü, genetik çözücüler ve derin öğrenme servisleri.</p>
             </div>
-            <div class="stack-cell">
+            <div class="stack-cell" tabindex="0" data-reveal style="--i:1">
               <h3 data-i18n="stack.h2">Kotlin ve Compose</h3>
               <p data-i18n="stack.p2">Veri odaklı yerel Android uygulamaları ve LLM destekli mobil arayüzler.</p>
             </div>
-            <div class="stack-cell">
+            <div class="stack-cell" tabindex="0" data-reveal style="--i:2">
               <h3 data-i18n="stack.h3">C# ve .NET 10</h3>
               <p data-i18n="stack.p3">Katmanlı mimari, çift kayıtlı finansal muhasebe modelleri, EF Core ve PostgreSQL.</p>
             </div>
-            <div class="stack-cell">
+            <div class="stack-cell" tabindex="0" data-reveal style="--i:3">
               <h3 data-i18n="stack.h4">React ve TypeScript</h3>
               <p data-i18n="stack.p4">GIS anomali ekranları, operasyon panelleri ve tip güvenli istemci mimarileri.</p>
             </div>
@@ -392,10 +450,26 @@ SSE akışı: açık (OpenRouter / Gemini)</code></pre>
           </div>
         </div>
 
-        <div class="sheet contact-sheet">
+        <div class="sheet contact-sheet" data-reveal style="--i:1">
           <div class="contact-sheet__info">
-            <h3 data-i18n="contact.formHeading">Doğrudan mesaj gönder</h3>
-            <p data-i18n="contact.formLead">Staj fırsatları, proje fikirleri veya teknik iş birlikleri için formu doldurabilirsiniz.</p>
+            <div>
+              <h3 data-i18n="contact.formHeading">Doğrudan mesaj gönder</h3>
+              <p data-i18n="contact.formLead">Staj fırsatları, proje fikirleri veya teknik iş birlikleri için formu doldurabilirsiniz.</p>
+            </div>
+            <dl class="contact-facts">
+              <div class="contact-facts__row">
+                <dt data-i18n="contact.metaPeriodLabel">Staj dönemi</dt>
+                <dd data-i18n="contact.metaPeriodVal">15 Şubat / 13 Haziran 2027 (İME)</dd>
+              </div>
+              <div class="contact-facts__row">
+                <dt data-i18n="contact.metaLocationLabel">Konum</dt>
+                <dd><span class="fill-slot" data-fill="location" data-i18n="contact.metaLocationVal">Konum / çalışma şekli eklenecek</span></dd>
+              </div>
+              <div class="contact-facts__row">
+                <dt data-i18n="contact.metaReplyLabel">Yanıt süresi</dt>
+                <dd><span class="fill-slot" data-fill="reply-sla" data-i18n="contact.metaReplyVal">Yanıt süresi eklenecek</span></dd>
+              </div>
+            </dl>
           </div>
 
           <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
@@ -448,7 +522,7 @@ SSE akışı: açık (OpenRouter / Gemini)</code></pre>
     </div>
   </footer>
 
-  <script src="./i18n.js?v=20261225"></script>
+  <script src="./i18n.js?v=20261225b"></script>
   <script>
     (function () {
       const dict = window.SITE_I18N || {};
@@ -456,6 +530,9 @@ SSE akışı: açık (OpenRouter / Gemini)</code></pre>
       let currentLang = 'tr';
       let currentProxyMode = 'ok';
       let activeLink = null;
+      let simTimer = null;
+      let simStep = 0;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       function trackEvent(eventName, params) {
         if (typeof window.gtag === 'function') {
@@ -475,6 +552,36 @@ SSE akışı: açık (OpenRouter / Gemini)</code></pre>
       const stateEl = document.getElementById('proxy-state');
       const screen = document.querySelector('.proxy-screen');
 
+      function formatTtl(sec, lang) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        const pad = String(s).padStart(2, '0');
+        return lang === 'en' ? m + 'm ' + pad + 's' : m + ' dk ' + pad + ' sn';
+      }
+
+      function stopSimTicker() {
+        if (simTimer) {
+          clearInterval(simTimer);
+          simTimer = null;
+        }
+      }
+
+      function startSimTicker() {
+        stopSimTicker();
+        if (reducedMotion || currentProxyMode !== 'ok') return;
+        simStep = 0;
+        simTimer = setInterval(() => {
+          if (document.hidden || currentProxyMode !== 'ok') return;
+          const langPack = dict[currentLang] || dict.tr;
+          const mode = langPack.proxyStates.ok;
+          simStep = (simStep + 1) % 8;
+          const curSpent = (mode.spentBase + simStep * 0.04).toFixed(2);
+          const curTtl = Math.max(0, mode.ttlSec - simStep * 2);
+          spent.textContent = '$' + curSpent + ' / $5.00';
+          ttl.textContent = formatTtl(curTtl, currentLang);
+        }, 2200);
+      }
+
       function renderProxyState(modeKey, animate) {
         const langPack = dict[currentLang] || dict.tr;
         const mode = langPack && langPack.proxyStates && langPack.proxyStates[modeKey];
@@ -482,15 +589,32 @@ SSE akışı: açık (OpenRouter / Gemini)</code></pre>
         currentProxyMode = modeKey;
         badge.textContent = mode.badge;
         badge.dataset.alert = String(modeKey !== 'ok');
-        trace.textContent = mode.trace;
-        spent.textContent = mode.spent;
-        ttl.textContent = mode.ttl;
+        trace.innerHTML = '';
+        const codeEl = document.createElement('code');
+        mode.lines.forEach((line, idx) => {
+          const span = document.createElement('span');
+          span.className = 'trace-line';
+          span.style.setProperty('--line-i', String(idx));
+          span.textContent = line;
+          if (idx === mode.lines.length - 1) {
+            const cur = document.createElement('span');
+            cur.className = 'trace-cursor';
+            cur.setAttribute('aria-hidden', 'true');
+            span.appendChild(cur);
+          }
+          codeEl.appendChild(span);
+        });
+        trace.appendChild(codeEl);
+        spent.textContent = '$' + mode.spentBase.toFixed(2) + ' / $5.00';
+        ttl.textContent = mode.ttlFmt;
         stateEl.textContent = mode.state;
         if (animate && screen) {
           screen.classList.remove('is-snap');
           void screen.offsetWidth;
           screen.classList.add('is-snap');
         }
+        if (modeKey === 'ok') startSimTicker();
+        else stopSimTicker();
       }
 
       radios.forEach((radio) => {
