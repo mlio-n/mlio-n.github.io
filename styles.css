@@ -2,7 +2,7 @@
  * hero: Stage · nav: masthead · footer: mast · imagery: one duotone documentary photograph, product sample in burner-key-live · signature: architectural 3px shared-rule ledger with live Burner-Key reverse proxy state inspector
  * axes: light/grotesk-heavy/chromatic-yellow · posture: committed · contrast: pass · fold: pass · finish-review: subagent · 7 findings · 7 resolved · gap: none · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: S, generic section heads replaced with Muzaffer's concrete engineering nouns and real build artifacts */
-@import url("./tokens.css?v=20261225b");
+@import url("./tokens.css?v=20261226a");
 @import url("./base.css?v=20261222");
 
 html {
@@ -28,8 +28,7 @@ html {
 
 /* Brutal typography */
 h1,
-h2,
-.display {
+h2 {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
   text-transform: uppercase;
@@ -44,15 +43,8 @@ h3 {
   line-height: 1.15;
 }
 
-p mark {
-  position: relative;
-  display: inline;
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
-  padding-inline: var(--space-2xs);
-}
-
 .hero-lead mark {
+  position: relative;
   display: inline-block;
   isolation: isolate;
   background: transparent;
@@ -84,10 +76,16 @@ a {
   text-underline-offset: 0.18em;
 }
 
-a:hover {
+a:hover,
+a:focus-visible {
   background: var(--color-accent);
   color: var(--color-accent-ink);
   text-decoration: none;
+}
+
+:focus-visible {
+  outline: var(--rule-bar) solid var(--color-focus);
+  outline-offset: var(--space-3xs);
 }
 
 code,
@@ -133,8 +131,7 @@ pre {
   box-shadow: none;
 }
 
-.btn:disabled,
-.btn[aria-disabled="true"] {
+.btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
   transform: none;
@@ -240,9 +237,11 @@ label {
   flex-shrink: 0;
 }
 
-.wordmark:hover {
+.wordmark:hover,
+.wordmark:focus-visible {
   background: var(--color-accent);
   color: var(--color-accent-ink);
+  outline-offset: calc(-1 * var(--rule-bar));
 }
 
 .mast-right {
@@ -307,9 +306,11 @@ label {
   white-space: nowrap;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a:focus-visible {
   background: var(--color-accent);
   color: var(--color-accent-ink);
+  outline-offset: calc(-1 * var(--rule-bar));
 }
 
 .nav-links a[aria-current="location"] {
@@ -336,9 +337,11 @@ label {
   cursor: pointer;
 }
 
-.lang-toggle:hover {
+.lang-toggle:hover,
+.lang-toggle:focus-visible {
   background: var(--color-accent);
   color: var(--color-accent-ink);
+  outline-offset: calc(-1 * var(--rule-bar));
 }
 
 .lang-toggle:active {
@@ -464,6 +467,7 @@ label {
   color: var(--color-accent-ink);
   transform: translate(-4px, -4px);
   box-shadow: 4px 4px 0 var(--color-paper);
+  outline-color: var(--color-accent);
 }
 
 .directory-name {
@@ -595,9 +599,11 @@ label {
   font-weight: 700;
 }
 
-.ledger-bar a:hover {
+.ledger-bar a:hover,
+.ledger-bar a:focus-visible {
   background: var(--color-accent);
   color: var(--color-accent-ink);
+  outline-color: var(--color-accent);
 }
 
 .ledger-grid {
@@ -613,7 +619,9 @@ label {
   padding: var(--space-xl);
 }
 
-.case-lead-slot[data-slot] {
+.case-lead-slot {
+  position: relative;
+  overflow: hidden;
   grid-column: 8 / 13;
   background: var(--color-paper);
   color: var(--color-ink);
@@ -651,18 +659,14 @@ label {
   padding: var(--space-xl);
 }
 
-/* Role and measurable outcome metadata */
+/* Role metadata */
 .case-facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-md);
   margin: var(--space-lg) 0 0;
   padding-top: var(--space-md);
   border-top: var(--rule-hair) solid var(--color-rule);
-}
-
-.case-facts--single {
-  grid-template-columns: minmax(0, 1fr);
 }
 
 .case-facts dt {
@@ -810,8 +814,12 @@ label {
 }
 
 .proxy-radio input:focus-visible + label {
-  outline: 2px solid var(--color-focus);
-  outline-offset: -3px;
+  outline: var(--rule-bar) solid var(--color-focus);
+  outline-offset: -4px;
+}
+
+.proxy-radio input:checked:focus-visible + label {
+  outline-color: var(--color-accent);
 }
 
 .proxy-screen {
@@ -1077,7 +1085,9 @@ label {
   line-height: 1.5;
 }
 
-.stack-cell:hover p {
+.stack-cell:hover p,
+.stack-cell:focus-within p,
+.stack-cell:focus-visible p {
   color: var(--color-accent-ink);
 }
 
@@ -1184,6 +1194,7 @@ label {
   color: var(--color-accent-ink);
   transform: translate(-4px, -4px);
   box-shadow: 4px 4px 0 var(--color-paper);
+  outline-color: var(--color-accent);
 }
 
 .dispatch-cells {
@@ -1316,8 +1327,8 @@ label {
   font-family: var(--font-body);
   font-size: var(--text-md);
   line-height: 1.4;
-  outline: 2px solid transparent;
-  outline-offset: -4px;
+  outline: var(--rule-bar) solid transparent;
+  outline-offset: -5px;
 }
 
 .form-field textarea {
@@ -1333,12 +1344,6 @@ label {
 .form-field input[aria-invalid="true"],
 .form-field textarea[aria-invalid="true"] {
   border-color: var(--color-error);
-}
-
-.form-field input:disabled,
-.form-field textarea:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
 }
 
 .form-foot {
@@ -1483,10 +1488,6 @@ label {
 }
 
 @media (max-width: 60rem) {
-  .hero-wrap {
-    min-height: auto;
-  }
-
   .hero-sheet,
   .stack-layout,
   .life-grid,
@@ -1496,12 +1497,8 @@ label {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .case-facts {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .case-lead-copy,
-  .case-lead-slot[data-slot],
+  .case-lead-slot,
   .case-col-a,
   .case-col-b {
     grid-column: 1 / -1;
@@ -1529,7 +1526,6 @@ label {
     --gutter: max(16px, env(safe-area-inset-left));
     --section-gap-s: 40px;
     --section-gap: 56px;
-    --section-gap-l: 64px;
   }
 
   html {

@@ -11,7 +11,19 @@ window.SITE_I18N = {
       contact: 'İletişim'
     },
     langToggle: 'EN',
+    langTarget: 'en',
     langAria: 'Switch language to English',
+    aria: {
+      home: 'Muzaffer Sarıarslan ana sayfa',
+      nav: 'Ana menü',
+      directory: 'Proje dizini',
+      tagsBurner: 'Burner-Key teknolojileri',
+      tagsBistai: 'BISTAI teknolojileri',
+      tagsFleet: 'Smart Fleet teknolojileri',
+      tagsTurtle: 'TurtleFace-ID teknolojileri',
+      manifesto: 'Mühendislik yaklaşımı ve mimari ilkeler',
+      footerNav: 'Alt bağlantılar'
+    },
     hero: {
       title: 'Proxy sistemleri, mobil ve yapay zeka',
       leadBefore: 'Backend, mobil ve ',
@@ -50,8 +62,7 @@ window.SITE_I18N = {
       fleetSummary: 'Yük bağımlı genetik algoritma ve OSRM yol ağları üzerinde çalışan kurye rota optimizasyonu paneli.',
       fleetNotes: 'Nominatim ile adresleri çözümler, Shapely ile coğrafi anomalileri ayıklar ve OX1 ile 2-Opt operatörleriyle rotayı sıralar.',
       turtleSummary: 'Deniz kaplumbağalarını göz çevresi (post-ocular) pul desenlerinden bireysel olarak tanıyan yapay zeka kimlik eşleştirme hattı.',
-      turtleNotes: 'FaceDetector, ScuteExtractor, SiameseNetwork, IdentityMatcher ve TurtleDatabase bileşenleriyle SOLID mimaride kurgulandı; etkileşimli Streamlit demo arayüzü içerir.',
-      openProject: 'Projeyi aç'
+      turtleNotes: 'FaceDetector, ScuteExtractor, SiameseNetwork, IdentityMatcher ve TurtleDatabase bileşenleriyle SOLID mimaride kurgulandı; etkileşimli Streamlit demo arayüzü içerir.'
     },
     proxyStates: {
       ok: {
@@ -104,6 +115,7 @@ window.SITE_I18N = {
       cap3: 'Genetik rota çözücüsü ve Siamese vektör arama'
     },
     life: {
+      photoAlt: 'Karanlık kabinde dijital mikser üzerinde çalışan eller',
       caption: 'Karanlık kabinde canlı mikser kontrolü ve frekans dengesi.',
       heading: 'Antrenman, kitap ve mikser',
       lead: 'Yazılım temposunu üç sabit alışkanlıkla dengeliyorum.',
@@ -154,8 +166,7 @@ window.SITE_I18N = {
       error: 'Mesaj gönderilemedi. Lütfen doğrudan e-posta ile ulaşın.',
       invalidName: 'Lütfen adınızı ve soyadınızı girin.',
       invalidEmail: 'Lütfen geçerli bir e-posta adresi girin.',
-      invalidMessage: 'Lütfen mesaj alanını doldurun.',
-      notConfigured: 'Form henüz aktif değil: WEB3FORMS_ACCESS_KEY anahtarı tanımlanmalı.'
+      invalidMessage: 'Lütfen mesaj alanını doldurun.'
     },
     footer: {
       email: 'E-posta',
@@ -174,7 +185,19 @@ window.SITE_I18N = {
       contact: 'Contact'
     },
     langToggle: 'TR',
+    langTarget: 'tr',
     langAria: 'Dili Türkçeye çevir',
+    aria: {
+      home: 'Muzaffer Sarıarslan home',
+      nav: 'Primary navigation',
+      directory: 'Project directory',
+      tagsBurner: 'Burner-Key technologies',
+      tagsBistai: 'BISTAI technologies',
+      tagsFleet: 'Smart Fleet technologies',
+      tagsTurtle: 'TurtleFace-ID technologies',
+      manifesto: 'Engineering philosophy and architectural principles',
+      footerNav: 'Footer links'
+    },
     hero: {
       title: 'Proxy systems, mobile and AI',
       leadBefore: 'Junior software developer (4th-year CS student) building backend, mobile, and ',
@@ -213,8 +236,7 @@ window.SITE_I18N = {
       fleetSummary: 'Courier delivery route optimization and GIS anomaly dashboard built on a load-dependent genetic algorithm and OSRM road networks.',
       fleetNotes: 'Geocodes addresses via Nominatim, screens spatial anomalies with Shapely, and sequences routes using OX1 crossover and 2-Opt mutation.',
       turtleSummary: 'Computer vision pipeline identifying individual sea turtles from post-ocular facial scute patterns.',
-      turtleNotes: 'Engineered with SOLID modules (FaceDetector, ScuteExtractor, SiameseNetwork, IdentityMatcher, TurtleDatabase) and an interactive Streamlit demo interface.',
-      openProject: 'Open project'
+      turtleNotes: 'Engineered with SOLID modules (FaceDetector, ScuteExtractor, SiameseNetwork, IdentityMatcher, TurtleDatabase) and an interactive Streamlit demo interface.'
     },
     proxyStates: {
       ok: {
@@ -267,6 +289,7 @@ window.SITE_I18N = {
       cap3: 'Genetic route solvers and Siamese vector matching'
     },
     life: {
+      photoAlt: 'Hands operating a digital mixer in a dark booth',
       caption: 'Live digital mixer control and frequency balance in a dark booth.',
       heading: 'Training, books and mixer',
       lead: 'Balancing intensive engineering work with three steady habits.',
@@ -317,8 +340,7 @@ window.SITE_I18N = {
       error: 'Could not send message. Please email me directly instead.',
       invalidName: 'Please enter your full name.',
       invalidEmail: 'Please enter a valid email address.',
-      invalidMessage: 'Please write a message.',
-      notConfigured: 'Form not connected yet: replace WEB3FORMS_ACCESS_KEY first.'
+      invalidMessage: 'Please write a message.'
     },
     footer: {
       email: 'Email',
