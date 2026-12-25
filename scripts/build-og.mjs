@@ -12,106 +12,72 @@ const ogHtml = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@700;900&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   body {
     margin: 0;
     width: 1200px;
     height: 630px;
-    background: #f7f6f2;
-    color: #111110;
+    background: #111110;
+    color: #f7f6f2;
     font-family: 'Libre Franklin', ui-sans-serif, system-ui, sans-serif;
-    display: grid;
-    padding: 28px;
+    padding: 24px;
   }
   .frame {
+    width: 100%;
+    height: 100%;
+    border: 10px solid #f7f6f2;
     display: grid;
-    grid-template-rows: 108px 1fr 104px;
-    border: 6px solid #111110;
-    background: #f7f6f2;
+    grid-template-rows: 106px 1fr 114px;
   }
   .top {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0 44px;
-    background: #111110;
-    color: #f7f6f2;
-    border-bottom: 6px solid #111110;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
+    justify-content: center;
     gap: 20px;
-  }
-  .brand-name {
-    font-size: 34px;
+    border-bottom: 8px solid #f7f6f2;
+    font-size: 46px;
     font-weight: 900;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
-  }
-  .status {
-    background: #e8f020;
-    color: #111110;
-    font-size: 20px;
-    font-weight: 900;
-    padding: 10px 18px;
-    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    color: #f7f6f2;
   }
   .mid {
+    display: grid;
+    place-items: center;
+  }
+  .name-stack {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 0 44px;
+    align-items: center;
+    gap: 10px;
   }
-  h1 {
-    margin: 0;
-    font-size: 80px;
+  .first,
+  .last {
+    font-size: 86px;
     font-weight: 900;
-    line-height: 1.03;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.035em;
+    line-height: 0.96;
     text-transform: uppercase;
+    white-space: nowrap;
   }
-  .sub {
-    margin: 22px 0 0;
-    font-size: 28px;
-    font-weight: 700;
-    color: #2f2e2b;
+  .first {
+    color: #f7f6f2;
   }
-  .sub mark {
+  .last {
     background: #e8f020;
     color: #111110;
-    padding: 2px 8px;
+    padding: 6px 22px 10px;
   }
-  .bottom {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: stretch;
-    border-top: 6px solid #111110;
-  }
-  .stack {
+  .bot {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 0 44px;
-    font-size: 22px;
-    font-weight: 700;
-  }
-  .chip {
-    border: 3px solid #111110;
-    padding: 6px 14px;
+    justify-content: center;
     background: #f7f6f2;
-  }
-  .domain {
-    display: flex;
-    align-items: center;
-    padding: 0 44px;
-    background: #111110;
-    color: #e8f020;
-    font-size: 32px;
+    color: #111110;
+    font-size: 44px;
     font-weight: 900;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
   }
 </style>
@@ -119,31 +85,22 @@ const ogHtml = `<!doctype html>
 <body>
   <div class="frame">
     <div class="top">
-      <div class="brand">
-        <svg width="48" height="48" viewBox="0 0 100 100">
-          <g fill="#f7f6f2">
-            <polygon points="4,88 22,12 40,12 22,88"/>
-            <polygon points="44,12 60,12 48,64 32,64"/>
-            <polygon points="62,88 80,12 96,12 78,88"/>
-          </g>
-        </svg>
-        <span class="brand-name">Muzaffer Sarıarslan</span>
-      </div>
-      <span class="status">Spring 2027 Internship</span>
+      <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="#f7f6f2">
+          <polygon points="4,88 22,12 40,12 22,88"/>
+          <polygon points="44,12 60,12 48,64 32,64"/>
+          <polygon points="62,88 80,12 96,12 78,88"/>
+        </g>
+      </svg>
+      <span>muzaffer.me</span>
     </div>
     <div class="mid">
-      <h1>Proxy Systems,<br>Mobile &amp; AI</h1>
-      <p class="sub">Junior developer building <mark>backend, mobile &amp; AI systems.</mark></p>
-    </div>
-    <div class="bottom">
-      <div class="stack">
-        <span class="chip">Python / FastAPI</span>
-        <span class="chip">C# / .NET 10</span>
-        <span class="chip">Kotlin</span>
-        <span class="chip">React</span>
+      <div class="name-stack">
+        <span class="first">MUZAFFER</span>
+        <mark class="last">SARIARSLAN</mark>
       </div>
-      <div class="domain">muzaffer.me</div>
     </div>
+    <div class="bot">BACKEND / MOBILE / AI</div>
   </div>
 </body>
 </html>`;
