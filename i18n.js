@@ -1,7 +1,6 @@
 window.SITE_I18N = {
   tr: {
-    pageTitle: 'Muzaffer Sarıarslan | Yazılım Geliştirici',
-    metaDescription: 'Bilgisayar Mühendisliği 4. sınıf öğrencisi Muzaffer Sarıarslan. Backend, mobil ve yapay zeka entegrasyonlu sistemler geliştiren yazılım geliştirici.',
+    metaDescription: 'Muzaffer Sarıarslan | Software Developer. Bilgisayar Mühendisliği 4. sınıf öğrencisi. Backend, mobil ve yapay zeka sistemleri geliştiriyor.',
     skip: 'İçeriğe geç',
     status: '2027 bahar stajına açık',
     nav: {
@@ -174,7 +173,6 @@ window.SITE_I18N = {
     }
   },
   en: {
-    pageTitle: 'Muzaffer Sarıarslan | Junior Software Engineer',
     metaDescription: 'Junior software developer and 4th-year Computer Engineering student Muzaffer Sarıarslan. Building backend, mobile, and AI-integrated systems.',
     skip: 'Skip to content',
     status: 'Open for Spring 2027 Internship',
