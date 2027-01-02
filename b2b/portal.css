@@ -1318,7 +1318,7 @@ body:has(#quick:not([hidden]):not(:empty)) footer {
     background: white;
   }
   .dialog-head:before {
-    content: 'Vira Motor • Örnek sipariş';
+    content: 'Vira Motor • Demo';
   }
 }
 

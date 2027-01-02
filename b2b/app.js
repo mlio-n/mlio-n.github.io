@@ -1,16 +1,16 @@
+import { accountView, statementPreview, paymentForm } from './account-view.js';
+import { downloadCsv, statementRows } from './statement.js';
 import {
   products,
   day,
   stages,
   branches,
-  limit,
   sum,
   quote,
   credit,
   place,
   advance,
   pay,
-  invoices,
   reserve,
   paid,
   collect,
@@ -342,39 +342,15 @@ function orderDetail(o, submitted = false) {
     ${next}${btn('print', icon('printer') + 'Siparişi yazdır', 'btn')}`,
   );
 }
+let period = 0;
 function finance() {
-  const { debt, held, free } = credit(db);
+  const admin = center();
   return (
     heading(
-      center() ? 'Ege Motor · Cari hesap' : 'Cari Hesabım',
-      '30 gün vadeli açık hesap · Ödemeler en eski borçtan düşer.',
-      !center() && debt ? btn('pay', icon('wallet') + 'Ödeme yap', 'btn primary') : '',
-    ) +
-    stats([
-      ['Toplam limit', money(limit)],
-      ['Açık borç', money(debt)],
-      ['Ayrılan limit', money(held)],
-      ['Kullanılabilir limit', money(free)],
-    ]) +
-    tabs(['Hesap hareketleri', 'Açık borçlar']) +
-    `<div class="records">${
-      tab
-        ? invoices(db)
-            .map((l) =>
-              btn(
-                'order:' + l.order,
-                `<b>SP-${l.order}</b><span class="grow">Vade · ${date(l.due)}</span>${l.due < Date.now() ? tag('Gecikmiş', 'red') : ''}<b>${money(l.remaining)}</b>`,
-                'record row',
-              ),
-            )
-            .join('') || empty('Açık borç yok')
-        : db.ledger
-            .map(
-              (l) =>
-                `<div class="record row">${icon(l.order ? 'receipt-text' : 'wallet')}<div class="grow">${l.order ? btn('order:' + l.order, 'Sevk · SP-' + l.order, 'text') : esc(l.method) + ' · Ödeme'}<small>${date(l.at)}</small></div><b class="${l.order ? '' : 'green'}">${l.order ? '+ ' : '− '}${money(Math.abs(l.amount))}</b></div>`,
-            )
-            .join('')
-    }</div>`
+      admin ? 'Ege Motor · Cari hesap' : 'Cari Hesabım',
+      'Ödeme vadesi sevkten itibaren 30 gün. Ödemeler en eski borçtan düşer.',
+      !admin && credit(db).debt ? btn('pay', icon('wallet') + 'Ödeme yap', 'btn primary') : '',
+    ) + accountView(db, admin, tab, period, tabs)
   );
 }
 const state = (b) => (!b.sale ? 0 : b.sale.plate ? 2 : 1);
@@ -617,16 +593,17 @@ function click(action) {
         ['Stok kodu', 'Ürün', 'Özellik', 'Bayi fiyatı (TL)', 'KDV dahil (TL)', 'Merkez stoğu'],
         ...products.map((p) => [p.sku, p.name, p.color, p.price, p.price * 1.2, db.stock[p.id]]),
       ];
-      const url = URL.createObjectURL(
-        new Blob(['\ufeff' + rows.map((r) => r.join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }),
-      );
-      const el = document.createElement('a');
-      el.href = url;
-      el.download = 'Vira-Motor-demo.csv';
-      el.click();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      downloadCsv('Vira-Motor-demo', rows);
       return;
     }
+    case 'statement':
+      return show('Hesap ekstresi', statementPreview(db, period), true);
+    case 'statement-csv':
+      return downloadCsv('Ege-Motor-ekstre', statementRows(db, period));
+    case 'all-dates':
+      period = 0;
+      render();
+      return;
     case 'campaign':
       return show(
         'Bayi kampanyası',
@@ -750,16 +727,8 @@ function click(action) {
       render();
       return orderDetail(o);
     case 'pay':
-      return show(
-        'Demo ödemesi',
-        `<p>Gerçek ödeme alınmaz. Tutar en eski borçtan başlayarak düşülür.</p>${pair('Borç', money(credit(db).debt))}` +
-          form(
-            'pay',
-            num('amount', 'Ödeme tutarı (TL)', credit(db).debt, 1, credit(db).debt) +
-              '<label>Yöntem<select name="method"><option>Havale</option><option>Banka kartı</option></select></label>',
-            'Ödemeyi kaydet',
-          ),
-      );
+    case 'pay-next':
+      return show('Demo ödemesi', paymentForm(db, cmd === 'pay-next'));
     case 'bike':
       return bike(getBike(id));
     case 'cancelSale':
@@ -903,6 +872,12 @@ document.addEventListener('change', (e) => {
     filter[el.id === 'match-model' ? 'model' : 'type'] = el.value;
     results();
     document.getElementById(el.id).focus({ preventScroll: true });
+  }
+  if (el.id === 'period') {
+    period = Number(el.value);
+    render();
+    $('#period').focus({ preventScroll: true });
+    return;
   }
   if (el.id === 'sort') {
     filter.sort = el.value;
