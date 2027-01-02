@@ -907,7 +907,7 @@ input[type='checkbox'] {
   .cart span {
     display: none;
   }
-  .top strong {
+  .top strong.grow {
     display: none;
   }
   main {

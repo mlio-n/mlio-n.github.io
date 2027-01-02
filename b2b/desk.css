@@ -266,10 +266,6 @@ nav a.row {
 #catalog .heading {
   margin-top: 3px;
 }
-header .return-dealer {
-  font-size: 14px;
-  min-height: 44px;
-}
 @media (max-width: 1150px) {
   header nav.row {
     gap: 16px;
@@ -481,9 +477,6 @@ header .return-dealer {
   }
   #work-branch {
     font-size: 13px;
-  }
-  header .return-dealer .icon {
-    display: none;
   }
   header nav a.row {
     font-size: 11px;
