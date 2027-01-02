@@ -60,3 +60,42 @@ test('Servis, şube stoğunda olsa bile farklı modelin parçasını düşemez',
   assert.throws(() => service(db, sold, 5000, 'Kontrol', 15), /uymuyor/);
   assert.deepEqual(db.parts, stock);
 });
+
+import { previewOrder } from '../b2b/quick-order.js';
+test('Excel, elle yazılan kodlar ve Türkçe CSV aynı sepete dönüşür', () => {
+  const db = seed();
+  db.cart = { 0: 1, 10: 2 };
+  for (const input of [
+    'Stok kodu\tAdet\r\nRT-250-T\t2\r\nYP-001\t4',
+    'rt250t 2\nyp001 4',
+    '"RT-250-T";"2"\n"YP-001";"4"',
+    'RT-250-T,2\nYP-001,4',
+    'RT-250-T 1\nrt250t 1\nYP-001 4',
+  ]) {
+    const result = previewOrder(db, input);
+    assert.deepEqual(result.cart, { 0: 3, 9: 4, 10: 2 });
+    assert.deepEqual(result.errors, []);
+    assert.deepEqual(db.cart, { 0: 1, 10: 2 });
+  }
+});
+test('Toplu siparişte bozuk satır ya da ayrılan stok fazlası tüm listeyi engeller', () => {
+  const db = seed();
+  db.cart = { 0: 1 };
+  for (const input of [
+    'RT-250-T 12\nRT250t 4',
+    'LV-300-S 1',
+    'YP001;1;2',
+    'YP001 1.2',
+    'YP001 -1',
+    'YP001 1,5',
+    'YP001',
+    'YP-001 0',
+    'XYZ 21',
+    'YP-001 3\n'.repeat(201),
+  ]) {
+    const result = previewOrder(db, 'YP-002 2\n' + input);
+    assert.ok(result.errors.length > 0, input);
+    assert.ok(!result.cart);
+    assert.deepEqual(db.cart, { 0: 1 });
+  }
+});

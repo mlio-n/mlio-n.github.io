@@ -1501,3 +1501,124 @@ dialog.wide {
     min-height: 34px;
   }
 }
+
+/* Dealer tools and pasted order preview */
+.catalog-tools .btn {
+  color: var(--ink);
+  font-size: 14px;
+}
+.catalog-tools .btn .icon {
+  color: var(--orange);
+}
+.bulk-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 82px auto;
+  gap: 10px;
+  align-items: end;
+  background: var(--paper);
+  padding: 14px;
+  border-radius: 9px;
+}
+.bulk-add label,
+.bulk-add select {
+  min-width: 0;
+}
+#bulk {
+  font:
+    15px/1.65 ui-monospace,
+    monospace;
+  padding: 10px 14px;
+  resize: vertical;
+  border: 1px solid #a8b7c8;
+  border-radius: 7px;
+  color: var(--ink);
+  max-height: 38vh;
+  min-height: 100px;
+  tab-size: 4;
+}
+.bulk-tools {
+  flex-wrap: wrap;
+}
+.bulk-tools button {
+  min-height: 36px;
+  font-size: 14px;
+  color: #204e86;
+}
+.bulk-tools .text[hidden] {
+  display: none;
+}
+.hint {
+  margin-top: -10px;
+  font-size: 14px;
+}
+.bulk-summary,
+.bulk-errors {
+  display: grid;
+  gap: 9px;
+}
+.bulk-summary .thumb {
+  height: 36px;
+  width: 46px;
+}
+.bulk-summary .row {
+  border-top: 1px solid var(--border);
+  padding-top: 9px;
+}
+.bulk-summary p {
+  font-size: 13px;
+}
+.bulk-errors {
+  background: #fff4e9;
+  padding: 14px;
+  border-radius: 8px;
+}
+.bulk-error {
+  color: #902c12;
+  text-align: left;
+  padding: 5px 0;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 650px) {
+  .bulk-add {
+    grid-template-columns: minmax(0, 1fr) 75px;
+    padding: 10px;
+  }
+  .bulk-add button {
+    grid-column: 1/-1;
+  }
+  .bulk-add select {
+    font-size: 14px;
+  }
+  .bulk-summary .thumb {
+    display: none;
+  }
+  #bulk {
+    font-size: 16px;
+  }
+  #catalog .heading {
+    gap: 8px;
+  }
+  #catalog .catalog-tools {
+    flex-basis: 100%;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+  }
+  #catalog .heading .text {
+    font-size: 13px;
+    min-height: 42px;
+  }
+}
+
+[data-form='bulk'] .primary {
+  position: sticky;
+  bottom: 0;
+  box-shadow: 0 8px 0 9px white;
+}
+[data-form='bulk'] .primary:disabled {
+  opacity: 1;
+  background: #eef2f6;
+  color: var(--sub);
+  border-color: var(--border);
+}

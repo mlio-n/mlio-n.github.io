@@ -45,6 +45,7 @@ import {
   selectOptions,
   statTable,
 } from './ui.js';
+import { quickForm, quickPreview, previewOrder, highlightLine, readList } from './quick-order.js';
 import { comparison, productInfo } from './product-view.js';
 import { models, spares, matchesFor, normalize as norm, catalogRows } from './products.js';
 const status = (o) => tag(stages[o.stage], ['amber', '', '', 'green', 'red', 'red'][o.stage]);
@@ -157,7 +158,7 @@ function catalog() {
     ${btn('campaign', 'Kampanyayı incele' + icon('arrow-right', 17), 'row')}
   </section>
   <section id="catalog"><div class="heading row spread"><div class="row"><h2>Ürün Kataloğu</h2><small id="results" aria-live="polite"></small></div>
-  ${btn('prices', icon('download', 17) + 'Fiyat listesi', 'text row')}</div>
+  <div class="catalog-tools row">${btn('prices', icon('download', 17) + 'Fiyat listesi', 'text row')}${btn('bulk', icon('list-plus', 19) + 'Hızlı sipariş', 'btn')}</div></div>
   <div id="controls"></div><div id="products"></div><div id="quick"></div></section>`;
   results();
 }
@@ -227,6 +228,16 @@ function details(p) {
 }
 function compare(first, second) {
   show('Model karşılaştırma', comparison(products[first], products[second], availability), true);
+}
+function previewBulk() {
+  const value = $('#bulk').value;
+  $('#bulk-result').innerHTML = quickPreview(db, value);
+  const confirm = $('[data-form="bulk"] [type="submit"]');
+  const invalid = !!$('.bulk-error');
+  confirm.textContent = invalid ? 'Hatalı satıra git' : 'Sepete ekle ve incele';
+  confirm.disabled = !value.trim();
+  $('[data-do="bulk-example"]').hidden = !!value.trim();
+  $('.error').textContent = '';
 }
 function breakdown(b) {
   return `<div class="bill stack">${pair('Ara toplam', money(b.list))}${b.discount ? pair('Kampanya iskontosu (%5)', '− ' + money(b.discount)) : ''}
@@ -579,6 +590,28 @@ function click(action) {
       go('katalog');
       toast('Örnek veriler yüklendi.');
       return;
+    case 'bulk':
+      show('Hızlı sipariş', quickForm(), true);
+      previewBulk();
+      return;
+    case 'bulk-example':
+      $('#bulk').value = 'RT-250-T 2\nLV-125-B 1\nYP-001 4';
+      previewBulk();
+      return;
+    case 'bulk-file':
+      return $('#bulk-file').click();
+    case 'bulk-add': {
+      const quantity = $('dialog [name="units"]');
+      if (!quantity.reportValidity() || !quantity.value) throw Error('Geçerli bir adet yazın.');
+      const code = $('dialog [name="sku"]').value;
+      $('#bulk').value = [$('#bulk').value.trim(), code + ' ' + quantity.value].filter(Boolean).join('\n');
+      quantity.value = '1';
+      previewBulk();
+      $('#bulk').scrollTop = $('#bulk').scrollHeight;
+      return;
+    }
+    case 'bulk-line':
+      return highlightLine($('#bulk'), Number(id));
     case 'prices': {
       const rows = [
         ['Stok kodu', 'Ürün', 'Özellik', 'Bayi fiyatı (TL)', 'KDV dahil (TL)', 'Merkez stoğu'],
@@ -753,6 +786,20 @@ function submitForm(el) {
   const f = Object.fromEntries(new FormData(el));
   const b = getBike(id);
   switch (cmd) {
+    case 'bulk': {
+      const { cart: next, errors } = previewOrder(db, f.lines);
+      if (errors.length) {
+        if (errors[0].index != null) {
+          highlightLine($('#bulk'), errors[0].index);
+          return;
+        }
+        throw Error(errors[0].reason);
+      }
+      db.cart = next;
+      save();
+      render();
+      return cart();
+    }
     case 'search':
       filter = { ...fresh(), search: f.term };
       go('katalog');
@@ -832,6 +879,22 @@ document.addEventListener('submit', (e) => {
 document.addEventListener('change', (e) => {
   const el = e.target;
   if (el.name === 'branch') draft.branch = el.value;
+  if (el.id === 'bulk-file' && el.files[0]) {
+    const area = $('#bulk');
+    const file = el.files[0];
+    el.value = '';
+    readList(file)
+      .then((source) => {
+        if (area.isConnected && modal.open) {
+          area.value = source;
+          previewBulk();
+        }
+      })
+      .catch((err) => {
+        if (area.isConnected) $('.error').textContent = err.message;
+      });
+    return;
+  }
   if (el.id === 'compare-0' || el.id === 'compare-1') {
     compare($('#compare-0').value, $('#compare-1').value);
     document.getElementById(el.id).focus({ preventScroll: true });
@@ -865,6 +928,7 @@ document.addEventListener('input', (e) => {
     filter.search = el.value;
     results();
   }
+  if (el.id === 'bulk') previewBulk();
   if (el.id === 'find') {
     query = el.value;
     const temp = document.createElement('div');
