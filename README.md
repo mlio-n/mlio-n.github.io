@@ -15,12 +15,12 @@ Muzaffer Sarıarslan kişisel portföy sitesi. GitHub Pages üzerinden `muzaffer
 
 [Demoyu aç](https://muzaffer.me/b2b/) · Kurgusal bir distribütör ve iki şubeli bir bayi için hazırlanmış Türkçe sipariş ve satış simülasyonu.
 
-1. Katalogdan üç motosiklet ekleyip sepetteki ek iskontoyu inceleyin. Şubeyi seçerek sipariş verin.
-2. Sipariş içinden merkeze geçin. Onaylayıp sevk edin. Ayrılan limit, sevkte 30 gün vadeli cari borca dönüşür.
-3. Bayiye dönüp teslim alın. Bayi stoğunda her araç ayrı bir şasiyle görünür.
-4. Bir araç seçin, örnek müşteri ve kapora girin. Kalanı tahsil edip örnek bir plaka ile teslim edin.
-5. Servis kaydında parça seçin ve şube stoğunun değiştiğini kontrol edin. Tekrar denemek için sayfa altından demoyu sıfırlayın.
+1. Bayi panelinde Nazilli şubesini seçin. Eksik hava filtresini Efeler’den aktarın.
+2. Yeni sipariş ile kataloğu açın. Üç motosiklet ekleyip iskontoyu inceleyin, teslimat şubesini seçin ve siparişi gönderin.
+3. Siparişte **Sevk talep et** seçeneğini onaylayın. Demo merkezi ayrılan ürünleri otomatik sevk eder. Tutar 30 gün vadeli cari borca dönüşür.
+4. Teslim aldığınız araçları stokta açın. Bir araç seçin, örnek müşteri ve bedel girip fiyat teklifi hazırlayın. Tekliften rezervasyona geçerek kapora alın.
+5. Bayi panelinden kalanı tahsil edin ve plakayı girin. Plakayla arayıp servis kaydı açın. Kullanılan parça şubenin stoğundan düşer.
 
-Veriler tarayıcının yerel depolama alanında tutulur. İki rol aynı tarayıcıda aynı kayıtlar üzerinde çalışır. Gerçek kimlik doğrulama, ERP bağlantısı, sipariş veya ödeme aktarımı yoktur. Gerçek müşteri bilgisi girmeyin.
+Dağıtım merkezinin manuel onay, ret ve depo işlemlerine sayfanın altından ulaşabilirsiniz. Bayi ve merkez aynı tarayıcıdaki örnek kayıtları kullanır. Gerçek kimlik doğrulama, ERP bağlantısı, sipariş veya ödeme aktarımı yoktur. Gerçek müşteri bilgisi girmeyin.
 
-Yerelde çalıştırmak için depo kökünde `python -m http.server 8000 --bind 127.0.0.1` komutunu çalıştırın ve [yerel demoyu](http://127.0.0.1:8000/b2b/) açın. İş kurallarını Node.js 24 ile `node --test scripts/b2b.test.mjs` komutuyla sınayabilirsiniz.
+Yerelde çalıştırmak için depo kökünde `python -m http.server 8000 --bind 127.0.0.1` komutunu çalıştırın ve [yerel demoyu](http://127.0.0.1:8000/b2b/) açın. İş kurallarını Node.js 24 ile `node --test scripts/b2b*.mjs` komutuyla sınayabilirsiniz.

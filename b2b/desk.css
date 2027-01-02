@@ -1,0 +1,540 @@
+/* Dealer work list */
+:root {
+  --radius: 9px;
+  --paper: #f4f6f8;
+  --border: #d9dfe6;
+}
+header .top > .row {
+  height: 68px;
+}
+header .brand img {
+  width: 37px;
+}
+header .brand b {
+  font-size: 24px;
+}
+header .brand span {
+  font-size: 20px;
+}
+header .tools {
+  gap: 15px;
+}
+header nav.row {
+  gap: clamp(16px, 2.2vw, 34px);
+}
+nav a.row {
+  height: 50px;
+  font-size: 14px;
+  gap: 7px;
+}
+.firm {
+  font-size: 14px;
+  font-weight: 640;
+  white-space: nowrap;
+}
+.firm span {
+  color: var(--sub);
+  font-weight: 470;
+}
+.lookup {
+  position: relative;
+  flex: 1;
+  max-width: 570px;
+  min-width: 0;
+}
+.lookup .search {
+  max-width: none;
+}
+.top .search,
+.btn,
+.cart,
+.sort,
+.tabs button {
+  border-radius: 6px;
+}
+#matches {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  z-index: 9;
+  max-height: min(59dvh, 520px);
+  overflow: auto;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  box-shadow: 0 8px 22px #101e3117;
+  padding: 6px;
+}
+#matches h3,
+#matches p {
+  font-size: 14px;
+  letter-spacing: 0;
+  padding: 9px 12px;
+}
+#matches h3 {
+  background: var(--paper);
+  color: #4f5e72;
+  font-size: 13px;
+}
+.lookup-result {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: space-between;
+  padding: 10px 12px;
+  gap: 12px;
+  width: 100%;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.lookup-result:hover,
+.lookup-result:focus-visible {
+  background: #f1f4f8;
+}
+.lookup-result small {
+  font-size: 13px;
+  margin-top: 2px;
+}
+.desk-heading,
+.work-head,
+.next-due {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.desk-heading {
+  margin: 6px 0 22px;
+}
+.desk-heading p {
+  margin-top: 4px;
+  font-size: 15px;
+}
+.desk-actions {
+  gap: 12px;
+}
+.desk-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(340px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.desk-side {
+  display: grid;
+  gap: 20px;
+}
+.desk-layout h2 {
+  font-size: 20px;
+}
+.work,
+.desk-account {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #fff;
+  overflow: hidden;
+}
+.work-head {
+  padding: 14px 23px;
+}
+#work-branch {
+  width: auto;
+  font-size: 14px;
+  min-height: 42px;
+}
+.work-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 92px 1fr auto 18px;
+  gap: 18px;
+  align-items: center;
+  text-align: left;
+  padding: 16px 22px;
+  border-top: 1px solid #e4e8ee;
+  min-height: 96px;
+}
+.work-image {
+  width: 100%;
+  height: 62px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.work-next {
+  font-size: 14px;
+  text-align: right;
+  color: #204e7a;
+}
+.work-row strong {
+  font-weight: 640;
+  font-size: 16px;
+}
+.work-next b {
+  font-weight: 630;
+}
+.work-row small {
+  margin-top: 5px;
+  font-size: 13px;
+}
+.work-row > .icon {
+  color: #627491;
+}
+.work-row:hover,
+.more-jobs summary:hover {
+  background: #f6f9fc;
+}
+.work-row:focus-visible,
+.more-jobs summary:focus-visible {
+  outline-offset: -3px;
+}
+.more-jobs summary {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  cursor: pointer;
+  font-weight: 600;
+  color: #204e7a;
+}
+.desk-account {
+  padding: 11px 22px 0;
+  font-variant-numeric: tabular-nums;
+}
+.desk-account > .row {
+  min-height: 37px;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.desk-account > .row:first-child {
+  margin-bottom: 10px;
+}
+.desk-account a {
+  color: #204e7a;
+  gap: 4px;
+}
+.desk-account > .row span {
+  color: #546479;
+  font-size: 14px;
+}
+.next-due {
+  margin: 15px -22px 0;
+  border-top: 1px solid var(--border);
+  padding: 17px 22px;
+  background: #f9fafc;
+}
+.next-due strong {
+  display: block;
+  font-size: 21px;
+  letter-spacing: -0.03em;
+  margin-top: 3px;
+}
+.next-due small {
+  font-size: 13px;
+}
+.desk-account > p {
+  margin: 15px 0;
+}
+.desk-promo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  background:
+    linear-gradient(90deg, #081729 1%, #081729db 28%, #08172900 69%),
+    url(assets/road.webp) right center/cover no-repeat,
+    #081729;
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 23px;
+  min-height: 184px;
+  justify-content: center;
+}
+.desk-promo strong {
+  font-size: clamp(21px, 1.9vw, 26px);
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+  max-width: 62%;
+  margin-top: 3px;
+}
+.desk-promo .row {
+  font-size: 14px;
+  color: #ffae7d;
+  margin-top: 18px;
+}
+.desk-promo:hover .row {
+  text-decoration: underline;
+}
+#catalog .heading {
+  margin-top: 3px;
+}
+header .return-dealer {
+  font-size: 14px;
+  min-height: 44px;
+}
+@media (max-width: 1150px) {
+  header nav.row {
+    gap: 16px;
+  }
+  .desk-layout {
+    gap: 17px;
+  }
+  .work-row {
+    grid-template-columns: 72px 1fr auto 16px;
+    gap: 12px;
+    padding: 15px;
+  }
+}
+@media (max-width: 1050px) {
+  header nav.row {
+    gap: 0;
+  }
+  header nav a.row {
+    height: auto;
+    font-size: 13px;
+  }
+  body:not(.catalog-page) .top .lookup .search {
+    display: flex;
+  }
+  .bar nav a[href='#panel'] {
+    display: none;
+  }
+  .bar .mobile {
+    gap: 6px;
+    min-height: 44px;
+  }
+  .bar .mobile[href='#panel'] {
+    color: #263e5b;
+  }
+  .bar > .row:has(nav[aria-label='Merkez']) {
+    min-height: 0;
+  }
+}
+@media (max-width: 960px) {
+  .desk-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk-side {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 14px;
+  }
+  .work-row {
+    grid-template-columns: 92px 1fr auto 18px;
+    gap: 18px;
+  }
+  .desk-promo {
+    background-size:
+      100% 100%,
+      auto 190px;
+    background-position:
+      center,
+      right bottom;
+  }
+}
+@media (max-width: 760px) {
+  header .top > .row {
+    height: auto;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  header .tools {
+    gap: 5px;
+  }
+  .lookup {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .top .lookup input {
+    font-size: 16px;
+  }
+  .desk-heading {
+    margin: 2px 0 15px;
+  }
+  .desk-heading h1 {
+    font-size: 24px;
+  }
+  .desk-heading p {
+    font-size: 14px;
+  }
+  .desk-actions {
+    gap: 9px;
+  }
+  .desk-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk-promo {
+    background-size:
+      100% 100%,
+      cover;
+    min-height: 163px;
+  }
+  .desk-layout h2 {
+    font-size: 18px;
+  }
+  .work-head {
+    padding: 10px 14px;
+    gap: 6px;
+  }
+  .work-row {
+    padding: 14px;
+    gap: 12px;
+    grid-template-columns: 70px minmax(0, 1fr) auto 15px;
+  }
+  .work-row strong {
+    font-size: 15px;
+  }
+}
+@media (max-width: 590px) {
+  .work-row {
+    grid-template-columns: 68px 1fr 14px;
+    gap: 4px 12px;
+  }
+  .work-image,
+  .work-row > .icon {
+    grid-row: 1/3;
+  }
+  .work-row > .icon {
+    grid-column: 3;
+  }
+  .work-row small {
+    margin-top: 2px;
+  }
+  .work-next {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    text-align: left;
+    gap: 0 8px;
+    grid-column: 2;
+  }
+  .work-next small {
+    font-size: 12.5px;
+  }
+  .desk-actions {
+    width: 100%;
+  }
+  .desk-actions .btn {
+    flex: 1;
+    padding-inline: 4px;
+    font-size: 14px;
+  }
+  .desk-account {
+    padding-inline: 16px;
+  }
+  .next-due {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+  .desk-layout {
+    gap: 14px;
+  }
+  .desk-promo {
+    min-height: 148px;
+    padding: 18px;
+  }
+  .desk-promo strong {
+    max-width: 55%;
+  }
+  header .brand img {
+    width: 33px;
+  }
+  header .brand b {
+    font-size: 22px;
+  }
+  header .brand span {
+    font-size: 18px;
+  }
+  .lookup .search {
+    gap: 8px;
+    padding-inline: 11px;
+  }
+  .firm {
+    font-size: 13px;
+  }
+  .top strong.grow {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .desk-actions .btn {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .work-row {
+    grid-template-columns: 48px 1fr 12px;
+    padding-inline: 10px;
+    column-gap: 8px;
+  }
+  header .brand img {
+    width: 28px;
+  }
+  header .brand b {
+    font-size: 20px;
+  }
+  header .brand span {
+    font-size: 16px;
+  }
+  .work-head h2 {
+    font-size: 16px;
+  }
+  .work-head {
+    padding-inline: 10px;
+  }
+  #work-branch {
+    font-size: 13px;
+  }
+  header .return-dealer .icon {
+    display: none;
+  }
+  header nav a.row {
+    font-size: 11px;
+  }
+}
+
+.offer-picture {
+  display: flex;
+  justify-content: center;
+}
+.offer-picture img {
+  width: 100%;
+  max-width: 360px;
+  height: 180px;
+  object-fit: contain;
+}
+.offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.offer-actions .btn {
+  flex: 1 1 auto;
+}
+@media (max-width: 600px) {
+  .offer-actions .primary {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .lookup #lookup::placeholder {
+    font-size: 14px;
+  }
+}
+@media print {
+  #print-sheet .offer-picture img {
+    height: 230px;
+  }
+  #print-sheet .offer-picture {
+    margin: 24pt 0;
+  }
+  #print-sheet .total {
+    border-top: 1px solid var(--border);
+    font-size: 16pt;
+    padding-top: 12pt;
+  }
+}
+
+.quantity:has([aria-invalid='true']) {
+  outline: 2px solid #b33e29;
+}
+#cart-totals .row {
+  flex-wrap: wrap;
+}

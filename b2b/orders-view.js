@@ -76,16 +76,16 @@ export function orderRecords(list) {
 
 function actions(o, admin) {
   const action = (stage, label, css = 'primary') => btn('stage:' + o.id + ':' + stage, label, 'btn ' + css);
-  const flip = (label) => btn('switch:' + o.id, icon('arrow-left-right', 17) + label, 'btn primary');
+  const request = () => btn('dispatch:' + o.id, 'Sevk talep et', 'btn primary');
   switch (o.stage) {
     case 0:
       return admin
         ? action(1, 'Siparişi onayla') + action(5, 'Reddet', 'danger')
-        : flip('Merkeze geç ve incele') + action(4, 'Siparişi iptal et', 'danger');
+        : request() + action(4, 'Siparişi iptal et', 'danger');
     case 1:
-      return admin ? action(2, 'Sevk et') : flip('Merkezde sevki aç');
+      return admin ? action(2, 'Sevk et') : request();
     case 2:
-      return admin ? flip('Bayiye geç ve teslimatı aç') : action(3, 'Teslim al ve stoğa ekle');
+      return admin ? '' : action(3, 'Teslim al ve stoğa ekle');
     case 3: {
       if (admin) return link('merkez-cari', 'Bayi hesabına git');
       const mixed = o.units > 0 && quantities(o) > o.units;
@@ -110,7 +110,7 @@ export function orderContent(db, o, admin, submitted, breakdown) {
     : '';
   const timeLine = `<ol class="order-steps">${o.times.map((at, i) => (at ? `<li><b>${names[i]}</b><time>${date(at)}</time></li>` : '')).join('')}</ol>`;
   return `
-  ${submitted ? `<div class="notice row no-print">${icon('circle-check')}Siparişiniz merkez onayına gönderildi.</div>` : ''}
+  ${submitted ? `<div class="notice row no-print">${icon('circle-check')}Sipariş alındı. Ürünler şubeniz için ayrıldı.</div>` : ''}
   <div class="order-header row spread"><div><b>Ege Motor · ${branches[o.branch]}</b><small>${date(o.times[0])} · ${quantities(o)} adet</small></div>${status(o)}</div>
   ${o.lines.length > 4 ? btn('order-summary', money(o.total) + ' · Özet ve işlemler' + icon('chevron-down', 16), 'btn order-jump no-print') : ''}
   ${o.note ? `<p class="notice">Bayi notu · ${esc(o.note)}</p>` : ''}

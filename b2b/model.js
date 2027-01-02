@@ -14,6 +14,7 @@ export { products };
 
 // Backfill new SKUs without re-seeding any existing orders, quantities or customer records.
 export function upgrade(db) {
+  delete db.largeType;
   for (const p of spares) {
     db.stock[p.id] ??= p.stock;
     for (const stock of db.parts) stock[p.id] ??= 0;
@@ -95,6 +96,13 @@ export function advance(db, order, next, center, at = Date.now(), details = {}) 
       db.bikes.unshift({ vin, id, branch: order.branch, order: order.id, cost: unit, at, services: [] });
     }
   }
+}
+
+// The demo distributor confirms the reserved lines when a dealer requests dispatch.
+export function dispatch(db, order, at = Date.now()) {
+  check(order.stage === 0 || order.stage === 1, 'Bu sipariş sevk beklemiyor.');
+  if (order.stage === 0) advance(db, order, 1, true, at);
+  advance(db, order, 2, true, at);
 }
 
 export function pay(db, amount, method, at = Date.now()) {

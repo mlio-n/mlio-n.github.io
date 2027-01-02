@@ -1,3 +1,4 @@
+import { dealerDesk, lookup, restockPlan, collection, retailOffer } from './desk.js';
 import {
   freshStock,
   stockStats,
@@ -34,6 +35,7 @@ import {
   credit,
   place,
   advance,
+  dispatch,
   pay,
   reserve,
   paid,
@@ -84,13 +86,14 @@ import {
 import './print.js';
 const getOrder = (id) => db.orders.find((o) => o.id === +id);
 const getBike = (vin) => db.bikes.find((b) => b.vin === vin);
-const current = () => location.hash.slice(1) || 'katalog';
+const current = () => location.hash.slice(1) || 'panel';
 const center = () => current().startsWith('merkez');
 const count = () => sum(Object.values(db.cart), (q) => q);
 let db,
   toastTimer,
   storageOK = true;
-let pendingDetail = null;
+let workBranch = '';
+let offerDraft;
 let openLowStock = false;
 const draft = { branch: '0', note: '' };
 try {
@@ -142,6 +145,7 @@ let filter = fresh(),
   tab = 0,
   stockFilter = freshStock();
 const shortLabels = {
+  panel: 'Bayi paneli',
   katalog: 'Katalog',
   siparis: 'Siparişler',
   stok: 'Stok',
@@ -167,49 +171,45 @@ function header() {
         ['merkez-cari', 'wallet', 'Bayi hesabı'],
       ]
     : [
-        ['katalog', 'grid-2x2', 'Ürün Kataloğu'],
+        ['panel', 'store', 'Bayi paneli'],
+        ['katalog', 'grid-2x2', 'Katalog'],
         ['siparis', 'package', 'Siparişlerim'],
-        ['stok', 'warehouse', 'Bayi Stoğum'],
+        ['stok', 'warehouse', 'Stok'],
         ['satis', 'hand-coins', 'Satış ve Servis'],
         ['cari', 'wallet', 'Cari Hesabım'],
       ];
   const home = nav[0][0];
+  const catalogSearch = current() === 'katalog';
+  const office = $('#office');
+  office.href = admin ? '#panel' : '#merkez';
+  office.textContent = admin ? 'Bayi paneli' : 'Dağıtım merkezi';
+  const search = catalogSearch
+    ? `<form class="search row" data-form="search">${icon('search', 21)}<input type="search" name="term" placeholder="Model veya stok kodu ara" aria-label="Katalogda ara" value="${esc(filter.search)}"></form>`
+    : `<div class="lookup"><label class="search row">${icon('search', 20)}<input type="search" id="lookup" autocomplete="off" aria-label="Kayıt ara" placeholder="Plaka, şasi, müşteri, ürün ara"></label><div id="matches" hidden></div></div>`;
   $('header').innerHTML = `<div class="top"><div class="wrap row">
     <a class="brand" href="#${home}" aria-label="Vira Motor"><img src="./assets/vira.svg" alt=""><b>VİRA</b><span>MOTOR</span></a>
-    ${admin ? '<strong class="grow">Dağıtım merkezi</strong>' : `<form class="search row" data-form="search">${icon('search', 21)}<input type="search" name="term" placeholder="Model veya stok kodu ara" aria-label="Katalogda ara" value="${esc(filter.search)}"></form>`}
+    ${admin ? '<strong class="grow">Dağıtım merkezi</strong>' : search}
     <div class="tools row">
     ${ib('alerts', 'bell', 'Bildirimler', 'bell' + (alerts().length || (!admin && availableAgain(db).length) ? ' dot' : ''))}
-    ${btn('account', `<span class="avatar">${admin ? 'VM' : 'EM'}</span><span class="profile">${admin ? 'Vira Motor' : 'Ege Motor'}<small>${admin ? 'Merkez' : 'Bayi No. 1042'}</small></span>${icon('chevron-down', 16)}`, 'account row', 'Hesap ve demo ayarları')}
+    ${admin ? link('panel', 'Bayi paneli' + icon('arrow-right', 16), 'row return-dealer') : ''}
     ${admin ? '' : btn('cart', `${icon('shopping-cart', 21)}<span>Sepetim</span><b id="count">${count()}</b>`, 'cart row', 'Sepetim')}
     </div></div></div>
     <div class="bar"><div class="wrap row spread">
-    <span class="mobile row">${admin ? 'Merkez' : 'Ege Motor'}</span>
     <nav class="row" aria-label="${admin ? 'Merkez' : 'Bayi'}">${nav.map(navLink).join('')}</nav>
-    <div class="row switch">${btn('guide', icon('circle-help', 16) + ' Demo rehberi', 'guide row', 'Demo rehberi')}${link(admin ? 'siparis' : 'merkez', icon('arrow-left-right', 17) + (admin ? 'Bayiye geç' : 'Merkeze geç'), 'row')}</div>
+    ${admin ? '' : `<a class="mobile row" href="#panel">${icon('store', 16)}Bayi paneli</a><span class="firm">Ege Motor <span>· 1042</span></span>`}
     </div></div>${storageOK ? '' : '<p class="warn">Tarayıcı kaydı kullanılamıyor. İşlemler bu sayfa kapanana kadar geçerli.</p>'}`;
 }
 function alerts() {
   return db.orders.filter((o) => o.stage === (center() ? 0 : 2) || (o.stage === 1 && center()));
 }
-function guide() {
-  show(
-    'B2B demosu',
-    `<p>Örnek veriler yalnızca bu tarayıcıda saklanır. Gerçek müşteri veya ödeme bilgisi girmeyin.</p>
-    ${box(`<h3>1. Bayi sipariş verir</h3><p>Sepete üç motosiklet ekleyin. Ek iskontoyu ve kalan limiti kontrol edip siparişi gönderin.</p>
-    <h3>2. Merkez onaylar ve sevk eder</h3><p>Merkeze geçip siparişi onaylayın, ardından sevk edin. Bedel cari hesaba yansır.</p>
-    <h3>3. Bayi teslim alır</h3><p>Siparişlerim üzerinden teslim alın. Bayi stoğunda bir araç seçip kapora kaydedin ve satışı tamamlayın.</p>`)}
-    ${link(center() ? 'siparis' : 'merkez', icon('arrow-left-right') + (center() ? 'Bayiye geç' : 'Merkeze geç'), 'btn primary')}
-    ${btn('reset', 'Demoyu sıfırla', 'btn')}`,
-  );
+function searchMatches() {
+  const result = $('#matches');
+  if (!result) return;
+  result.innerHTML = lookup(db, $('#lookup').value);
+  result.hidden = !result.innerHTML;
 }
-
 function catalog() {
-  main.innerHTML = `<section class="banner">
-    <div class="eyebrow row">${icon('badge-percent', 18)} BAYİ KAMPANYASI</div>
-    <h1>3 ve üzeri motosiklette<br><em>%5 ek iskonto</em></h1>
-    ${btn('campaign', 'Kampanyayı incele' + icon('arrow-right', 17), 'row')}
-  </section>
-  <section id="catalog"><div class="heading row spread"><div class="row"><h2>Ürün Kataloğu</h2><small id="results" aria-live="polite"></small></div>
+  main.innerHTML = `  <section id="catalog"><div class="heading row spread"><div class="row"><h1>Ürün kataloğu</h1><small id="results" aria-live="polite"></small></div>
   <div class="catalog-tools row">${btn('prices', icon('download', 17) + 'Fiyat listesi', 'text row')}${btn('bulk', icon('list-plus', 19) + 'Hızlı sipariş', 'btn')}</div></div>
   <div id="controls"></div><div id="products"></div><div id="quick"></div></section>`;
   results();
@@ -224,8 +224,7 @@ function results() {
     : '';
   quickCart();
   const f = filter;
-  $('.banner').hidden = !!f.search.trim();
-  $('#catalog').classList.toggle('is-filtered', $('.banner').hidden);
+
   const shown = catalogRows(f, db);
   const groups = [...new Set(spares.map((p) => p.type))];
   const partControls =
@@ -320,39 +319,58 @@ function quickCart() {
   if ($('#quick')) $('#quick').hidden = scrollY < 90;
 }
 window.addEventListener('scroll', quickCart, { passive: true });
-function cart() {
+function refreshCart() {
   const b = quote(db.cart),
     free = credit(db).free;
+  $('#title').textContent = 'Sepetim (' + count() + ')';
+  for (const { id, qty, unit } of b.lines) {
+    const item = $('[data-line="' + id + '"]');
+    item.querySelector('small').textContent = money(unit) + ' / ' + products[id].unit;
+    item.querySelector('.end strong').textContent = money(unit * qty);
+    item.querySelector('[data-qty]').value = qty;
+    item.querySelector('[data-do^="inc:"]').disabled = qty === db.stock[id];
+  }
+  const extra =
+    b.units > 0 && b.units < 3
+      ? `<p class="notice">${3 - b.units} motosiklet daha eklerseniz %5 ek iskonto kazanırsınız.</p>`
+      : '';
+  const gap = b.total - free;
+  $('#cart-totals').innerHTML =
+    extra +
+    breakdown(b) +
+    pair('Kullanılabilir limit', money(free)) +
+    (gap > 0
+      ? `<p class="warn">Limit ${money(gap)} aşıldı. Adedi azaltın veya cari hesabınıza ödeme yapın.</p>${link('cari', 'Cari hesabı aç')}`
+      : '');
+  $('[data-form="order"]').hidden = gap > 0;
+}
+function cart() {
+  const b = quote(db.cart);
   if (!b.lines.length) return show('Sepetim', empty('Sepetiniz boş', btn('browse', 'Kataloğa git', 'btn')));
   show(
-    'Sepetim (' + count() + ')',
+    'Sepetim',
     b.lines
-      .map(({ id, qty, unit }) => {
+      .map(({ id, qty }) => {
         const p = products[id];
-        return `<div class="item row">${photo(p, 'thumb')}<div class="grow"><strong>${p.name}</strong><small>${money(unit)} / adet</small>
-      <div class="quantity row">${ib('dec:' + id, 'minus', 'Azalt')}<input type="number" aria-label="${p.name} adedi" data-qty="${id}" min="1" max="${db.stock[id]}" value="${qty}">${ib('inc:' + id, 'plus', 'Artır')}</div></div>
-      <div class="end"><strong>${money(unit * qty)}</strong>${ib('remove:' + id, 'trash-2', 'Ürünü kaldır')}</div></div>`;
+        return `<div class="item row" data-line="${id}">${photo(p, 'thumb')}<div class="grow"><strong>${p.name}</strong><small></small>
+      <div class="quantity row">${ib('dec:' + id, 'minus', p.name + ' adedini azalt')}<input type="number" inputmode="numeric" required form="checkout" aria-label="${p.name} adedi" data-qty="${id}" min="1" max="${db.stock[id]}" value="${qty}">${ib('inc:' + id, 'plus', p.name + ' adedini artır')}</div></div>
+      <div class="end"><strong></strong>${ib('remove:' + id, 'trash-2', p.name + ' ürününü kaldır')}</div></div>`;
       })
       .join('') +
-      `${b.units > 0 && b.units < 3 ? `<p class="notice">${3 - b.units} motosiklet daha eklerseniz %5 ek iskonto kazanırsınız.</p>` : ''}
-    ${breakdown(b)}${pair('Kullanılabilir limit', money(free))}
-    ${
-      free < b.total
-        ? `<p class="warn">Limit ${money(b.total - free)} aşıldı. Adedi azaltın veya cari hesabınıza ödeme yapın.</p>${link('cari', 'Cari hesabı aç')}`
-        : form(
-            'order',
-            `<label>Teslim alacak şube<select name="branch">${options(branches)}</select></label>
+      `<div class="stack" id="cart-totals" aria-live="polite"></div>` +
+      form(
+        'order',
+        `<label>Teslim alacak şube<select name="branch">${options(branches)}</select></label>
     <label>Sipariş notu (isteğe bağlı)<input name="note" maxlength="140" placeholder="Örn. Sabah teslimatı"></label>
     <p>Açık hesap · Sevkten itibaren 30 gün vadeli. Demo siparişidir.</p>`,
-            'Siparişi gönder',
-          )
-    }
-    ${btn('browse', 'Alışverişe devam et', 'text')}`,
+        'Siparişi gönder',
+      ) +
+      btn('browse', 'Alışverişe devam et', 'text'),
   );
-  if ($('[name=branch]')) {
-    $('[name=branch]').value = draft.branch;
-    $('[name=note]').value = draft.note;
-  }
+  $('[data-form="order"]').id = 'checkout';
+  $('[name=branch]').value = draft.branch;
+  $('[name=note]').value = draft.note;
+  refreshCart();
 }
 function heading(title, desc, extra = '') {
   return `<div class="heading row spread"><div><h1>${title}</h1><p>${desc}</p></div>${extra}</div>`;
@@ -461,11 +479,13 @@ function bike(b) {
     content +=
       form(
         'reserve:' + b.vin,
-        field('customer', 'Örnek müşteri', 'Örn. Can Yılmaz') +
+        field('customer', 'Müşteri adı', 'Örn. Can Yılmaz') +
           num('price', 'Satış bedeli (KDV dahil, TL)', p.retail, 1, 10000000) +
           num('deposit', 'Kapora (TL)', 0, 0, 10000000),
         'Rezervasyon oluştur',
-      ) + btn('transfer:' + b.vin, icon('arrow-right-left', 17) + 'Şubeye aktar', 'btn');
+      ) +
+      btn('offer:' + b.vin, icon('file-text', 17) + 'Fiyat teklifi hazırla', 'btn') +
+      btn('transfer:' + b.vin, icon('arrow-right-left', 17) + 'Şubeye aktar', 'btn');
   } else {
     content +=
       pair('Müşteri', esc(s.name)) +
@@ -522,9 +542,9 @@ function bike(b) {
   );
 }
 function render() {
-  document.body.classList.toggle('large-type', !!db.largeType);
   header();
   const pages = {
+    panel: () => dealerDesk(db, workBranch),
     siparis: orders,
     merkez: orders,
     cari: finance,
@@ -554,14 +574,13 @@ function approval(message, label, action) {
   );
 }
 function click(action) {
-  const [cmd, id, value] = action.split(':');
+  const [cmd, id, value, suggested] = action.split(':');
   const o = getOrder(id);
   const qty = db.cart[id] || 0;
   switch (cmd) {
     case 'close':
       return modal.close();
-    case 'guide':
-      return guide();
+
     case 'watch': {
       const active = toggleWatch(db, +id);
       save();
@@ -610,23 +629,6 @@ function click(action) {
             .join('') || empty('Bekleyen işlem yok'),
       );
     }
-    case 'large-type':
-      db.largeType = !db.largeType;
-      document.body.classList.toggle('large-type', db.largeType);
-      save();
-      return click('account');
-    case 'account':
-      return show(
-        center() ? 'Vira Motor' : 'Ege Motor',
-        pair('Bayi no.', '1042') +
-          pair('Şubeler', 'Efeler ve Nazilli') +
-          pair('Kullanılabilir limit', money(credit(db).free)) +
-          btn('large-type', icon('type') + (db.largeType ? 'Normal yazı boyutu' : 'Yazıları büyüt'), 'btn') +
-          btn('prices', icon('file-down') + 'Fiyat listesi indir', 'btn') +
-          btn('guide', 'Demo rehberi ve rol değişimi', 'btn') +
-          btn('reset', 'Demoyu sıfırla', 'btn') +
-          '<a class="btn" href="../">Muzaffer.me’ye dön</a>',
-      );
     case 'reset':
       return approval(
         'Bu tarayıcıdaki demo işlemleri silinecek ve örnek kayıtlar geri yüklenecek.',
@@ -635,12 +637,13 @@ function click(action) {
       );
     case 'resetNow':
       period = 0;
+      workBranch = '';
       draft.branch = '0';
       draft.note = '';
       db = seed();
       save();
       filter = fresh();
-      go('katalog');
+      go('panel');
       toast('Örnek veriler yüklendi.');
       return;
     case 'bulk':
@@ -732,6 +735,7 @@ function click(action) {
     case 'fit':
       filter = { ...fresh(), cat: 'Yedek parça', model: id };
       modal.close();
+      if (!$('#catalog')) return go('katalog');
       header();
       results();
       $('#catalog').scrollIntoView();
@@ -766,7 +770,8 @@ function click(action) {
     case 'remove': {
       const offset = modal.scrollTop;
       changeQty(id, cmd === 'remove' ? 0 : qty + (cmd === 'inc' ? 1 : -1));
-      cart();
+      if (!db.cart[id]) cart();
+      else refreshCart();
       modal.scrollTop = offset;
       return;
     }
@@ -815,10 +820,20 @@ function click(action) {
       render();
       return cart();
     }
-    case 'switch':
-      pendingDetail = o;
-      go(center() ? 'siparis' : 'merkez');
-      return;
+    case 'dispatch':
+      return show(
+        'Sevk talebi · SP-' + id,
+        pair('Teslimat', branches[o.branch]) +
+          pair('Sipariş toplamı', money(o.total)) +
+          '<p>Bu demoda merkez talebi hemen onaylar. Sevkiyatla birlikte tutar cari hesaba işlenir. Ödeme vadesi 30 gündür.</p>' +
+          btn('send-request:' + id, 'Sevk talebini gönder', 'btn primary') +
+          btn('order:' + id, 'Siparişe dön', 'btn'),
+      );
+    case 'send-request':
+      dispatch(db, o);
+      save();
+      render();
+      return orderDetail(o);
     case 'order-summary':
       $('.order-bill').focus({ preventScroll: true });
       $('.order-bill').scrollIntoView({ block: 'start' });
@@ -856,6 +871,40 @@ function click(action) {
     case 'pay':
     case 'pay-next':
       return show('Demo ödemesi', paymentForm(db, cmd === 'pay-next'));
+    case 'offer': {
+      const form = $('dialog form');
+      for (const name of ['customer', 'price']) {
+        const input = form.elements.namedItem(name);
+        if (!input.reportValidity()) return;
+      }
+      const customer = form.elements.customer.value.trim();
+      if (!customer) throw Error('Teklif için bir müşteri adı yazın.');
+      const price = Number(form.elements.price.value);
+      offerDraft = { vin: id, customer, price, deposit: form.elements.deposit.value };
+      return show('Fiyat teklifi', retailOffer(getBike(id), customer, price));
+    }
+    case 'offer-edit':
+    case 'offer-book': {
+      if (!offerDraft || offerDraft.vin !== id || getBike(id).sale)
+        throw Error('Araç güncel değil. Stok listesinden tekrar seçin.');
+      bike(getBike(id));
+      for (const name of ['customer', 'price', 'deposit'])
+        $('dialog form').elements.namedItem(name).value = offerDraft[name];
+      $('dialog form')
+        .elements.namedItem(cmd === 'offer-book' ? 'deposit' : 'price')
+        .focus();
+      return;
+    }
+    case 'need':
+      return show('Stok tamamlama', restockPlan(db, +id, +value));
+    case 'send-stock':
+      show('Şubeler arası aktarım', transferForm(db, products[id], 1 - Number(value)));
+      $('dialog [name=qty]').value = Number(suggested);
+      return;
+    case 'balance': {
+      const b = getBike(id);
+      return show(paid(b.sale) === b.sale.price ? 'Araç teslimi' : 'Tahsilat', collection(b));
+    }
     case 'bike':
       return bike(getBike(id));
     case 'cancelSale':
@@ -894,6 +943,13 @@ function submitForm(el) {
       transferPart(db, +id, +from, 1 - Number(from), +f.qty);
       save();
       render();
+      if (current() === 'panel') {
+        modal.close();
+        toast(
+          f.qty + ' ' + products[id].unit + ' ' + products[id].name.toLocaleLowerCase('tr') + ' aktarıldı.',
+        );
+        return;
+      }
       return click('part:' + id);
     case 'minimum':
       branches.forEach((_, i) => setMinimum(db, +id, i, Number(f['b' + i])));
@@ -935,6 +991,7 @@ function submitForm(el) {
       results();
       return;
     case 'order': {
+      if (!el.reportValidity()) return;
       const order = place(db, +f.branch, f.note);
       draft.note = '';
       save();
@@ -963,6 +1020,17 @@ function submitForm(el) {
   }
   save();
   render();
+  if (cmd === 'collect' && current() === 'panel') {
+    if (paid(b.sale) === b.sale.price) return click('balance:' + b.vin);
+    modal.close();
+    toast(money(+f.amount) + ' tahsil edildi. Kalan ' + money(b.sale.price - paid(b.sale)) + '.');
+    return;
+  }
+  if (cmd === 'deliver' && current() === 'panel') {
+    modal.close();
+    toast(b.sale.plate + ' plakalı araç teslim edildi.');
+    return;
+  }
   bike(b);
   if (cmd === 'service') modal.querySelector('hr').scrollIntoView();
 }
@@ -976,7 +1044,30 @@ function attempt(fn) {
     } else toast(err.message);
   }
 }
+document.addEventListener('keydown', (e) => {
+  const matches = $('#matches');
+  if (!matches || matches.hidden) return;
+  const items = [$('#lookup'), ...matches.querySelectorAll('button')];
+  const i = items.indexOf(e.target);
+  if (i < 0) return;
+  if (e.key === 'Escape') {
+    matches.hidden = true;
+    items[0].focus();
+    e.preventDefault();
+  } else if (e.key === 'Enter' && i === 0 && items[1]) {
+    items[1].click();
+    e.preventDefault();
+  } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+    e.preventDefault();
+  }
+});
+document.addEventListener('focusin', (e) => {
+  if (!e.target.closest('.lookup') && $('#matches')) $('#matches').hidden = true;
+});
 document.addEventListener('click', (e) => {
+  if (e.target.id === 'lookup') searchMatches();
+  else if ($('#matches')) $('#matches').hidden = true;
   const el = e.target.closest('[data-do]');
   if (e.target.closest('.skip')) {
     e.preventDefault();
@@ -1070,6 +1161,13 @@ document.addEventListener('change', (e) => {
     document.getElementById(el.id).focus({ preventScroll: true });
     return;
   }
+  if (el.id === 'work-branch') {
+    workBranch = el.value;
+    if (workBranch !== '' && !count()) draft.branch = workBranch;
+    render();
+    $('#work-branch').focus({ preventScroll: true });
+    return;
+  }
   if (el.id === 'order-branch') {
     orderFilter.branch = el.value;
     $('.order-records').outerHTML = orderRecords(orderList());
@@ -1086,21 +1184,22 @@ document.addEventListener('change', (e) => {
     results();
     $('#sort').focus({ preventScroll: true });
   }
-  if (el.dataset.qty !== undefined) {
-    const id = +el.dataset.qty;
-    if (!el.validity.valid || !el.value) {
-      el.value = db.cart[id];
-      $('.error').textContent = '1 ile ' + db.stock[id] + ' arasında adet girin.';
-      return;
-    }
-    const offset = modal.scrollTop;
-    changeQty(id, +el.value);
-    cart();
-    modal.scrollTop = offset;
-  }
 });
 document.addEventListener('input', (e) => {
   const el = e.target;
+  if (el.dataset.qty !== undefined) {
+    if (!el.validity.valid || !el.value) {
+      el.setAttribute('aria-invalid', 'true');
+      $('.error').textContent = '1 ile ' + db.stock[el.dataset.qty] + ' arasında adet girin.';
+      return;
+    }
+    el.removeAttribute('aria-invalid');
+    $('.error').textContent = '';
+    changeQty(+el.dataset.qty, Number(el.value));
+    refreshCart();
+    return;
+  }
+  if (el.id === 'lookup') searchMatches();
   if (el.name === 'note') draft.note = el.value;
   if (el.name === 'term' && $('#products')) {
     filter.search = el.value;
@@ -1134,10 +1233,6 @@ window.addEventListener('hashchange', () => {
   }
   render();
   window.scrollTo(0, 0);
-  if (pendingDetail) {
-    orderDetail(pendingDetail);
-    pendingDetail = null;
-  }
 });
 window.addEventListener('storage', (e) => {
   if (e.key === key && e.newValue) {

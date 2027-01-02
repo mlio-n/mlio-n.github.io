@@ -32,7 +32,7 @@ window.SITE_I18N = {
       ctaContact: 'İletişime geç',
       dirName: 'Proje dizini',
       b2bTitle: 'Vira Motor · B2B Bayi Portalı',
-      b2bMeta: 'Bayi ve merkez rollerini demoda dene',
+      b2bMeta: 'Sipariş, stok ve satış takibi',
       dirRole: 'Beş güncel mühendislik projesi',
       cvShort: 'Özgeçmiş',
       dirBurnerMeta: 'Bütçe limitli LLM reverse proxy geçidi',
@@ -42,7 +42,7 @@ window.SITE_I18N = {
       dirTurtleMeta: 'Siamese Network ve FAISS görüntü tanıma'
     },
     projects: {
-      b2bSummary: 'Bayi olarak motosiklet siparişi verin, merkezden onaylayıp sevk edin. Teslim aldığınız aracı şasi numarasıyla satış ve serviste takip edin.',
+      b2bSummary: 'Motosiklet siparişi verin, şubeler arasında parça aktarın veya müşteriye fiyat teklifi hazırlayın. Satıştan sonra plakayla servis geçmişine ulaşın.',
       b2bNote: 'Örnek verilerle çalışır. İşlemler yalnızca bu tarayıcıda saklanır.',
       b2bOpen: 'B2B demosunu aç →',
       heading: 'Beş güncel proje',
@@ -210,7 +210,7 @@ window.SITE_I18N = {
       ctaContact: 'Get in touch',
       dirName: 'Project directory',
       b2bTitle: 'Vira Motor · B2B Dealer Portal',
-      b2bMeta: 'Try the dealer and distributor demo in Turkish',
+      b2bMeta: 'Orders, inventory and sales · Turkish demo',
       dirRole: 'Five recent engineering builds',
       cvShort: 'Resume',
       dirBurnerMeta: 'Budget-capped LLM API reverse proxy gateway',
@@ -220,7 +220,7 @@ window.SITE_I18N = {
       dirTurtleMeta: 'Siamese Network and FAISS visual recognition'
     },
     projects: {
-      b2bSummary: 'Order motorcycles as a dealer, then approve and ship the order as a distributor. Track each bike by VIN from delivery through sale and service.',
+      b2bSummary: 'Order motorcycles, transfer parts between branches or prepare a customer quote. After a sale, look up service records by license plate.',
       b2bNote: 'The demo uses sample data and saves changes in this browser only.',
       b2bOpen: 'Open B2B demo (Turkish) →',
       heading: 'Five recent projects',

@@ -18,7 +18,6 @@ body {
   outline-offset: 2px;
 }
 .top :focus-visible,
-.banner :focus-visible,
 .search:focus-within {
   outline-color: #ffad78;
 }
@@ -26,12 +25,8 @@ body {
 .tabs button,
 .text,
 .brand,
-.account,
 .cart,
 .search,
-.switch a,
-.switch button,
-.banner button,
 footer a,
 footer button {
   min-height: var(--touch);
@@ -48,8 +43,7 @@ footer button {
   width: var(--touch);
   height: var(--touch);
 }
-.cart .icon,
-.account .avatar {
+.cart .icon {
   flex-shrink: 0;
 }
 .icon {
@@ -77,23 +71,6 @@ footer button {
 .top .search input,
 .compact input {
   font-size: 15px;
-}
-.switch {
-  font-size: 13px;
-  gap: 16px;
-}
-.switch .guide {
-  gap: 5px;
-}
-.switch .guide:after {
-  content: '';
-  margin-left: 10px;
-  width: 1px;
-  height: 19px;
-  background: #d8dfe7;
-}
-.switch .guide .icon {
-  color: #486187;
 }
 .card-head {
   margin-right: -10px;
@@ -163,12 +140,6 @@ dialog {
   }
   nav a {
     font-size: 13px;
-  }
-  .switch {
-    gap: 9px;
-  }
-  .switch .guide:after {
-    margin-left: 4px;
   }
 }
 @media (max-width: 1050px) {
@@ -264,18 +235,11 @@ dialog {
     padding: 9px 0 12px;
     gap: 9px;
   }
-  .switch {
-    height: 44px;
-  }
   .bar > .row {
     min-height: 44px;
   }
   .top .tools {
     gap: 3px;
-  }
-  .tools .account {
-    justify-content: center;
-    min-width: 43px;
   }
   .cart {
     margin-left: 5px;
@@ -349,7 +313,7 @@ dialog {
   #catalog .catalog-tools .text {
     display: none;
   }
-  #catalog .heading h2 {
+  #catalog .heading h1 {
     font-size: 20px;
   }
   #catalog .heading .btn {
@@ -391,23 +355,8 @@ dialog {
   #catalog .actions .btn {
     padding-inline: 10px;
   }
-  .switch {
-    font-size: 12.5px;
-  }
-  .switch .guide:after {
-    margin-left: 4px;
-  }
   .card .price small {
     display: block;
-  }
-  .banner {
-    gap: 7px;
-  }
-  .banner button {
-    margin: 0;
-    text-decoration: underline;
-    text-underline-offset: 5px;
-    border: none;
   }
   .card .info small {
     font-size: 12.5px;
@@ -436,13 +385,10 @@ dialog {
   .bar .mobile {
     font-size: 13px;
   }
-  .switch {
-    gap: 7px;
-  }
   #catalog .heading #results {
     display: none;
   }
-  #catalog .heading h2 {
+  #catalog .heading h1 {
     font-size: 19px;
   }
   .top .brand span {
@@ -458,22 +404,11 @@ dialog {
     padding-inline: 9px;
     gap: 5px;
   }
-  .top .account > .icon,
-  .top .profile {
-    display: none;
-  }
-  .top .account {
-    display: flex;
-  }
   .grid .card {
     padding: 8px 10px 11px;
   }
   .grid .visual img {
     height: 27vw;
-  }
-  .banner {
-    padding-block: 14px;
-    min-height: 155px;
   }
   #catalog .tabs button {
     padding-inline: 5px;
@@ -500,12 +435,6 @@ dialog {
   .top .tools {
     gap: 0;
   }
-  .switch {
-    font-size: 12px;
-  }
-  .switch .guide .icon {
-    display: none;
-  }
   #catalog .tabs button {
     font-size: 12.5px;
     padding-inline: 4px;
@@ -527,13 +456,8 @@ dialog {
   }
 }
 @media (max-width: 350px) {
-  .brand span,
-  .bar .mobile {
+  .brand span {
     display: none;
-  }
-  .bar .switch {
-    width: 100%;
-    justify-content: space-between;
   }
   #catalog .tabs button {
     padding-inline: 3px;
@@ -545,7 +469,7 @@ dialog {
   nav a.row {
     font-size: 11px;
   }
-  #catalog .heading h2 {
+  #catalog .heading h1 {
     font-size: 17px;
   }
   .actions .sort select {
@@ -584,200 +508,6 @@ dialog {
   }
   body {
     padding: 0;
-  }
-}
-
-/* Opt-in large type. Keep names and amounts on screen, including at browser zoom. */
-.large-type {
-  font-size: 18px;
-}
-.large-type
-  :is(
-    small,
-    .card .info small,
-    .availability,
-    .tag,
-    .card .price small,
-    .limit-labels,
-    .account-head,
-    .record small,
-    .switch,
-    .profile small
-  ) {
-  font-size: 15px;
-}
-.large-type
-  :is(
-    .btn,
-    .text,
-    .card .buy .btn,
-    .tabs button,
-    .body,
-    .record,
-    .bill,
-    .account-row,
-    .data-table,
-    .total,
-    .body label,
-    .sort select,
-    .heading p,
-    input,
-    select
-  ) {
-  font-size: 17px;
-}
-.large-type :is(.price, .name) {
-  font-size: 21px;
-}
-.large-type :is(.tabs, .actions, .dialog-head, .pair, .row.spread, .record, .item, .toolbar) {
-  flex-wrap: wrap;
-}
-.large-type .tabs {
-  overflow: visible;
-}
-.large-type .card .availability {
-  font-size: 14px;
-}
-.large-type .card-head {
-  flex-wrap: nowrap;
-}
-.large-type .stats {
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-}
-.large-type .grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(275px, 100%), 1fr));
-}
-.large-type .grid .visual img {
-  height: 175px;
-}
-.large-type .data-table > div {
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.large-type .data-table dd {
-  margin-left: auto;
-}
-.large-type .item > .thumb {
-  display: none;
-}
-.large-type .credit-line .row,
-.large-type .limit-labels {
-  flex-wrap: wrap;
-}
-.large-type .list .card {
-  flex-wrap: wrap;
-}
-.large-type .actions select {
-  max-width: none;
-}
-.large-type .account-row {
-  font-size: 16px;
-}
-.large-type .compact {
-  min-width: min(100%, 280px);
-}
-.large-type .account-sums {
-  padding: 14px;
-}
-.large-type .banner h1 {
-  font-size: clamp(23px, 4vw, 39px);
-}
-.large-type .tabs button {
-  min-height: 48px;
-}
-.large-type #catalog .tabs button {
-  padding-inline: 10px;
-  font-size: 16px;
-}
-.large-type .search {
-  min-width: 150px;
-}
-@media (max-width: 1135px) {
-  .large-type .top .profile {
-    display: none;
-  }
-}
-@media (max-width: 720px) {
-  .large-type .bar .mobile {
-    display: none;
-  }
-  .large-type .switch {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .large-type .entry,
-  .large-type .date,
-  .large-type .account-row .amount,
-  .large-type .account-row .balance,
-  .large-type .record,
-  .large-type .body,
-  .large-type .data-table,
-  .large-type .list .price {
-    font-size: 16px;
-  }
-  .large-type .list .card {
-    grid-template-columns: 85px minmax(0, 1fr);
-  }
-  .large-type .list .card-head {
-    min-width: 0;
-    flex-wrap: wrap;
-  }
-  .large-type .list .card .name {
-    font-size: 18px;
-  }
-  .large-type .list .card small {
-    font-size: 14px;
-  }
-  .large-type .account-row {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
-  .large-type .account-row > * {
-    grid-area: auto;
-    text-align: left;
-  }
-  .large-type .account-row .amount span {
-    display: inline;
-  }
-  .large-type .limit-labels div {
-    flex-wrap: wrap;
-  }
-  .large-type nav a.row {
-    font-size: 13px;
-    letter-spacing: -0.02em;
-    white-space: normal;
-    text-align: center;
-    line-height: 1.2;
-  }
-  .large-type .card .buy .btn {
-    min-height: 48px;
-    font-size: 16px;
-  }
-  .large-type .fits label {
-    flex-basis: 100%;
-  }
-  .large-type .body .row.spread {
-    flex-wrap: wrap;
-  }
-  .large-type .compare dl > div {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .large-type .compare dd {
-    overflow-wrap: anywhere;
-  }
-  .large-type .compare-top select {
-    font-size: 14px;
-  }
-  .large-type .heading h1 {
-    font-size: 25px;
-  }
-}
-@media (max-width: 370px) {
-  .large-type .switch {
-    font-size: 14px;
-  }
-  .large-type nav a.row {
-    font-size: 12px;
   }
 }
 
@@ -823,12 +553,6 @@ dialog {
   .list .buy-qty {
     min-width: 148px;
   }
-  .large-type .grid .buy-qty .square {
-    width: 44px;
-  }
-  .large-type .grid .buy-qty button:not(.square) {
-    font-size: 16px;
-  }
 }
 @media (max-width: 375px) {
   .grid .buy-qty .square {
@@ -847,14 +571,6 @@ dialog {
   }
   main {
     padding-top: 20px;
-  }
-  .banner {
-    min-height: 186px;
-    gap: 7px;
-    padding-block: 16px;
-  }
-  .banner h1 {
-    font-size: 32px;
   }
   #catalog .heading {
     margin: 19px 0 12px;

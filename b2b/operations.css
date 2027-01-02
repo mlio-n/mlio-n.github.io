@@ -203,18 +203,6 @@
     font-size: 12px;
   }
 }
-.large-type .stock-stats span {
-  font-size: 16px;
-}
-.large-type .stock-toolbar select {
-  font-size: 16px;
-}
-.large-type .branch-list {
-  grid-template-columns: 1fr;
-}
-.large-type .stock-stats {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
 
 .stock-nav {
   border-bottom: 1px solid #cfd7df;
@@ -255,9 +243,6 @@
     font-size: 14px;
     gap: 5px;
     line-height: 1.25;
-  }
-  .large-type .stock-nav button {
-    font-size: 16px;
   }
 }
 
