@@ -152,8 +152,14 @@ export function selectBikes(db, { branch, query, sales, tab, sort }) {
 }
 export function selectSupplies(db, { query, branch, low }, center) {
   const term = normalize(query);
+  const delivery = !center && db.orders.find((o) => o.stage === 3 && normalize('SP-' + o.id) === term);
   return (center ? products : spares).filter((p) => {
-    if (!normalize([p.name, p.sku, p.type, p.color].join(' ')).includes(term)) return false;
+    if (
+      delivery
+        ? !delivery.lines.some((l) => l.id === p.id)
+        : !normalize([p.name, p.sku, p.type, p.color].join(' ')).includes(term)
+    )
+      return false;
     if (!low) return true;
     return center
       ? db.stock[p.id] < 5

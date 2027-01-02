@@ -65,12 +65,18 @@ export function place(db, branch, note = '', at = Date.now()) {
   return order;
 }
 
-export function advance(db, order, next, center, at = Date.now()) {
+export function advance(db, order, next, center, at = Date.now(), details = {}) {
   const allowed = center ? [[1, 5], [2]] : [[4], [], [3]];
   check(allowed[order.stage]?.includes(next), 'Bu işlem siparişin güncel durumuna uygun değil.');
+  if (next === 2) {
+    const { carrier = 'Vira dağıtım aracı', days = 2 } = details;
+    check(Number.isInteger(days) && days > 0 && days <= 7, 'Geçerli bir teslim süresi seçin.');
+    order.shipment = { number: 'SV-' + order.id, carrier, eta: at + days * day };
+    db.ledger.unshift({ at, amount: order.total, order: order.id });
+  }
+  if (next >= 4 && details.reason) order.reason = details.reason;
   order.stage = next;
   order.times[next] = at;
-  if (next === 2) db.ledger.unshift({ at, amount: order.total, order: order.id });
   let serial = 0;
   for (const { id, qty, unit } of order.lines) {
     if (next >= 4) db.stock[id] += qty;
@@ -168,7 +174,7 @@ export function seed() {
   function add(cart, days, stage, branch = 0) {
     db.cart = cart;
     const o = place(db, branch, '', date(days));
-    for (let i = 1; i <= stage; i++) advance(db, o, i, i < 3, date(days - i));
+    for (let i = 1; i <= stage; i++) advance(db, o, i, i < 3, date(days - i), { days: 3 });
   }
   add(
     { 0: 1, 1: 1, 6: 1, 9: 9, 10: 4, 11: 2, 12: 6, 13: 2, 14: 2, 15: 3, 16: 1, 17: 4, 18: 2, 19: 1 },

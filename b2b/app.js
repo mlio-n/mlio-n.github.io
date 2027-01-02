@@ -27,7 +27,6 @@ import { accountView, statementPreview, paymentForm } from './account-view.js';
 import { downloadCsv, statementRows } from './statement.js';
 import {
   products,
-  day,
   stages,
   branches,
   sum,
@@ -73,7 +72,16 @@ import {
 import { quickForm, quickPreview, previewOrder, highlightLine, readList } from './quick-order.js';
 import { comparison, productInfo } from './product-view.js';
 import { models, spares, matchesFor, catalogRows } from './products.js';
-const status = (o) => tag(stages[o.stage], ['amber', '', '', 'green', 'red', 'red'][o.stage]);
+import {
+  orderFilters,
+  visibleOrders,
+  orderTools,
+  orderRecords,
+  orderContent,
+  confirmStage,
+  exportOrders,
+} from './orders-view.js';
+import './print.js';
 const getOrder = (id) => db.orders.find((o) => o.id === +id);
 const getBike = (vin) => db.bikes.find((b) => b.vin === vin);
 const current = () => location.hash.slice(1) || 'katalog';
@@ -353,8 +361,10 @@ const stats = (rows) =>
   `<div class="stats">${rows.map(([label, value]) => `<div><small>${label}</small><strong>${value}</strong></div>`).join('')}</div>`;
 const tabs = (labels) =>
   `<div class="tabs row">${labels.map((s, i) => btn('tab:' + i, s, tab === i ? 'selected' : '')).join('')}</div>`;
+let orderFilter = orderFilters();
+let received = null;
+const orderList = () => visibleOrders(db, tab, orderFilter);
 function orders() {
-  const list = db.orders.filter((o) => !tab || o.stage + 1 === tab || (tab === 5 && o.stage === 5));
   return (
     heading(
       center() ? 'Sipariş yönetimi' : 'Siparişlerim',
@@ -362,50 +372,17 @@ function orders() {
       center() ? link('siparis', 'Bayiye geç') : link('katalog', 'Yeni sipariş', 'btn primary'),
     ) +
     tabs(['Tümü', ...stages.slice(0, 4), 'İptal / Ret']) +
-    `<div class="records">${
-      list
-        .map((o) =>
-          btn(
-            'order:' + o.id,
-            `${photo(products[o.lines[0].id], 'thumb')}<div class="grow"><b>SP-${o.id}</b><small>${date(o.times[0])} · ${branches[o.branch]}</small></div>
-      <div>${sum(o.lines, (l) => l.qty)} adet<small>${money(o.total)}</small></div>${status(o)}${icon('chevron-right')}`,
-            'record row',
-          ),
-        )
-        .join('') || empty('Bu durumda sipariş yok')
-    }</div>`
+    orderTools(orderFilter) +
+    orderRecords(orderList())
   );
 }
 function orderDetail(o, submitted = false) {
-  const admin = center(),
-    s = o.stage;
-  const action = (n, t, cls = 'primary') => btn('stage:' + o.id + ':' + n, t, 'btn ' + cls);
-  let next = '';
-  if (s === 0)
-    next = admin
-      ? action(1, 'Siparişi onayla') + action(5, 'Siparişi reddet', 'danger')
-      : btn('switch:' + o.id, 'Merkeze geç ve incele', 'btn primary') +
-        action(4, 'Siparişi iptal et', 'danger');
-  if (s === 1)
-    next = admin ? action(2, 'Sevk et') : btn('switch:' + o.id, 'Merkezde sevki aç', 'btn primary');
-  if (s === 2)
-    next = admin
-      ? btn('switch:' + o.id, 'Bayiye geç ve teslimatı aç', 'btn primary')
-      : action(3, 'Teslim al ve stoğa ekle');
-  if (s === 3)
-    next = admin
-      ? link('merkez-cari', 'Bayi hesabına git')
-      : link('stok', 'Bayi stoğuna git', 'btn primary') + btn('repeat:' + o.id, 'Tekrar sipariş ver', 'btn');
-  show(
-    'SP-' + o.id,
-    `${submitted ? '<div class="notice row">' + icon('circle-check') + 'Siparişiniz merkez onayına gönderildi.</div>' : ''}${pair('Ege Motor', status(o))}${pair('Teslimat', branches[o.branch])}
-    ${o.note ? `<p class="notice">${esc(o.note)}</p>` : ''}
-    ${o.lines.map((l) => `<div class="row item">${photo(products[l.id], 'thumb')}<div class="grow">${products[l.id].name}<small>${l.qty} × ${money(l.unit)}</small></div><b>${money(l.unit * l.qty)}</b></div>`).join('')}
-    ${breakdown(o)}
-    <div class="stack timeline">${o.times.map((t, i) => (t ? pair(i ? stages[i] : 'Sipariş oluşturuldu', date(t)) : '')).join('')}</div>
-    ${s < 2 ? '<p>Stok ve limit ayrıldı. Borç sevkte oluşur.</p>' : s < 4 ? pair('Son ödeme', date(o.times[2] + 30 * day)) : '<p>Ayrılan stok ve limit serbest bırakıldı.</p>'}
-    ${next}${btn('print', icon('printer') + 'Siparişi yazdır', 'btn')}`,
-  );
+  show('SP-' + o.id, orderContent(db, o, center(), submitted, breakdown), true);
+}
+function receivedList({ id, parts }) {
+  tab = parts ? 4 : 0;
+  stockFilter = { ...freshStock(), query: 'SP-' + id };
+  render();
 }
 let period = 0;
 function finance() {
@@ -842,22 +819,37 @@ function click(action) {
       pendingDetail = o;
       go(center() ? 'siparis' : 'merkez');
       return;
+    case 'order-summary':
+      $('.order-bill').focus({ preventScroll: true });
+      $('.order-bill').scrollIntoView({ block: 'start' });
+      return;
+    case 'received': {
+      modal.close();
+      const selection = { id: o.id, parts: value === 'parts' || !o.units };
+      if (current() === 'stok') return receivedList(selection);
+      received = selection;
+      return go('stok');
+    }
+    case 'all-orders':
+      tab = 0;
+      orderFilter = orderFilters();
+      return render();
+    case 'orders-export':
+      if (!orderList().length) return toast('İndirilecek sipariş yok.');
+      return downloadCsv('Ege-Motor-siparis', exportOrders(orderList()));
     case 'stage':
-      if (+value >= 4)
-        return approval(
-          'SP-' + id + ' için ayrılan stok ve limit serbest bırakılacak.',
-          +value === 4 ? 'İptali onayla' : 'Reddi onayla',
-          'confirm:' + id + ':' + value,
-        );
-      if (+value === 2)
-        return approval(
-          money(o.total) + ' cari hesaba borç yazılacak. Vade 30 gündür.',
-          'Sevki onayla',
-          'confirm:' + id + ':2',
+      if ([2, 4, 5].includes(+value))
+        return show(
+          'SP-' + id + ' · ' + { 2: 'Sevkiyat', 4: 'İptal', 5: 'Ret' }[value],
+          confirmStage(o, +value),
         );
       return click('confirm:' + id + ':' + value);
     case 'confirm':
-      advance(db, o, +value, center());
+      advance(db, o, +value, center(), Date.now(), {
+        carrier: $('#shipment-choice')?.value,
+        days: +value === 2 ? Number($('#shipment-days').value) : undefined,
+        reason: $('#reason')?.value,
+      });
       save();
       render();
       return orderDetail(o);
@@ -1018,6 +1010,7 @@ document.addEventListener('click', (e) => {
     if (current() !== 'katalog' && e.target.closest('a').hash === '#' + current()) {
       tab = 0;
       stockFilter = freshStock();
+      orderFilter = orderFilters();
       render();
       window.scrollTo(0, 0);
     }
@@ -1077,6 +1070,11 @@ document.addEventListener('change', (e) => {
     document.getElementById(el.id).focus({ preventScroll: true });
     return;
   }
+  if (el.id === 'order-branch') {
+    orderFilter.branch = el.value;
+    $('.order-records').outerHTML = orderRecords(orderList());
+    return;
+  }
   if (el.id === 'period') {
     period = Number(el.value);
     render();
@@ -1109,6 +1107,10 @@ document.addEventListener('input', (e) => {
     results();
   }
   if (el.id === 'bulk') previewBulk();
+  if (el.id === 'order-find') {
+    orderFilter.query = el.value;
+    $('.order-records').outerHTML = orderRecords(orderList());
+  }
   if (el.id === 'find') {
     stockFilter.query = el.value;
     $('#stock-records').innerHTML = stockList();
@@ -1118,6 +1120,13 @@ window.addEventListener('hashchange', () => {
   modal.close();
   tab = 0;
   stockFilter = freshStock();
+  orderFilter = orderFilters();
+  if (received) {
+    receivedList(received);
+    received = null;
+    window.scrollTo(0, 0);
+    return;
+  }
   if (openLowStock) {
     tab = 4;
     stockFilter.low = true;

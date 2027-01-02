@@ -1298,27 +1298,61 @@ body:has(#quick:not([hidden]):not(:empty)) #toast {
 body:has(#quick:not([hidden]):not(:empty)) footer {
   padding-bottom: 94px;
 }
+#print-sheet {
+  display: none;
+}
 @media print {
-  body > *:not(dialog),
-  dialog button,
-  dialog a {
+  @page {
+    size: A4;
+    margin: 15mm 14mm;
+  }
+  body:has(#print-sheet) > :not(#print-sheet),
+  dialog::backdrop {
     display: none !important;
   }
-  body:has(dialog[open]) {
-    overflow: visible;
-  }
-  dialog[open] {
-    position: static;
-    width: 100%;
-    max-height: none;
-    box-shadow: none;
-    overflow: visible;
-  }
-  dialog::backdrop {
+  html:has(#print-sheet),
+  body:has(#print-sheet) {
     background: white;
+    overflow: visible !important;
+    height: auto;
+    display: block;
+    padding: 0;
   }
-  .dialog-head:before {
-    content: 'Vira Motor • Demo';
+  #print-sheet {
+    display: block;
+    color: #12203a;
+    font:
+      10pt/1.45 Inter,
+      Arial,
+      sans-serif;
+  }
+  #print-sheet > strong {
+    display: block;
+    border-bottom: 2px solid currentColor;
+    padding-bottom: 8pt;
+    font-size: 10pt;
+  }
+  #print-sheet .dialog-head {
+    position: static;
+    padding: 9pt 0;
+  }
+  #print-sheet .body {
+    display: block;
+    padding: 0;
+  }
+  #print-sheet .body > * {
+    margin-top: 10pt;
+  }
+  #print-sheet .item,
+  #print-sheet .row,
+  #print-sheet .bill {
+    break-inside: avoid;
+  }
+  #print-sheet .item {
+    padding: 7pt 0;
+  }
+  #print-sheet h3 {
+    break-after: avoid;
   }
 }
 

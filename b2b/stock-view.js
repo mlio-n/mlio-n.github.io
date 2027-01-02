@@ -55,7 +55,11 @@ export function stockTools(filter, parts, center) {
   const branchBox = center
     ? ''
     : `<select aria-label="Şube" id="stock-branch">${selectOptions([['', 'Tüm şubeler'], ...branchChoices], filter.branch)}</select>`;
-  const search = parts ? 'Ürün adı veya stok kodu' : 'Şasi, model, plaka, müşteri';
+  const search = parts
+    ? center
+      ? 'Ürün adı veya stok kodu'
+      : 'Ürün, stok kodu, sipariş no.'
+    : 'Şasi, model, plaka, müşteri';
   return `<div class="stock-toolbar row">
     <label class="row search compact">${icon('search')}<input id="find" type="search" placeholder="${search}" aria-label="${search}" value="${esc(filter.query)}"></label>
     ${branchBox}
