@@ -12,7 +12,8 @@ export const icon = (name, size = 19) =>
 export const btn = (action, label, cls = '', desc = '') =>
   `<button type="button" data-do="${action}" class="${cls}" ${desc ? `aria-label="${esc(desc)}" title="${esc(desc)}"` : ''}>${label}</button>`;
 export const ib = (action, i, text, cls = '') => btn(action, icon(i), 'square ' + cls, text);
-export const photo = (p, cls = '') => `<img class="${cls}" src="./assets/${p.id}.webp" alt="${p.name}">`;
+export const photo = (p, cls = '', lazy = false) =>
+  `<img class="${cls}" ${lazy ? 'loading="lazy" decoding="async"' : ''} src="./assets/${p.id}.webp" alt="${p.name}">`;
 export const tag = (text, kind = '') => `<span class="tag ${kind}">${text}</span>`;
 export const pair = (a, b) => `<div class="row spread"><span>${a}</span><strong>${b}</strong></div>`;
 export const box = (s) => `<div class="panel stack">${s}</div>`;

@@ -273,7 +273,7 @@ function catalog() {
   <div id="controls"></div><div id="products"></div><div id="quick"></div></section>`;
   results();
 }
-function results() {
+function cartShortcut() {
   $('#quick').innerHTML = count()
     ? btn(
         'cart',
@@ -282,6 +282,9 @@ function results() {
       )
     : '';
   quickCart();
+}
+function results() {
+  cartShortcut();
   const f = filter;
 
   const shown = catalogRows(f, db);
@@ -345,11 +348,14 @@ function buyControl(p) {
     <button type="button" class="square" data-do="more:${p.id}" aria-label="${p.name} · Adedi artır" ${qty >= db.stock[p.id] ? 'disabled' : ''}>${icon('plus')}</button>
   </div>`;
 }
-function card(p) {
+function favoriteButton(p) {
   const fav = db.favorites.includes(p.id);
+  return ib('fav:' + p.id, 'heart', fav ? 'Favorilerden çıkar' : 'Favorilere ekle', fav ? 'fav' : '');
+}
+function card(p, index) {
   return `<article class="card" id="sku-${p.id}">
-    <div class="card-head row spread">${availability(p.id)}${ib('fav:' + p.id, 'heart', fav ? 'Favorilerden çıkar' : 'Favorilere ekle', fav ? 'fav' : '')}</div>
-    ${btn('product:' + p.id, photo(p), 'visual')}
+    <div class="card-head row spread">${availability(p.id)}${favoriteButton(p)}</div>
+    ${btn('product:' + p.id, photo(p, '', index >= 4), 'visual')}
     <div class="info"><small>${p.sku} · ${p.type}</small>${btn('product:' + p.id, p.name, 'name')}<small>${p.color}</small></div>
     <div class="buy"><div class="price">${money(p.price)} <small>+ KDV</small></div>${buyControl(p)}</div>
   </article>`;
@@ -629,9 +635,14 @@ function changeQty(id, q) {
   if (q) db.cart[id] = q;
   else delete db.cart[id];
   save();
-  header();
-  if (!count()) draft.note = '';
-  if ($('#products')) results();
+  const items = count();
+  if (!items) draft.note = '';
+  if ($('#count')) $('#count').textContent = items;
+  if ($('#products')) {
+    const control = document.querySelector('#sku-' + id + ' .buy > :last-child');
+    if (control) control.outerHTML = buyControl(products[id]);
+    cartShortcut();
+  }
 }
 function approval(message, label, action) {
   show(
@@ -783,7 +794,8 @@ function click(action) {
         ? db.favorites.filter((v) => v !== +id)
         : [...db.favorites, +id];
       save();
-      results();
+      if (filter.cat === 'Favorilerim') results();
+      else $('#sku-' + id + ' .card-head button').outerHTML = favoriteButton(products[id]);
       return;
     case 'fit':
       filter = { ...fresh(), cat: 'Yedek parça', model: id };
