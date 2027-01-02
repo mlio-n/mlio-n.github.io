@@ -82,8 +82,9 @@ import {
   orderContent,
   confirmStage,
   exportOrders,
-} from './orders-view.js';
+} from './orders-view.js?v=picking';
 import './print.js';
+import { pickOrders, pickingSheet, pickingStatus, packingActions, setPicked } from './picking.js';
 const getOrder = (id) => db.orders.find((o) => o.id === +id);
 const getBike = (vin) => db.bikes.find((b) => b.vin === vin);
 const sessionKey = 'vira:department';
@@ -447,12 +448,21 @@ const tabs = (labels) =>
 let orderFilter = orderFilters();
 let received = null;
 const orderList = () => visibleOrders(db, tab, orderFilter);
+let pickBranch = '',
+  pickId = null;
+function openPicks() {
+  show('Toplama listesi', pickingSheet(db, pickBranch, pickId), true);
+}
 function orders() {
+  const pending = center() ? pickOrders(db).length : 0;
+  const picking = pending
+    ? btn('picks', icon('clipboard-check', 18) + 'Toplama listesi (' + pending + ')', 'btn primary')
+    : '';
   return (
     heading(
       center() ? 'Sipariş yönetimi' : 'Siparişlerim',
       center() ? 'Ege Motor · Bayi No. 1042' : 'Merkez onayı, sevkiyat ve teslim durumları',
-      center() ? '' : link('katalog', 'Yeni sipariş', 'btn primary'),
+      center() ? picking : link('katalog', 'Yeni sipariş', 'btn primary'),
     ) +
     tabs(['Tümü', ...stages.slice(0, 4), 'İptal / Ret']) +
     orderTools(orderFilter) +
@@ -882,6 +892,11 @@ function click(action, origin) {
       save();
       render();
       return orderDetail(o);
+    case 'picks':
+      if (!center()) return;
+      pickBranch = '';
+      pickId = id ? Number(id) : null;
+      return openPicks();
     case 'order-summary':
       $('.order-bill').focus({ preventScroll: true });
       $('.order-bill').scrollIntoView({ block: 'start' });
@@ -1206,6 +1221,23 @@ document.addEventListener('submit', (e) => {
 });
 document.addEventListener('change', (e) => {
   const el = e.target;
+  if (el.id === 'pick-branch' && center()) {
+    pickBranch = el.value;
+    openPicks();
+    $('#pick-branch').focus({ preventScroll: true });
+    return;
+  }
+  if (el.dataset.pick && center()) {
+    attempt(() => {
+      setPicked(getOrder(el.dataset.pick), +el.value, el.checked);
+      save();
+      el.nextElementSibling.textContent = el.checked ? 'Hazır' : 'Bekliyor';
+      const orders = pickOrders(db, pickBranch, pickId);
+      $('.pick-progress').textContent = pickingStatus(orders);
+      $('#pack-actions').innerHTML = packingActions(orders);
+    });
+    return;
+  }
   if (el.name === 'part') {
     el.closest('.job-part').querySelector('input').value = '1';
     return updateServiceForm(el.form);

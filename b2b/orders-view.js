@@ -83,7 +83,9 @@ function actions(o, admin) {
         ? action(1, 'Siparişi onayla') + action(5, 'Reddet', 'danger')
         : request() + action(4, 'Siparişi iptal et', 'danger');
     case 1:
-      return admin ? action(2, 'Sevk et') : request();
+      return admin
+        ? btn('picks:' + o.id, icon('clipboard-check', 16) + 'Toplama listesi', 'btn') + action(2, 'Sevk et')
+        : request();
     case 2:
       return admin ? '' : action(3, 'Teslim al ve stoğa ekle');
     case 3: {
@@ -147,7 +149,8 @@ export function confirmStage(o, to) {
   return `${pair('Teslimat', branches[o.branch])}${pair('Toplam', money(o.total))}
   ${
     shipping
-      ? `<p>Sevkle birlikte sipariş cari hesaba borç yazılacak. Ödeme süresi 30 gün.</p>
+      ? `${o.picked && o.picked.length < o.lines.length ? `<p class="warn">${o.lines.length - o.picked.length} kalem henüz hazır işaretlenmedi.</p>${btn('picks:' + o.id, 'Toplama listesine dön', 'btn')}` : ''}
+  <p>Sevkle birlikte sipariş cari hesaba borç yazılacak. Ödeme süresi 30 gün.</p>
   <label>Sevk yöntemi<select id="shipment-choice">${carriers.map((v) => `<option>${v}</option>`).join('')}</select></label>
   <label>Tahmini teslim süresi<select id="shipment-days">${[1, 2, 3, 5, 7].map((n) => `<option value="${n}" ${n === 2 ? 'selected' : ''}>${n} gün</option>`).join('')}</select></label>`
       : `<p>Ayrılan stok ve limit serbest bırakılacak.</p>

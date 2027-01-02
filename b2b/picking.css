@@ -1,0 +1,132 @@
+.pick-top,
+.pick-sku,
+.pack-order,
+.pick-check {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.pick-top > div,
+.pick-sku > div {
+  flex: 1 1 130px;
+}
+.pick-top select {
+  width: auto;
+  max-width: 100%;
+  min-height: 44px;
+}
+.pick-progress {
+  color: #214c74;
+  font-weight: 600;
+  padding: 11px 14px;
+  background: #eff5fa;
+  border-radius: 6px;
+}
+.pick-list {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.pick-group + .pick-group {
+  border-top: 1px solid var(--border);
+}
+.pick-sku {
+  padding: 12px 16px;
+  break-after: avoid;
+}
+.pick-sku .thumb {
+  height: 45px;
+  width: 57px;
+}
+.pick-check {
+  padding: 10px 16px;
+  min-height: 48px;
+  cursor: pointer;
+  border-top: 1px solid #e9eef4;
+  color: #38475a;
+  font-size: 14px;
+  flex-direction: row;
+  break-inside: avoid;
+}
+.pick-check:hover {
+  background: #fafbfd;
+}
+.pick-check span:not(.pick-mark) {
+  flex: 1;
+}
+.pick-check input {
+  width: 21px;
+  height: 21px;
+  min-height: 0;
+  accent-color: #1b644c;
+  margin: 0;
+  flex-shrink: 0;
+}
+.pick-check:has(:checked) {
+  background: #eff9f3;
+  color: #12563e;
+}
+.pick-mark {
+  display: none;
+}
+.pack-order {
+  padding: 14px 0;
+  break-inside: avoid;
+}
+.pack-order + .pack-order {
+  border-top: 1px solid var(--border);
+}
+.pack-order p {
+  width: 100%;
+}
+@media (max-width: 510px) {
+  .pick-sku,
+  .pick-check {
+    padding: 10px;
+    gap: 8px;
+  }
+  .pick-sku .thumb {
+    width: 40px;
+  }
+  .pick-top > div {
+    flex-basis: 100%;
+  }
+  .pick-top select {
+    flex: 1;
+  }
+  .pick-sku > div {
+    flex: 1;
+  }
+  .pick-check {
+    font-size: 13px;
+  }
+  .pack-order .btn {
+    padding-inline: 10px;
+  }
+}
+@media print {
+  .pick-list {
+    border: 0;
+  }
+  .pick-mark {
+    display: inline;
+    min-width: 62px;
+  }
+  .pick-group {
+    break-inside: avoid;
+  }
+  .pick-check {
+    padding-block: 5px;
+    min-height: 0;
+  }
+  .pick-sku {
+    padding-block: 6px;
+  }
+  .pick-progress {
+    padding: 0;
+  }
+  .pack-order {
+    padding-block: 6px;
+  }
+}
