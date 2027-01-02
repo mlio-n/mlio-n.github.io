@@ -1,3 +1,28 @@
+import {
+  freshStock,
+  stockStats,
+  stockTools,
+  stockRecords,
+  stockDetail,
+  minimumForm,
+  transferForm,
+  bikeTransfers,
+  supplyForm,
+} from './stock-view.js';
+import {
+  state,
+  bikeStates,
+  age,
+  transferBike,
+  transferPart,
+  replenish,
+  toggleWatch,
+  availableAgain,
+  setMinimum,
+  selectBikes,
+  exportBikes,
+  selectSupplies,
+} from './inventory.js';
 import { accountView, statementPreview, paymentForm } from './account-view.js';
 import { downloadCsv, statementRows } from './statement.js';
 import {
@@ -47,7 +72,7 @@ import {
 } from './ui.js';
 import { quickForm, quickPreview, previewOrder, highlightLine, readList } from './quick-order.js';
 import { comparison, productInfo } from './product-view.js';
-import { models, spares, matchesFor, normalize as norm, catalogRows } from './products.js';
+import { models, spares, matchesFor, catalogRows } from './products.js';
 const status = (o) => tag(stages[o.stage], ['amber', '', '', 'green', 'red', 'red'][o.stage]);
 const getOrder = (id) => db.orders.find((o) => o.id === +id);
 const getBike = (vin) => db.bikes.find((b) => b.vin === vin);
@@ -58,6 +83,7 @@ let db,
   toastTimer,
   storageOK = true;
 let pendingDetail = null;
+let openLowStock = false;
 const draft = { branch: '0', note: '' };
 try {
   db = JSON.parse(localStorage.getItem(key));
@@ -106,7 +132,7 @@ const fresh = () => ({
 });
 let filter = fresh(),
   tab = 0,
-  query = '';
+  stockFilter = freshStock();
 const shortLabels = {
   katalog: 'Katalog',
   siparis: 'Siparişler',
@@ -144,7 +170,7 @@ function header() {
     <a class="brand" href="#${home}" aria-label="Vira Motor"><img src="./assets/vira.svg" alt=""><b>VİRA</b><span>MOTOR</span></a>
     ${admin ? '<strong class="grow">Dağıtım merkezi</strong>' : `<form class="search row" data-form="search">${icon('search', 21)}<input type="search" name="term" placeholder="Model veya stok kodu ara" aria-label="Katalogda ara" value="${esc(filter.search)}"></form>`}
     <div class="tools row">
-    ${ib('alerts', 'bell', 'Bildirimler', 'bell' + (alerts().length ? ' dot' : ''))}
+    ${ib('alerts', 'bell', 'Bildirimler', 'bell' + (alerts().length || (!admin && availableAgain(db).length) ? ' dot' : ''))}
     ${btn('account', `<span class="avatar">${admin ? 'VM' : 'EM'}</span><span class="profile">${admin ? 'Vira Motor' : 'Ege Motor'}<small>${admin ? 'Merkez' : 'Bayi No. 1042'}</small></span>${icon('chevron-down', 16)}`, 'account row', 'Hesap ve demo ayarları')}
     ${admin ? '' : btn('cart', `${icon('shopping-cart', 21)}<span>Sepetim</span><b id="count">${count()}</b>`, 'cart row', 'Sepetim')}
     </div></div></div>
@@ -235,7 +261,13 @@ function addButton(p) {
     ? btn('add:' + p.id, icon('shopping-cart', 17) + 'Sepete ekle', 'btn primary add')
     : db.stock[p.id]
       ? btn('cart', 'Sepette (' + db.cart[p.id] + ')', 'btn')
-      : '<button disabled class="btn">Stok yok</button>';
+      : btn(
+          'watch:' + p.id,
+          (db.watching || []).includes(p.id)
+            ? icon('bell-off', 17) + 'Takibi bırak'
+            : icon('bell', 17) + 'Gelince bildir',
+          'btn',
+        );
 }
 function buyControl(p) {
   const qty = db.cart[p.id];
@@ -386,88 +418,77 @@ function finance() {
     ) + accountView(db, admin, tab, period, tabs)
   );
 }
-const state = (b) => (!b.sale ? 0 : b.sale.plate ? 2 : 1);
-const bikeStates = ['Stokta', 'Rezerve', 'Satıldı'];
-const age = (b) => Math.floor(((b.sale?.delivered ?? Date.now()) - b.at) / day);
-function inventory(sales) {
-  const sold = db.bikes.filter((b) => state(b) === 2);
-  const active = db.bikes.filter((b) => state(b) === 1);
-  const parts = !sales && tab === 4;
-  const hay = (b) =>
-    norm(
-      [b.vin, products[b.id].name, b.sale?.name || '', b.sale?.plate || '', branches[b.branch], b.order].join(
-        ' ',
-      ),
-    );
-  const list = db.bikes.filter(
-    (b) => (!sales || b.sale) && (!tab || state(b) === tab - (sales ? 0 : 1)) && hay(b).includes(norm(query)),
-  );
-  return (
-    heading(
-      sales ? 'Satış ve Servis' : 'Bayi Stoğum',
-      sales
-        ? 'Kapora, teslimat ve şasi bazında bakım geçmişi'
-        : 'Teslim alınan araçlar ve şube bazında yedek parçalar',
-      sales ? link('stok', 'Stoktan satış yap', 'btn primary') : link('siparis', 'Siparişleri aç'),
-    ) +
-    (sales
-      ? stats([
-          ['Satılan araç', sold.length],
-          ['Alınan kapora ve ara ödemeler', money(sum(active, (b) => paid(b.sale)))],
-          ['Bekleyen tahsilat', money(sum(active, (b) => b.sale.price - paid(b.sale)))],
-          ['Brüt kâr (KDV hariç)', money(sum(sold, (b) => b.sale.price / 1.2 - b.cost))],
-        ])
-      : stats([
-          ['Satışa hazır', db.bikes.length - active.length - sold.length],
-          ['Rezerve', active.length],
-          ['Satıldı', sold.length],
-          ['45 günü aşan stok', db.bikes.filter((b) => !b.sale && age(b) > 45).length],
-        ])) +
-    `<div class="toolbar row spread">${tabs(sales ? ['Tümü', 'Rezerve', 'Satıldı'] : ['Tümü', ...bikeStates, 'Yedek parça'])}
-    ${parts ? '' : `<label class="row search compact">${icon('search')}<input id="find" type="search" placeholder="Şasi, model, plaka, müşteri" aria-label="Araç ara" value="${esc(query)}"></label>`}</div>
-    ${
-      parts
-        ? supplies(false)
-        : `<div class="records">${
-            list
-              .map((b) =>
-                btn(
-                  'bike:' + b.vin,
-                  `${photo(products[b.id], 'thumb')}<div class="grow"><b>${products[b.id].name}</b><small>${b.vin}</small></div>
-    <div>${b.sale ? esc(b.sale.name) : branches[b.branch]}<small>${b.sale?.plate || (!b.sale ? age(b) + ' gündür stokta' : money(b.sale.price - paid(b.sale)) + ' kaldı')}</small></div>
-    ${tag(bikeStates[state(b)], ['green', 'amber', ''][state(b)])}${icon('chevron-right')}`,
-                  'record row',
-                ),
-              )
-              .join('') || empty('Araç bulunamadı')
-          }</div>`
-    }`
-  );
+function stockMode() {
+  const admin = current() === 'merkez-stok',
+    sales = current() === 'satis';
+  return { admin, sales, parts: admin || (!sales && tab === 4), filter: { ...stockFilter, sales, tab } };
 }
-function supplies(admin) {
-  return `<div class="records">${products
-    .filter((p) => admin || !p.cc)
-    .map(
-      (
-        p,
-      ) => `<div class="record row">${photo(p, 'thumb')}<div class="grow"><b>${p.name}</b><small>${p.sku}</small></div>
-    ${admin ? availability(p.id) : branches.map((s, i) => `<div><small>${s.split(' ')[0]}</small><b>${db.parts[i][p.id]} adet</b></div>`).join('')}</div>`,
-    )
-    .join('')}</div>`;
+function stockList() {
+  const { admin, parts, filter } = stockMode();
+  return stockRecords(db, filter, parts, admin, availability);
+}
+function stockExport() {
+  const { admin, parts, filter } = stockMode();
+  if (!parts) return downloadCsv('Ege-Motor-araclar', exportBikes(selectBikes(db, filter)));
+  const rows = selectSupplies(db, filter, admin);
+  const locations = admin ? ['Merkez'] : branches;
+  downloadCsv(admin ? 'Vira-Motor-depo' : 'Ege-Motor-parcalar', [
+    ['Stok kodu', 'Ürün', 'Birim', ...locations],
+    ...rows.map((p) => [
+      p.sku,
+      p.name,
+      p.unit,
+      ...(admin ? [db.stock[p.id]] : db.parts.map((site) => site[p.id])),
+    ]),
+  ]);
+}
+
+function inventory() {
+  const { admin, sales, parts, filter } = stockMode();
+  const title = admin ? 'Merkez stoğu' : sales ? 'Satış ve Servis' : 'Bayi Stoğum';
+  const desc = admin
+    ? 'Satılabilir miktarlar gösterilir. Stok girişi için bir ürün seçin.'
+    : sales
+      ? 'Kapora, teslimat ve şasi bazında bakım geçmişi'
+      : parts
+        ? 'Stok sınırı, şube aktarımı ve sipariş için bir parça seçin.'
+        : 'Satış veya şube aktarımı için bir araç seçin.';
+  const more = admin
+    ? ''
+    : sales
+      ? link('stok', 'Stoktan satış yap', 'btn primary')
+      : link('siparis', 'Siparişleri aç');
+  const nav = `<div class="stock-nav row">
+    ${btn('tab:0', icon('motorbike') + 'Tüm araçlar', parts ? '' : 'selected')}
+    ${btn('tab:4', icon('wrench') + 'Yedek parçalar', parts ? 'selected' : '')}
+  </div>`;
+  const picker = sales
+    ? stockStats(db, filter.branch, true, stats, tab) + tabs(['Tümü', 'Rezerve', 'Satıldı'])
+    : nav + (parts ? '' : stockStats(db, filter.branch, false, stats, tab));
+  return (
+    heading(title, desc, more) +
+    (admin ? '' : picker) +
+    stockTools(filter, parts, admin) +
+    `<section id="stock-records">${stockList()}</section>`
+  );
 }
 function bike(b) {
   const p = products[b.id],
     s = b.sale,
     left = s ? s.price - paid(s) : 0;
-  let content = pair('Alış (KDV hariç)', money(b.cost));
+  let content =
+    pair('Alış (KDV hariç)', money(b.cost)) +
+    pair('Stokta geçen süre', age(b) + ' gün') +
+    bikeTransfers(db, b);
   if (!s) {
-    content += form(
-      'reserve:' + b.vin,
-      field('customer', 'Örnek müşteri', 'Örn. Can Yılmaz') +
-        num('price', 'Satış bedeli (KDV dahil, TL)', p.retail, 1, 10000000) +
-        num('deposit', 'Kapora (TL)', 0, 0, 10000000),
-      'Rezervasyon oluştur',
-    );
+    content +=
+      form(
+        'reserve:' + b.vin,
+        field('customer', 'Örnek müşteri', 'Örn. Can Yılmaz') +
+          num('price', 'Satış bedeli (KDV dahil, TL)', p.retail, 1, 10000000) +
+          num('deposit', 'Kapora (TL)', 0, 0, 10000000),
+        'Rezervasyon oluştur',
+      ) + btn('transfer:' + b.vin, icon('arrow-right-left', 17) + 'Şubeye aktar', 'btn');
   } else {
     content +=
       pair('Müşteri', esc(s.name)) +
@@ -531,11 +552,9 @@ function render() {
     merkez: orders,
     cari: finance,
     'merkez-cari': finance,
-    stok: () => inventory(false),
-    satis: () => inventory(true),
-    'merkez-stok': () =>
-      heading('Merkez stoğu', 'Siparişlere ayrılan miktarlar düşüldükten sonra kalan adetler') +
-      supplies(true),
+    stok: inventory,
+    satis: inventory,
+    'merkez-stok': inventory,
   };
   const page = pages[current()];
   if (typeof page === 'function' && Object.hasOwn(pages, current())) main.innerHTML = page();
@@ -566,13 +585,54 @@ function click(action) {
       return modal.close();
     case 'guide':
       return guide();
-    case 'alerts':
+    case 'watch': {
+      const active = toggleWatch(db, +id);
+      save();
+      render();
+      modal.close();
+      toast(
+        active ? 'Stok geldiğinde bu tarayıcıdaki bildirimlerde göreceksiniz.' : 'Stok takibinden çıkarıldı.',
+      );
+      return;
+    }
+    case 'low-stock':
+      modal.close();
+      tab = 4;
+      stockFilter = { ...freshStock(), low: true };
+      if (current() === 'stok') {
+        render();
+        window.scrollTo(0, 0);
+      } else {
+        openLowStock = true;
+        location.hash = 'stok';
+      }
+      return;
+    case 'alerts': {
+      const low = selectSupplies(db, { branch: '', low: true, query: '' }, false);
       return show(
         'Bildirimler',
-        alerts()
-          .map((o) => btn('order:' + o.id, `SP-${o.id} · ${stages[o.stage]} ${icon('chevron-right')}`, 'btn'))
-          .join('') || empty('Bekleyen işlem yok'),
+        (!center() && low.length
+          ? btn(
+              'low-stock',
+              icon('boxes') + low.length + ' parça alt sınırın altında ' + icon('chevron-right', 17),
+              'btn',
+            )
+          : '') +
+          (!center()
+            ? (db.watching || [])
+                .map(
+                  (id) => `<div class="stack">${pair(products[id].name, availability(id))}
+         <div class="row spread">${btn('watch:' + id, 'Takibi bırak', 'text')}${db.stock[id] ? btn('product:' + id, 'Ürünü incele', 'btn') : tag('Stok bekleniyor', 'amber')}</div></div>`,
+                )
+                .join('')
+            : '') +
+          alerts()
+            .map((o) =>
+              btn('order:' + o.id, `SP-${o.id} · ${stages[o.stage]} ${icon('chevron-right')}`, 'btn'),
+            )
+            .join('') || empty('Bekleyen işlem yok'),
       );
+    }
     case 'large-type':
       db.largeType = !db.largeType;
       document.body.classList.toggle('large-type', db.largeType);
@@ -735,10 +795,35 @@ function click(action) {
     }
     case 'cart':
       return cart();
+    case 'all-stock':
+      stockFilter = freshStock();
+      if (tab !== 4) tab = 0;
+      render();
+      return;
     case 'tab':
+      if (current() === 'stok' && +id === 0) stockFilter.query = '';
+      if ((tab === 4) !== (+id === 4)) {
+        stockFilter.query = '';
+        stockFilter.low = false;
+      }
       tab = +id;
       render();
       return;
+    case 'stock-csv':
+      return stockExport();
+    case 'warehouse':
+    case 'part':
+      return show(products[id].name, stockDetail(db, products[id], cmd === 'warehouse', availability));
+    case 'minimum':
+      return show('Alt sınır · ' + products[id].name, minimumForm(db, products[id]));
+    case 'move-part':
+      return show('Aktar · ' + products[id].name, transferForm(db, products[id], +value));
+    case 'transfer': {
+      const b = getBike(id);
+      return show('Aktar · ' + products[b.id].name, transferForm(db, products[b.id], b.branch, b));
+    }
+    case 'supply':
+      return show(products[id].name, supplyForm(db, products[id], +value));
     case 'order':
       return orderDetail(o);
     case 'repeat': {
@@ -801,10 +886,37 @@ function click(action) {
   }
 }
 function submitForm(el) {
-  const [cmd, id] = el.dataset.form.split(':');
+  const [cmd, id, from] = el.dataset.form.split(':');
   const f = Object.fromEntries(new FormData(el));
   const b = getBike(id);
   switch (cmd) {
+    case 'move-bike': {
+      const ref = transferBike(db, id, 1 - b.branch);
+      save();
+      render();
+      modal.close();
+      toast('TR-' + ref + ' · Araç ' + branches[b.branch].split(' ')[0] + ' şubesine aktarıldı.');
+      return;
+    }
+    case 'move-part':
+      transferPart(db, +id, +from, 1 - Number(from), +f.qty);
+      save();
+      render();
+      return click('part:' + id);
+    case 'minimum':
+      branches.forEach((_, i) => setMinimum(db, +id, i, Number(f['b' + i])));
+      save();
+      render();
+      return click('part:' + id);
+    case 'receipt':
+      replenish(db, +id, +f.qty);
+      save();
+      render();
+      return click('warehouse:' + id);
+    case 'supply':
+      changeQty(id, (db.cart[id] || 0) + Number(f.qty));
+      draft.branch = from;
+      return cart();
     case 'bulk': {
       const { cart: next, errors } = previewOrder(db, f.lines);
       if (errors.length) {
@@ -905,7 +1017,7 @@ document.addEventListener('click', (e) => {
     modal.close();
     if (current() !== 'katalog' && e.target.closest('a').hash === '#' + current()) {
       tab = 0;
-      query = '';
+      stockFilter = freshStock();
       render();
       window.scrollTo(0, 0);
     }
@@ -958,6 +1070,13 @@ document.addEventListener('change', (e) => {
     results();
     document.getElementById(el.id).focus({ preventScroll: true });
   }
+  if (['stock-branch', 'stock-sort', 'low'].includes(el.id)) {
+    if (el.id === 'low') stockFilter.low = el.checked;
+    else stockFilter[el.id === 'stock-branch' ? 'branch' : 'sort'] = el.value;
+    render();
+    document.getElementById(el.id).focus({ preventScroll: true });
+    return;
+  }
   if (el.id === 'period') {
     period = Number(el.value);
     render();
@@ -991,16 +1110,19 @@ document.addEventListener('input', (e) => {
   }
   if (el.id === 'bulk') previewBulk();
   if (el.id === 'find') {
-    query = el.value;
-    const temp = document.createElement('div');
-    temp.innerHTML = inventory(current() === 'satis');
-    $('.records').replaceWith(temp.querySelector('.records'));
+    stockFilter.query = el.value;
+    $('#stock-records').innerHTML = stockList();
   }
 });
 window.addEventListener('hashchange', () => {
   modal.close();
   tab = 0;
-  query = '';
+  stockFilter = freshStock();
+  if (openLowStock) {
+    tab = 4;
+    stockFilter.low = true;
+    openLowStock = false;
+  }
   render();
   window.scrollTo(0, 0);
   if (pendingDetail) {
