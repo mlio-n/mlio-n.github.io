@@ -125,6 +125,7 @@ function enter(value) {
   workBranch = '';
   draft.branch = '0';
   draft.note = '';
+  keepDraft();
   offerDraft = null;
   openLowStock = false;
   received = null;
@@ -159,18 +160,45 @@ let workBranch = '';
 let offerDraft;
 let openLowStock = false;
 const draft = { branch: '0', note: '' };
+const draftKey = key + ':checkout';
+function keepDraft() {
+  try {
+    if (department === 'dealer' && count()) sessionStorage.setItem(draftKey, JSON.stringify(draft));
+    else sessionStorage.removeItem(draftKey);
+  } catch {
+    /* The current form still holds its values. */
+  }
+}
+let snapshot;
 try {
-  db = JSON.parse(localStorage.getItem(key));
+  snapshot = localStorage.getItem(key);
+  db = JSON.parse(snapshot);
 } catch {
   storageOK = false;
 }
 db = upgrade(db ?? seed());
-function save() {
+if (department === 'dealer' && count()) {
   try {
-    localStorage.setItem(key, JSON.stringify(db));
+    const saved = JSON.parse(sessionStorage.getItem(draftKey));
+    if (saved && branches[saved.branch] && typeof saved.note === 'string') {
+      draft.branch = saved.branch;
+      draft.note = saved.note.slice(0, 140);
+    }
   } catch {
-    storageOK = false;
+    /* Ignore a partial draft. */
   }
+}
+function save() {
+  const next = JSON.stringify(db);
+  if (next !== snapshot && storageOK) {
+    try {
+      localStorage.setItem(key, next);
+      snapshot = next;
+    } catch {
+      storageOK = false;
+    }
+  }
+  keepDraft();
 }
 save();
 function toast(text, covered = false) {
@@ -1043,6 +1071,7 @@ function submitForm(el) {
     case 'supply':
       changeQty(id, (db.cart[id] || 0) + Number(f.qty));
       draft.branch = from;
+      keepDraft();
       return cart();
     case 'bulk': {
       const { cart: next, errors } = previewOrder(db, f.lines);
@@ -1242,7 +1271,10 @@ document.addEventListener('change', (e) => {
     el.closest('.job-part').querySelector('input').value = '1';
     return updateServiceForm(el.form);
   }
-  if (el.name === 'branch') draft.branch = el.value;
+  if (el.name === 'branch') {
+    draft.branch = el.value;
+    keepDraft();
+  }
   if (el.id === 'bulk-file' && el.files[0]) {
     const area = $('#bulk');
     const file = el.files[0];
@@ -1315,7 +1347,10 @@ document.addEventListener('input', (e) => {
     return;
   }
   if (el.id === 'lookup') searchMatches();
-  if (el.name === 'note') draft.note = el.value;
+  if (el.name === 'note') {
+    draft.note = el.value;
+    keepDraft();
+  }
   if (el.name === 'term' && $('#products')) {
     filter.search = el.value;
     results();
@@ -1352,13 +1387,63 @@ window.addEventListener('hashchange', () => {
   render();
   window.scrollTo(0, 0);
 });
-window.addEventListener('storage', (e) => {
-  if (e.key === key && e.newValue) {
-    draft.note = '';
-    db = upgrade(JSON.parse(e.newValue));
-    modal.close();
-    render();
-    if (department) toast('Başka bir sekmedeki değişiklikler yüklendi.');
+// Only close a form when the business data used by that form changed.
+function keepOpen(previous, next) {
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  if (modal.querySelector('.pick-top')) {
+    return same(pickOrders(previous, pickBranch, pickId), pickOrders(next, pickBranch, pickId));
   }
+  const form = modal.querySelector('[data-form]');
+  if (!form) return false;
+  const [type, id] = form.dataset.form.split(':');
+  if (type === 'order')
+    return (
+      same(previous.cart, next.cart) &&
+      same(credit(previous), credit(next)) &&
+      same(previous.stock, next.stock)
+    );
+  if (type === 'pay') return same(previous.ledger, next.ledger);
+  if (type === 'bulk' || type === 'filters') return true;
+  if (['service', 'collect', 'deliver', 'reserve'].includes(type)) {
+    const bike = previous.bikes.find((b) => b.vin === id);
+    if (
+      !bike ||
+      !same(
+        bike,
+        next.bikes.find((b) => b.vin === id),
+      )
+    )
+      return false;
+    return type !== 'service' || same(previous.parts[bike.branch], next.parts[bike.branch]);
+  }
+  return false;
+}
+window.addEventListener('storage', (e) => {
+  if (e.key !== key || !e.newValue || !storageOK) return;
+  // Multiple rapid events may arrive after a newer write. Read the latest snapshot.
+  let latest, next;
+  try {
+    latest = localStorage.getItem(key);
+    if (!latest || latest === snapshot) return;
+    next = upgrade(JSON.parse(latest));
+  } catch {
+    return;
+  }
+  const preserve = modal.open && keepOpen(db, next);
+  const wasOpen = modal.open;
+  db = next;
+  snapshot = latest;
+  if (!count()) draft.note = '';
+  keepDraft();
+  if (!department) return;
+  if (!preserve) modal.close();
+  render();
+  if (preserve && modal.querySelector('#bulk')) previewBulk();
+  if (!preserve)
+    toast(
+      wasOpen
+        ? 'Kayıt başka sekmede değişti. Yeniden açıp kontrol edin.'
+        : 'Başka bir sekmedeki değişiklikler yüklendi.',
+    );
 });
 render();
