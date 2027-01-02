@@ -1,0 +1,873 @@
+/* Shared interactions and readable type */
+:root {
+  --touch: 44px;
+  --dock: 0px;
+}
+html {
+  scroll-padding-block: 14px calc(var(--dock) + 24px);
+}
+body {
+  font-size: 15px;
+}
+[hidden],
+.short-label {
+  display: none !important;
+}
+:where(input, select, textarea, button, a):focus-visible {
+  outline-color: #ab400b;
+  outline-offset: 2px;
+}
+.top :focus-visible,
+.banner :focus-visible,
+.search:focus-within {
+  outline-color: #ffad78;
+}
+.btn,
+.tabs button,
+.text,
+.brand,
+.account,
+.cart,
+.search,
+.switch a,
+.switch button,
+.banner button,
+footer a,
+footer button {
+  min-height: var(--touch);
+}
+footer a,
+.brand,
+footer button {
+  display: inline-flex;
+  align-items: center;
+}
+.square,
+.views .square,
+.card .square {
+  width: var(--touch);
+  height: var(--touch);
+}
+.cart .icon,
+.account .avatar {
+  flex-shrink: 0;
+}
+.icon {
+  pointer-events: none;
+}
+.tabs {
+  padding: 3px;
+  margin: -3px;
+}
+.tabs button,
+.btn,
+.sort select,
+.text {
+  font-size: 14px;
+}
+.views .square {
+  height: 42px;
+}
+.views .square:focus-visible {
+  outline-offset: -3px;
+}
+.sort select {
+  min-height: 42px;
+}
+.top .search input,
+.compact input {
+  font-size: 15px;
+}
+.switch {
+  font-size: 13px;
+  gap: 16px;
+}
+.switch .guide {
+  gap: 5px;
+}
+.switch .guide:after {
+  content: '';
+  margin-left: 10px;
+  width: 1px;
+  height: 19px;
+  background: #d8dfe7;
+}
+.switch .guide .icon {
+  color: #486187;
+}
+.card-head {
+  margin-right: -10px;
+}
+.card-head .square svg {
+  width: 20px;
+  height: 20px;
+}
+.card .availability {
+  font-size: 13px;
+}
+.card small {
+  font-size: 13px;
+}
+.grid .card {
+  display: flex;
+  flex-direction: column;
+}
+.grid .info {
+  flex: 1;
+}
+.grid .name {
+  width: 100%;
+  text-align: left;
+  line-height: 1.3;
+}
+#catalog.is-filtered .heading {
+  margin-top: 5px;
+}
+.summary {
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+}
+.summary .text {
+  flex-shrink: 0;
+}
+label {
+  font-size: 14px;
+}
+label input,
+label select {
+  min-height: 44px;
+}
+.quantity .square {
+  width: 40px;
+  height: 42px;
+}
+.quantity input {
+  min-height: 40px;
+}
+.dialog-head h2 {
+  overflow-wrap: anywhere;
+}
+dialog {
+  scroll-padding-block: 76px 60px;
+}
+.body .error:not(:empty) {
+  border-left: 3px solid currentColor;
+  padding-left: 12px;
+}
+#toast {
+  pointer-events: none;
+}
+@media (max-width: 1135px) {
+  nav.row {
+    gap: 12px;
+  }
+  nav a {
+    font-size: 13px;
+  }
+  .switch {
+    gap: 9px;
+  }
+  .switch .guide:after {
+    margin-left: 4px;
+  }
+}
+@media (max-width: 1050px) {
+  :root {
+    --dock: calc(65px + env(safe-area-inset-bottom));
+  }
+  body {
+    padding-bottom: var(--dock);
+  }
+  .top .search input {
+    font-size: 16px;
+  }
+  .bar .mobile {
+    display: flex;
+    font-size: 14px;
+    font-weight: 640;
+  }
+  .bar > .row {
+    min-height: 46px;
+  }
+  nav.row {
+    display: flex;
+    position: fixed;
+    z-index: 6;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--dock);
+    gap: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid #d6dee7;
+    background: #fff;
+    align-items: stretch;
+  }
+  nav a.row {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    gap: 4px !important;
+    height: auto;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 580;
+    color: #435670;
+  }
+  nav a .icon {
+    width: 22px;
+    height: 22px;
+  }
+  nav .active {
+    color: var(--orange);
+  }
+  nav a.active:after {
+    inset: 0 12% auto;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: var(--accent);
+  }
+  nav .long-label {
+    display: none;
+  }
+  nav .short-label {
+    display: block !important;
+  }
+  nav a:focus-visible {
+    outline-offset: -4px;
+  }
+  body:not(.catalog-page) .top .search {
+    display: none;
+  }
+  #quick,
+  #toast {
+    bottom: calc(12px + var(--dock));
+  }
+  body:has(#quick:not([hidden]):not(:empty)) #toast {
+    bottom: calc(72px + var(--dock));
+  }
+  body:has(#quick:not([hidden]):not(:empty)) footer {
+    padding-bottom: 75px;
+  }
+  footer {
+    margin-top: 28px;
+  }
+  html:has(#quick:not([hidden]):not(:empty)) {
+    scroll-padding-bottom: calc(90px + var(--dock));
+  }
+}
+@media (max-width: 760px) {
+  .top > .row {
+    padding: 9px 0 12px;
+    gap: 9px;
+  }
+  .switch {
+    height: 44px;
+  }
+  .bar > .row {
+    min-height: 44px;
+  }
+  .top .tools {
+    gap: 3px;
+  }
+  .tools .account {
+    justify-content: center;
+    min-width: 43px;
+  }
+  .cart {
+    margin-left: 5px;
+  }
+  .top .search {
+    height: 44px;
+  }
+  .top .search input,
+  .compact input,
+  dialog input,
+  dialog select,
+  textarea {
+    font-size: 16px;
+  }
+  .heading p {
+    font-size: 14px;
+  }
+  .tabs {
+    gap: 6px;
+  }
+  .catalog-tools .btn {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .record {
+    font-size: 14px;
+  }
+  .record small {
+    font-size: 13px;
+  }
+  .card-head {
+    margin-top: -6px;
+  }
+  .card .availability {
+    font-size: 12px;
+  }
+  #quick {
+    right: 12px;
+    max-width: calc(100vw - 24px);
+  }
+  #quick .btn {
+    font-size: 14px;
+  }
+  .body {
+    font-size: 14px;
+  }
+  .card .buy .btn {
+    font-size: 14px;
+  }
+  .body .item {
+    gap: 9px;
+  }
+  .dialog-head {
+    padding-block: 8px;
+  }
+  .grid .card .visual img {
+    max-width: 95%;
+  }
+  .grid .buy {
+    gap: 10px;
+  }
+}
+@media (max-width: 650px) {
+  #catalog .heading {
+    margin: 14px 0 10px;
+    gap: 5px;
+  }
+  #catalog .catalog-tools {
+    flex-basis: auto;
+  }
+  #catalog .catalog-tools .text {
+    display: none;
+  }
+  #catalog .heading h2 {
+    font-size: 20px;
+  }
+  #catalog .heading .btn {
+    font-size: 13.5px;
+    padding: 8px 11px;
+  }
+  .toolbar .tabs {
+    flex-wrap: wrap;
+  }
+  #catalog .toolbar .tabs {
+    display: flex;
+    flex: 1 1 100%;
+    max-width: none;
+    margin-inline: -3px;
+    gap: 5px;
+  }
+  #catalog .tabs button {
+    flex: 1 1 auto;
+    justify-content: center;
+    font-size: 13.5px;
+    padding: 8px;
+  }
+  #catalog .tabs button:last-child {
+    flex: 0 0 44px;
+  }
+  #catalog .tabs button:last-child span {
+    display: none;
+  }
+  .actions {
+    gap: 7px;
+  }
+  .actions .btn,
+  .sort select {
+    font-size: 13.5px;
+  }
+  .sort select {
+    max-width: 145px;
+  }
+  #catalog .actions .btn {
+    padding-inline: 10px;
+  }
+  .switch {
+    font-size: 12.5px;
+  }
+  .switch .guide:after {
+    margin-left: 4px;
+  }
+  .card .price small {
+    display: block;
+  }
+  .banner {
+    gap: 7px;
+  }
+  .banner button {
+    margin: 0;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    border: none;
+  }
+  .card .info small {
+    font-size: 12.5px;
+  }
+  .card .price small {
+    font-size: 11.5px;
+  }
+  .card .buy .btn {
+    font-size: 13px;
+  }
+}
+@media (max-width: 440px) {
+  nav a.row {
+    font-size: 11.5px;
+    letter-spacing: -0.025em;
+  }
+  nav a:nth-child(4) {
+    flex: 1.35;
+  }
+  nav a:last-child {
+    flex: 0.85;
+  }
+  nav a:first-child {
+    flex: 1.05;
+  }
+  .bar .mobile {
+    font-size: 13px;
+  }
+  .switch {
+    gap: 7px;
+  }
+  #catalog .heading #results {
+    display: none;
+  }
+  #catalog .heading h2 {
+    font-size: 19px;
+  }
+  .top .brand span {
+    font-size: 17px;
+  }
+  .top .brand b {
+    font-size: 22px;
+  }
+  .top .brand img {
+    width: 34px;
+  }
+  .top .cart {
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  .top .account > .icon,
+  .top .profile {
+    display: none;
+  }
+  .top .account {
+    display: flex;
+  }
+  .grid .card {
+    padding: 8px 10px 11px;
+  }
+  .grid .visual img {
+    height: 27vw;
+  }
+  .banner {
+    padding-block: 14px;
+    min-height: 155px;
+  }
+  #catalog .tabs button {
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+  .body .row.spread {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .body .row.spread > strong {
+    margin-left: auto;
+  }
+}
+@media (max-width: 375px) {
+  .top .brand img {
+    width: 30px;
+  }
+  .top .brand span {
+    font-size: 15px;
+  }
+  .top .brand b {
+    font-size: 20px;
+  }
+  .top .tools {
+    gap: 0;
+  }
+  .switch {
+    font-size: 12px;
+  }
+  .switch .guide .icon {
+    display: none;
+  }
+  #catalog .tabs button {
+    font-size: 12.5px;
+    padding-inline: 4px;
+  }
+  .actions .sort select {
+    max-width: 112px;
+  }
+  .card .buy .btn {
+    font-size: 12.5px;
+  }
+  .grid .card-head {
+    margin-right: -7px;
+  }
+  .card .info small {
+    font-size: 12px;
+  }
+  .item > .thumb {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .brand span,
+  .bar .mobile {
+    display: none;
+  }
+  .bar .switch {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #catalog .tabs button {
+    padding-inline: 3px;
+    font-size: 12px;
+  }
+  #catalog .tabs button:last-child {
+    flex-basis: 40px;
+  }
+  nav a.row {
+    font-size: 11px;
+  }
+  #catalog .heading h2 {
+    font-size: 17px;
+  }
+  .actions .sort select {
+    padding-left: 10px;
+    max-width: 96px;
+  }
+  .actions .sort svg {
+    display: none;
+  }
+  .grid .visual img {
+    height: 160px;
+  }
+}
+@media (max-height: 480px) and (max-width: 1050px) {
+  :root {
+    --dock: 48px;
+  }
+  nav a.row {
+    flex-direction: row;
+    gap: 5px !important;
+    font-size: 12px;
+  }
+  nav a.row .icon {
+    width: 17px;
+    height: 17px;
+  }
+}
+@media (max-height: 480px) and (max-width: 560px) {
+  nav a.row .icon {
+    display: none;
+  }
+}
+@media print {
+  nav.row {
+    display: none;
+  }
+  body {
+    padding: 0;
+  }
+}
+
+/* Opt-in large type. Keep names and amounts on screen, including at browser zoom. */
+.large-type {
+  font-size: 18px;
+}
+.large-type
+  :is(
+    small,
+    .card .info small,
+    .availability,
+    .tag,
+    .card .price small,
+    .limit-labels,
+    .account-head,
+    .record small,
+    .switch,
+    .profile small
+  ) {
+  font-size: 15px;
+}
+.large-type
+  :is(
+    .btn,
+    .text,
+    .card .buy .btn,
+    .tabs button,
+    .body,
+    .record,
+    .bill,
+    .account-row,
+    .data-table,
+    .total,
+    .body label,
+    .sort select,
+    .heading p,
+    input,
+    select
+  ) {
+  font-size: 17px;
+}
+.large-type :is(.price, .name) {
+  font-size: 21px;
+}
+.large-type :is(.tabs, .actions, .dialog-head, .pair, .row.spread, .record, .item, .toolbar) {
+  flex-wrap: wrap;
+}
+.large-type .tabs {
+  overflow: visible;
+}
+.large-type .card .availability {
+  font-size: 14px;
+}
+.large-type .card-head {
+  flex-wrap: nowrap;
+}
+.large-type .stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+.large-type .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(275px, 100%), 1fr));
+}
+.large-type .grid .visual img {
+  height: 175px;
+}
+.large-type .data-table > div {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.large-type .data-table dd {
+  margin-left: auto;
+}
+.large-type .item > .thumb {
+  display: none;
+}
+.large-type .credit-line .row,
+.large-type .limit-labels {
+  flex-wrap: wrap;
+}
+.large-type .list .card {
+  flex-wrap: wrap;
+}
+.large-type .actions select {
+  max-width: none;
+}
+.large-type .account-row {
+  font-size: 16px;
+}
+.large-type .compact {
+  min-width: min(100%, 280px);
+}
+.large-type .account-sums {
+  padding: 14px;
+}
+.large-type .banner h1 {
+  font-size: clamp(23px, 4vw, 39px);
+}
+.large-type .tabs button {
+  min-height: 48px;
+}
+.large-type #catalog .tabs button {
+  padding-inline: 10px;
+  font-size: 16px;
+}
+.large-type .search {
+  min-width: 150px;
+}
+@media (max-width: 1135px) {
+  .large-type .top .profile {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .large-type .bar .mobile {
+    display: none;
+  }
+  .large-type .switch {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .large-type .entry,
+  .large-type .date,
+  .large-type .account-row .amount,
+  .large-type .account-row .balance,
+  .large-type .record,
+  .large-type .body,
+  .large-type .data-table,
+  .large-type .list .price {
+    font-size: 16px;
+  }
+  .large-type .list .card {
+    grid-template-columns: 85px minmax(0, 1fr);
+  }
+  .large-type .list .card-head {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .large-type .list .card .name {
+    font-size: 18px;
+  }
+  .large-type .list .card small {
+    font-size: 14px;
+  }
+  .large-type .account-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .large-type .account-row > * {
+    grid-area: auto;
+    text-align: left;
+  }
+  .large-type .account-row .amount span {
+    display: inline;
+  }
+  .large-type .limit-labels div {
+    flex-wrap: wrap;
+  }
+  .large-type nav a.row {
+    font-size: 13px;
+    letter-spacing: -0.02em;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .large-type .card .buy .btn {
+    min-height: 48px;
+    font-size: 16px;
+  }
+  .large-type .fits label {
+    flex-basis: 100%;
+  }
+  .large-type .body .row.spread {
+    flex-wrap: wrap;
+  }
+  .large-type .compare dl > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .large-type .compare dd {
+    overflow-wrap: anywhere;
+  }
+  .large-type .compare-top select {
+    font-size: 14px;
+  }
+  .large-type .heading h1 {
+    font-size: 25px;
+  }
+}
+@media (max-width: 370px) {
+  .large-type .switch {
+    font-size: 14px;
+  }
+  .large-type nav a.row {
+    font-size: 12px;
+  }
+}
+
+.buy-qty {
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid #a8b8c9;
+  border-radius: 8px;
+  background: #f2f6fa;
+  font-weight: 600;
+  min-width: 0;
+  gap: 0;
+}
+.buy-qty .square {
+  height: 42px;
+  flex-shrink: 0;
+}
+.buy-qty .square:hover {
+  background: #dde7f0;
+}
+.buy-qty .square:disabled {
+  opacity: 0.36;
+}
+.buy-qty button:not(.square) {
+  flex: auto;
+  min-height: 42px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.list .buy-qty {
+  min-width: 158px;
+}
+.card .buy-qty .square svg {
+  width: 17px;
+}
+@media (max-width: 520px) {
+  .grid .buy-qty .square {
+    width: 36px;
+  }
+  .grid .buy-qty button:not(.square) {
+    font-size: 12px;
+  }
+  .list .buy-qty {
+    min-width: 148px;
+  }
+  .large-type .grid .buy-qty .square {
+    width: 44px;
+  }
+  .large-type .grid .buy-qty button:not(.square) {
+    font-size: 16px;
+  }
+}
+@media (max-width: 375px) {
+  .grid .buy-qty .square {
+    width: 33px;
+  }
+  .grid .buy-qty button:not(.square) {
+    font-size: 11px;
+  }
+}
+@media (min-width: 1051px) and (max-height: 900px) {
+  .top > .row {
+    height: 72px;
+  }
+  nav a {
+    height: 50px;
+  }
+  main {
+    padding-top: 20px;
+  }
+  .banner {
+    min-height: 186px;
+    gap: 7px;
+    padding-block: 16px;
+  }
+  .banner h1 {
+    font-size: 32px;
+  }
+  #catalog .heading {
+    margin: 19px 0 12px;
+  }
+  .visual img {
+    height: clamp(120px, 17vh, 154px);
+    margin-block: 0 10px;
+  }
+  .grid {
+    margin-top: 14px;
+  }
+  .grid .buy {
+    margin-top: 11px;
+    padding-top: 10px;
+  }
+}

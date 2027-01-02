@@ -73,8 +73,9 @@ function save() {
   }
 }
 save();
-function toast(text) {
+function toast(text, covered = false) {
   const el = $('#toast');
+  el.classList.toggle('sr-only', covered && !!$('#quick:not([hidden]):not(:empty)'));
   clearTimeout(toastTimer);
   el.textContent = text;
   toastTimer = setTimeout(() => (el.textContent = ''), 3500);
@@ -106,7 +107,24 @@ const fresh = () => ({
 let filter = fresh(),
   tab = 0,
   query = '';
+const shortLabels = {
+  katalog: 'Katalog',
+  siparis: 'Siparişler',
+  stok: 'Stok',
+  satis: 'Satış / Servis',
+  cari: 'Cari',
+  merkez: 'Siparişler',
+  'merkez-stok': 'Merkez stoğu',
+  'merkez-cari': 'Bayi hesabı',
+};
+function navLink([id, i, t]) {
+  return `<a class="row ${current() === id ? 'active' : ''}" href="#${id}" ${current() === id ? 'aria-current="page"' : ''}>
+  ${icon(i)}<span class="long-label">${t}</span><span class="short-label">${shortLabels[id]}</span></a>`;
+}
 function header() {
+  const pageTitle = shortLabels[current()] || 'Bayi portalı';
+  document.title = pageTitle + ' · Vira Motor B2B';
+  document.body.classList.toggle('catalog-page', current() === 'katalog');
   const admin = center();
   const nav = admin
     ? [
@@ -131,9 +149,9 @@ function header() {
     ${admin ? '' : btn('cart', `${icon('shopping-cart', 21)}<span>Sepetim</span><b id="count">${count()}</b>`, 'cart row', 'Sepetim')}
     </div></div></div>
     <div class="bar"><div class="wrap row spread">
-    ${btn('menu', icon('menu') + ' Menü', 'mobile row')}
-    <nav class="row">${nav.map(([id, i, t]) => link(id, icon(i) + t, 'row ' + (current() === id ? 'active' : ''))).join('')}</nav>
-    <div class="row switch">${btn('guide', icon('circle-help', 14) + ' DEMO', 'tag', 'Demo rehberi')}${link(admin ? 'siparis' : 'merkez', icon('arrow-left-right', 17) + (admin ? 'Bayiye geç' : 'Merkeze geç'), 'row')}</div>
+    <span class="mobile row">${admin ? 'Merkez' : 'Ege Motor'}</span>
+    <nav class="row" aria-label="${admin ? 'Merkez' : 'Bayi'}">${nav.map(navLink).join('')}</nav>
+    <div class="row switch">${btn('guide', icon('circle-help', 16) + ' Demo rehberi', 'guide row', 'Demo rehberi')}${link(admin ? 'siparis' : 'merkez', icon('arrow-left-right', 17) + (admin ? 'Bayiye geç' : 'Merkeze geç'), 'row')}</div>
     </div></div>${storageOK ? '' : '<p class="warn">Tarayıcı kaydı kullanılamıyor. İşlemler bu sayfa kapanana kadar geçerli.</p>'}`;
 }
 function alerts() {
@@ -172,6 +190,8 @@ function results() {
     : '';
   quickCart();
   const f = filter;
+  $('.banner').hidden = !!f.search.trim();
+  $('#catalog').classList.toggle('is-filtered', $('.banner').hidden);
   const shown = catalogRows(f, db);
   const groups = [...new Set(spares.map((p) => p.type))];
   const partControls =
@@ -183,12 +203,15 @@ function results() {
   </div>`
       : '';
   $('#controls').innerHTML =
-    `<div class="toolbar row spread"><div class="tabs row">${['Tümü', 'Motosiklet', 'Scooter', 'Yedek parça', 'Favorilerim'].map((s, i) => btn('cat:' + s, (i === 4 ? icon('heart', 16) : '') + s, f.cat === s ? 'selected' : '')).join('')}</div>
+    `<div class="toolbar row spread"><div class="tabs row">${['Tümü', 'Motosiklet', 'Scooter', 'Yedek parça', 'Favorilerim'].map((s, i) => btn('cat:' + s, (i === 4 ? icon('heart', 18) : '') + `<span>${s}</span>`, f.cat === s ? 'selected' : '', i === 4 ? 'Favorilerim' : '')).join('')}</div>
     <div class="row actions">${btn('filter', icon('sliders-horizontal', 16) + 'Filtrele' + (f.stock || f.cc ? ' •' : ''), 'btn')}
     <label class="sort row">${icon('arrow-up-down', 16)}<select id="sort" aria-label="Sıralama"><option value="">Sırala</option><option value="asc">Artan fiyat</option><option value="desc">Azalan fiyat</option><option value="stock">Stok adedi</option></select></label>
     <div class="views row">${ib('grid', 'grid-2x2', 'Kart görünümü', f.view === 'grid' ? 'selected' : '')}${ib('list', 'list', 'Liste görünümü', f.view === 'list' ? 'selected' : '')}</div></div></div>
     ${partControls}${f.search || f.cc || f.stock || f.model !== '' || f.type ? `<div class="row summary">${[esc(f.search), f.cc ? f.cc + ' cc' : '', f.stock ? 'Stokta olanlar' : ''].filter(Boolean).join(' · ')}${btn('clear', 'Temizle ' + icon('x', 15), 'text row')}</div>` : ''}`;
   $('#sort').value = f.sort;
+  document.querySelectorAll('#controls .tabs button, .views button').forEach((b) => {
+    b.setAttribute('aria-pressed', b.classList.contains('selected'));
+  });
   const selected = $('.tabs .selected');
   selected.parentElement.scrollLeft = selected.offsetLeft - selected.parentElement.offsetLeft - 45;
   $('#results').textContent = shown.length + ' ürün';
@@ -214,13 +237,23 @@ function addButton(p) {
       ? btn('cart', 'Sepette (' + db.cart[p.id] + ')', 'btn')
       : '<button disabled class="btn">Stok yok</button>';
 }
+function buyControl(p) {
+  const qty = db.cart[p.id];
+  if (!qty) return addButton(p);
+  const less = qty === 1 ? 'Sepetten çıkar' : 'Adedi azalt';
+  return `<div class="buy-qty row">
+    ${ib('less:' + p.id, qty === 1 ? 'trash-2' : 'minus', p.name + ' · ' + less)}
+    ${btn('cart', 'Sepette ' + qty, '', p.name + ' · Sepeti aç, ' + qty + ' ' + p.unit)}
+    <button type="button" class="square" data-do="more:${p.id}" aria-label="${p.name} · Adedi artır" ${qty >= db.stock[p.id] ? 'disabled' : ''}>${icon('plus')}</button>
+  </div>`;
+}
 function card(p) {
   const fav = db.favorites.includes(p.id);
-  return `<article class="card">
+  return `<article class="card" id="sku-${p.id}">
     <div class="card-head row spread">${availability(p.id)}${ib('fav:' + p.id, 'heart', fav ? 'Favorilerden çıkar' : 'Favorilere ekle', fav ? 'fav' : '')}</div>
     ${btn('product:' + p.id, photo(p), 'visual')}
     <div class="info"><small>${p.sku} · ${p.type}</small>${btn('product:' + p.id, p.name, 'name')}<small>${p.color}</small></div>
-    <div class="buy"><div class="price">${money(p.price)} <small>+ KDV</small></div>${addButton(p)}</div>
+    <div class="buy"><div class="price">${money(p.price)} <small>+ KDV</small></div>${buyControl(p)}</div>
   </article>`;
 }
 function details(p) {
@@ -491,6 +524,7 @@ function bike(b) {
   );
 }
 function render() {
+  document.body.classList.toggle('large-type', !!db.largeType);
   header();
   const pages = {
     siparis: orders,
@@ -530,8 +564,6 @@ function click(action) {
   switch (cmd) {
     case 'close':
       return modal.close();
-    case 'menu':
-      return show('Menü', $('nav').innerHTML + btn('guide', 'Demo rehberi', 'btn'));
     case 'guide':
       return guide();
     case 'alerts':
@@ -541,12 +573,19 @@ function click(action) {
           .map((o) => btn('order:' + o.id, `SP-${o.id} · ${stages[o.stage]} ${icon('chevron-right')}`, 'btn'))
           .join('') || empty('Bekleyen işlem yok'),
       );
+    case 'large-type':
+      db.largeType = !db.largeType;
+      document.body.classList.toggle('large-type', db.largeType);
+      save();
+      return click('account');
     case 'account':
       return show(
         center() ? 'Vira Motor' : 'Ege Motor',
         pair('Bayi no.', '1042') +
           pair('Şubeler', 'Efeler ve Nazilli') +
           pair('Kullanılabilir limit', money(credit(db).free)) +
+          btn('large-type', icon('type') + (db.largeType ? 'Normal yazı boyutu' : 'Yazıları büyüt'), 'btn') +
+          btn('prices', icon('file-down') + 'Fiyat listesi indir', 'btn') +
           btn('guide', 'Demo rehberi ve rol değişimi', 'btn') +
           btn('reset', 'Demoyu sıfırla', 'btn') +
           '<a class="btn" href="../">Muzaffer.me’ye dön</a>',
@@ -558,6 +597,7 @@ function click(action) {
         'resetNow',
       );
     case 'resetNow':
+      period = 0;
       draft.branch = '0';
       draft.note = '';
       db = seed();
@@ -640,7 +680,7 @@ function click(action) {
       results();
       return;
     case 'clear':
-      filter = fresh();
+      filter = { ...fresh(), view: filter.view };
       modal.close();
       header();
       results();
@@ -669,10 +709,20 @@ function click(action) {
     }
     case 'product':
       return details(products[id]);
+    case 'less':
+    case 'more': {
+      const q = qty + (cmd === 'more' ? 1 : -1);
+      changeQty(id, q);
+      toast(
+        products[id].name + (q ? ' · Sepette ' + q + ' ' + products[id].unit : ' sepetten çıkarıldı.'),
+        q > 0,
+      );
+      return;
+    }
     case 'add':
       changeQty(id, qty + 1);
       modal.close();
-      toast(products[id].name + ' sepete eklendi · ' + (qty + 1) + ' adet');
+      toast(products[id].name + ' sepete eklendi · ' + (qty + 1) + ' ' + products[id].unit, true);
       return;
     case 'inc':
     case 'dec':
@@ -770,7 +820,7 @@ function submitForm(el) {
       return cart();
     }
     case 'search':
-      filter = { ...fresh(), search: f.term };
+      filter = { ...(current() === 'katalog' ? filter : fresh()), search: f.term };
       go('katalog');
       requestAnimationFrame(() => $('#catalog')?.scrollIntoView());
       return;
@@ -824,12 +874,47 @@ function attempt(fn) {
 }
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-do]');
-  if (el) attempt(() => click(el.dataset.do));
+  if (e.target.closest('.skip')) {
+    e.preventDefault();
+    main.focus();
+    main.scrollIntoView();
+    return;
+  }
+  if (el) {
+    const keyboard = e.detail === 0;
+    const wasDialog = modal.open;
+    const action = el.dataset.do;
+    attempt(() => click(action));
+    if (keyboard && !el.isConnected && (!modal.open || wasDialog)) {
+      const container = modal.open ? modal : document;
+      const replacement = Array.from(container.querySelectorAll('[data-do]')).find(
+        (b) => b.dataset.do === action,
+      );
+      if (replacement) replacement.focus({ preventScroll: true });
+      else if (!modal.open) {
+        const [, id] = action.split(':');
+        (
+          document.getElementById('sku-' + id)?.querySelector('.buy button') ||
+          $('#controls button.selected') ||
+          main
+        ).focus({ preventScroll: true });
+      }
+    }
+  }
   if (e.target.closest('a')) {
     modal.close();
+    if (current() !== 'katalog' && e.target.closest('a').hash === '#' + current()) {
+      tab = 0;
+      query = '';
+      render();
+      window.scrollTo(0, 0);
+    }
     if (e.target.closest('a').hash === '#katalog') {
       filter = fresh();
-      if (current() === 'katalog') render();
+      if (current() === 'katalog') {
+        render();
+        window.scrollTo(0, 0);
+      }
     }
   }
 });
@@ -882,6 +967,7 @@ document.addEventListener('change', (e) => {
   if (el.id === 'sort') {
     filter.sort = el.value;
     results();
+    $('#sort').focus({ preventScroll: true });
   }
   if (el.dataset.qty !== undefined) {
     const id = +el.dataset.qty;
