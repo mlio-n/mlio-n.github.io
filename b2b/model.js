@@ -155,18 +155,48 @@ export function deliver(db, b, plate, at = Date.now()) {
   check(!db.bikes.some((v) => v.sale?.plate === plate), 'Bu plaka başka bir araçta kayıtlı.');
   Object.assign(b.sale, { plate, delivered: at });
 }
-export function service(db, b, km, issue, part, at = Date.now()) {
+export function serviceBill(db, b, items, labor) {
+  check(Number.isSafeInteger(labor) && labor >= 0 && labor <= 1000000, 'İşçilik tutarını kontrol edin.');
+  const grouped = new Map();
+  for (const { id, qty } of items) {
+    check(Number.isInteger(id) && fits(id, b.id), 'Bu parça seçilen modele uymuyor.');
+    check(Number.isSafeInteger(qty) && qty > 0, 'Parça miktarı pozitif tam sayı olmalı.');
+    grouped.set(id, (grouped.get(id) || 0) + qty);
+  }
+  const parts = Array.from(grouped, ([id, qty]) => {
+    const p = products[id],
+      available = db.parts[b.branch][id];
+    check(qty <= available, p.name + ' için bu şubede ' + available + ' ' + p.unit + ' var.');
+    return { id, qty, unit: p.retail };
+  });
+  const amount = sum(parts, (l) => l.qty * l.unit);
+  return { parts, labor, total: amount + labor };
+}
+
+export function service(db, b, km, issue, details, at = Date.now()) {
   check(b.sale?.plate && issue.trim(), 'Teslim edilmiş bir araç ve işlem açıklaması gerekli.');
   check(
     Number.isInteger(km) && km >= (b.services[0]?.km ?? 0) && km <= 999999,
     'Kilometre önceki kayıttan düşük olamaz.',
   );
-  if (part !== null) {
-    check(fits(part, b.id), 'Bu parça seçilen modele uymuyor.');
-    check(db.parts[b.branch][part] > 0, 'Şubede yeterli parça yok.');
-    db.parts[b.branch][part]--;
+  const input =
+    details && typeof details === 'object'
+      ? details
+      : { parts: details == null ? [] : [{ id: details, qty: 1 }], labor: 0 };
+  const bill = serviceBill(db, b, input.parts, input.labor);
+  const next = input.next ?? null;
+  if (next !== null) {
+    const d = new Date(at);
+    check(
+      Number.isFinite(next) && next >= new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime(),
+      'Sonraki bakım için ileri bir tarih seçin.',
+    );
   }
-  b.services.unshift({ km, issue: issue.trim(), part, at });
+  // Validate the complete job before any stock is deducted.
+  for (const { id, qty } of bill.parts) db.parts[b.branch][id] -= qty;
+  const job = { at, km, issue: issue.trim(), ...bill, next };
+  b.services.unshift(job);
+  return job;
 }
 
 export function seed() {

@@ -11,7 +11,7 @@ import {
   selectBikes,
 } from './inventory.js';
 import { date, money, esc, icon, photo, link, btn, empty, pair, form, num } from './ui.js';
-import { dueText } from './statement.js';
+import { dayNumber, dueText } from './statement.js';
 
 const matchesBranch = (b, branch) => branch === '' || b.branch === Number(branch);
 const row = (key, image, title, caption, action, detail = '') =>
@@ -69,6 +69,25 @@ export function tasks(db, branch = '') {
           ),
         );
       }
+  }
+  const today = dayNumber(Date.now());
+  const followups = db.bikes
+    .filter(
+      (b) => matchesBranch(b, branch) && b.services[0]?.next && dayNumber(b.services[0].next) <= today + 7,
+    )
+    .sort((a, b) => a.services[0].next - b.services[0].next);
+  for (const b of followups) {
+    const next = b.services[0].next;
+    jobs.push(
+      row(
+        'bike:' + b.vin,
+        thumb(products[b.id]),
+        esc(b.sale.plate) + ' · ' + products[b.id].name,
+        'Bakım · ' + date(next) + ' · ' + locationName(b.branch),
+        'Servis kaydını aç',
+        dueText(next),
+      ),
+    );
   }
   for (const { p, branch: i, qty, stock, due } of restockNeeds(db, branch)) {
     jobs.push(

@@ -1,4 +1,4 @@
-import { dealerDesk, lookup, restockPlan, collection, retailOffer } from './desk.js';
+import { dealerDesk, lookup, restockPlan, collection, retailOffer } from './desk.js?v=service1';
 import {
   freshStock,
   stockStats,
@@ -44,7 +44,7 @@ import {
   service,
   seed,
   upgrade,
-} from './model.js';
+} from './model.js?v=service1';
 
 const $ = (s) => document.querySelector(s);
 const modal = $('dialog');
@@ -60,7 +60,6 @@ import {
   photo,
   tag,
   pair,
-  box,
   empty,
   link,
   options,
@@ -73,7 +72,8 @@ import {
 } from './ui.js';
 import { quickForm, quickPreview, previewOrder, highlightLine, readList } from './quick-order.js';
 import { comparison, productInfo } from './product-view.js';
-import { models, spares, matchesFor, catalogRows } from './products.js';
+import { servicePanel, serviceSlip, partRow, updateJob, jobInput } from './service-view.js';
+import { models, spares, catalogRows } from './products.js';
 import {
   orderFilters,
   visibleOrders,
@@ -574,37 +574,20 @@ function bike(b) {
           );
       content += btn('cancelSale:' + b.vin, 'Rezervasyonu iptal et', 'text danger');
     } else {
-      content +=
-        pair('Teslim · ' + date(s.delivered), s.plate) +
-        '<hr><h3>Servis geçmişi</h3>' +
-        (b.services
-          .map((x) =>
-            box(
-              pair(x.km + ' km', date(x.at)) +
-                `<p>${esc(x.issue)}${x.part === null ? '' : ' · ' + products[x.part].name}</p>`,
-            ),
-          )
-          .join('') || '<p>Henüz servis kaydı yok.</p>') +
-        form(
-          'service:' + b.vin,
-          num('km', 'Kilometre', '', b.services[0]?.km || 0, 999999) +
-            field('issue', 'Servis işlemi', 'Örn. Periyodik bakım') +
-            `<label>Kullanılan parça<select name="part"><option value="">Parça kullanılmadı</option>${matchesFor(
-              b.id,
-            )
-              .map(
-                (p) =>
-                  `<option value="${p.id}" ${db.parts[b.branch][p.id] ? '' : 'disabled'}>${p.name} (stok ${db.parts[b.branch][p.id]})</option>`,
-              )
-              .join('')}</select></label>`,
-          'Servis kaydı ekle',
-        );
+      content =
+        servicePanel(db, b) +
+        `<details class="job-sale"><summary>Satış ayrıntıları</summary><div class="stack">${content}${pair('Teslim · ' + date(s.delivered), s.plate)}</div></details>`;
     }
   }
   show(
     p.name,
     `<div class="row">${photo(p, 'thumb')}<div class="grow">${b.vin}<small>${branches[b.branch]} · SP-${b.order}</small></div>${tag(bikeStates[state(b)])}</div>${content}`,
   );
+  if (s?.plate) updateJob(db, b, $('.job-entry form'));
+}
+function updateServiceForm(el) {
+  const b = getBike(el.dataset.form.split(':')[1]);
+  updateJob(db, b, el);
 }
 function render() {
   if (!department) {
@@ -650,7 +633,7 @@ function approval(message, label, action) {
     `<p>${message}</p>${btn(action, label, 'btn primary')}${btn('close', 'Vazgeç', 'btn')}`,
   );
 }
-function click(action) {
+function click(action, origin) {
   const [cmd, id, value, suggested] = action.split(':');
   const o = getOrder(id);
   const qty = db.cart[id] || 0;
@@ -966,6 +949,22 @@ function click(action) {
       show('Şubeler arası aktarım', transferForm(db, products[id], 1 - Number(value)));
       $('dialog [name=qty]').value = Number(suggested);
       return;
+    case 'job':
+      return show('Servis fişi', serviceSlip(getBike(id), +value));
+    case 'extra-part': {
+      const el = $('.job-entry form');
+      const b = getBike(el.dataset.form.split(':')[1]);
+      el.querySelector('.job-parts').insertAdjacentHTML('beforeend', partRow(db, b));
+      updateJob(db, b, el);
+      el.querySelector('.job-part:last-child select').focus();
+      return;
+    }
+    case 'drop-part': {
+      const el = $('.job-entry form');
+      origin.closest('.job-part').remove();
+      updateServiceForm(el);
+      return;
+    }
     case 'balance': {
       const b = getBike(id);
       return show(paid(b.sale) === b.sale.price ? 'Araç teslimi' : 'Tahsilat', collection(b));
@@ -1080,8 +1079,10 @@ function submitForm(el) {
       deliver(db, b, f.plate);
       break;
     case 'service':
-      service(db, b, +f.km, f.issue, f.part === '' ? null : +f.part);
-      break;
+      service(db, b, +f.km, f.issue, jobInput(el));
+      save();
+      render();
+      return click('job:' + b.vin + ':0');
   }
   save();
   render();
@@ -1097,7 +1098,6 @@ function submitForm(el) {
     return;
   }
   bike(b);
-  if (cmd === 'service') modal.querySelector('hr').scrollIntoView();
 }
 function attempt(fn) {
   try {
@@ -1157,7 +1157,7 @@ document.addEventListener('click', (e) => {
     const keyboard = e.detail === 0;
     const wasDialog = modal.open;
     const action = el.dataset.do;
-    attempt(() => click(action));
+    attempt(() => click(action, el));
     if (keyboard && !el.isConnected && (!modal.open || wasDialog)) {
       const container = modal.open ? modal : document;
       const replacement = Array.from(container.querySelectorAll('[data-do]')).find(
@@ -1206,6 +1206,10 @@ document.addEventListener('submit', (e) => {
 });
 document.addEventListener('change', (e) => {
   const el = e.target;
+  if (el.name === 'part') {
+    el.closest('.job-part').querySelector('input').value = '1';
+    return updateServiceForm(el.form);
+  }
   if (el.name === 'branch') draft.branch = el.value;
   if (el.id === 'bulk-file' && el.files[0]) {
     const area = $('#bulk');
@@ -1265,6 +1269,7 @@ document.addEventListener('change', (e) => {
 });
 document.addEventListener('input', (e) => {
   const el = e.target;
+  if (el.name === 'partQty' || el.name === 'labor') return updateServiceForm(el.form);
   if (el.dataset.qty !== undefined) {
     if (!el.validity.valid || !el.value) {
       el.setAttribute('aria-invalid', 'true');
