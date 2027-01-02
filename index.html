@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Libre+Franklin:wght@400;700;900&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="./styles.css?v=20261226i">
+  <link rel="stylesheet" href="./styles.css?v=20270102">
   <script defer src="./gravity.js"></script>
 </head>
 <body id="top">
@@ -107,12 +107,21 @@
           <aside class="hero-directory" aria-label="Proje dizini" data-i18n-aria="aria.directory">
             <div class="directory-plate">
               <div>
-                <div class="directory-name" data-i18n="hero.dirName">Açık kaynak sistemler</div>
-                <div class="directory-role" data-i18n="hero.dirRole">Dört güncel mühendislik projesi</div>
+                <div class="directory-name" data-i18n="hero.dirName">Proje dizini</div>
+                <div class="directory-role" data-i18n="hero.dirRole">Beş güncel mühendislik projesi</div>
               </div>
               <a class="plate-cv" href="./dist/Muzaffer-Sariarslan-CV.pdf" target="_blank" rel="noopener noreferrer" data-track="cv_download" data-track-label="hero_plate" data-i18n="hero.cvShort">Özgeçmiş</a>
             </div>
             <ol class="directory-list">
+              <li>
+                <a class="directory-link" href="./b2b/">
+                  <span class="directory-item">
+                    <span class="directory-title" data-i18n="hero.b2bTitle">Vira Motor · B2B Bayi Portalı</span>
+                    <span class="directory-meta" data-i18n="hero.b2bMeta">Bayi ve merkez rollerini demoda dene</span>
+                  </span>
+                  <svg class="directory-arrow" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/></svg>
+                </a>
+              </li>
               <li>
                 <a class="directory-link" href="#case-burner">
                   <span class="directory-item">
@@ -158,11 +167,22 @@
     <section class="section-work" id="projeler" aria-labelledby="projeler-title" data-reveal>
       <div class="container">
         <div class="ledger-bar">
-          <h2 id="projeler-title" data-i18n="projects.heading">Dört açık kaynak sistem</h2>
+          <h2 id="projeler-title" data-i18n="projects.heading">Beş güncel proje</h2>
           <a href="https://github.com/mlio-n" target="_blank" rel="noopener noreferrer" data-track="outbound_click" data-track-label="github_ledger_header">github.com/mlio-n</a>
         </div>
 
         <div class="sheet ledger-grid">
+          <article class="case-strip" id="case-b2b" data-reveal>
+            <div>
+              <h3 class="case-title" data-i18n="hero.b2bTitle">Vira Motor · B2B Bayi Portalı</h3>
+              <p class="case-summary" data-i18n="projects.b2bSummary">Bayi olarak motosiklet siparişi verin, merkezden onaylayıp sevk edin. Teslim aldığınız aracı şasi numarasıyla satış ve serviste takip edin.</p>
+              <p class="case-notes" data-i18n="projects.b2bNote">Örnek verilerle çalışır. İşlemler yalnızca bu tarayıcıda saklanır.</p>
+            </div>
+            <div class="case-foot">
+              <ul class="tag-row"><li>JavaScript</li><li>CSS</li><li>LocalStorage</li></ul>
+              <div class="repo-links"><a href="./b2b/" data-i18n="projects.b2bOpen">B2B demosunu aç →</a></div>
+            </div>
+          </article>
           <article class="case-lead-copy" id="case-burner" data-reveal style="--i:0">
             <div>
               <h3 class="case-title">Burner-Key</h3>
@@ -502,7 +522,7 @@ SSE akışı: açık (OpenRouter / Gemini / Claude)</code></pre>
     <a id="void-link" href="/void.html" autofocus><span>[ ENTER VOID → ]</span></a>
   </dialog>
 
-  <script src="./i18n.js?v=20261226b"></script>
+  <script src="./i18n.js?v=20270102"></script>
   <script>
     (function () {
       const dict = window.SITE_I18N || {};
