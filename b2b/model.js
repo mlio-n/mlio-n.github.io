@@ -9,30 +9,17 @@ export const stages = [
   'Reddedildi',
 ];
 export const branches = ['Efeler • Aydın', 'Nazilli • Aydın'];
-export const products = [
-  ['Rota 250', 'Naked', 'Turuncu', 250, 124500, 18, 'RT-250-T'],
-  ['Liva 125', 'Scooter', 'İnci beyazı', 125, 82500, 32, 'LV-125-B'],
-  ['Nord 250', 'Scrambler', 'Mat siyah', 250, 136000, 4, 'NR-250-S'],
-  ['Sprint 250 R', 'Sport', 'Yarış kırmızısı', 250, 152000, 12, 'SP-250-K'],
-  ['Mira 50', 'Scooter', 'Adaçayı', 50, 48900, 24, 'MR-050-Y'],
-  ['Atlas 450', 'Adventure', 'Antrasit', 450, 238000, 7, 'AT-450-G'],
-  ['Vento 125', 'Commuter', 'Metalik mavi', 125, 65900, 42, 'VN-125-M'],
-  ['Liva 300 GT', 'Scooter', 'Siyah', 300, 158500, 0, 'LV-300-S'],
-  ['Terra 250', 'Enduro', 'Sarı', 250, 143000, 3, 'TR-250-S'],
-  ['Yağ filtresi', 'Filtre', 'Tüm modeller', 0, 350, 123, 'YP-001'],
-  ['Ön fren balatası', 'Fren', 'Tüm modeller', 0, 850, 64, 'YP-002'],
-  ['Ön fren diski', 'Fren', 'Tüm modeller', 0, 1550, 28, 'YP-003'],
-].map(([name, type, color, cc, price, stock, sku], id) => ({
-  id,
-  name,
-  type,
-  color,
-  cc,
-  price,
-  stock,
-  sku,
-  category: !cc ? 'Yedek parça' : type === 'Scooter' ? type : 'Motosiklet',
-}));
+import { products, spares, fits } from './products.js';
+export { products };
+
+// Backfill new SKUs without re-seeding any existing orders, quantities or customer records.
+export function upgrade(db) {
+  for (const p of spares) {
+    db.stock[p.id] ??= p.stock;
+    for (const stock of db.parts) stock[p.id] ??= 0;
+  }
+  return db;
+}
 
 export const sum = (rows, fn) => rows.reduce((total, line) => total + fn(line), 0);
 const date = (days) => Date.now() - days * day;
@@ -161,6 +148,7 @@ export function service(db, b, km, issue, part, at = Date.now()) {
     'Kilometre önceki kayıttan düşük olamaz.',
   );
   if (part !== null) {
+    check(fits(part, b.id), 'Bu parça seçilen modele uymuyor.');
     check(db.parts[b.branch][part] > 0, 'Şubede yeterli parça yok.');
     db.parts[b.branch][part]--;
   }
@@ -170,7 +158,7 @@ export function service(db, b, km, issue, part, at = Date.now()) {
 export function seed() {
   const db = {
     stock: products.map((p) => p.stock),
-    parts: branches.map(() => ({ 9: 0, 10: 0, 11: 0 })),
+    parts: branches.map(() => Object.fromEntries(spares.map((p) => [p.id, 0]))),
     orders: [],
     ledger: [],
     bikes: [],
@@ -182,7 +170,11 @@ export function seed() {
     const o = place(db, branch, '', date(days));
     for (let i = 1; i <= stage; i++) advance(db, o, i, i < 3, date(days - i));
   }
-  add({ 0: 1, 1: 1, 6: 1, 9: 9, 10: 4, 11: 2 }, 72, 3);
+  add(
+    { 0: 1, 1: 1, 6: 1, 9: 9, 10: 4, 11: 2, 12: 6, 13: 2, 14: 2, 15: 3, 16: 1, 17: 4, 18: 2, 19: 1 },
+    72,
+    3,
+  );
   pay(db, credit(db).debt, 'Havale', date(48));
   add({ 2: 1, 4: 1, 9: 5, 10: 2, 11: 1 }, 27, 3, 1);
   pay(db, 100000, 'Havale', date(18));

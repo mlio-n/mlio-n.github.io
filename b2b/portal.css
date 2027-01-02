@@ -1321,3 +1321,183 @@ body:has(#quick:not([hidden]):not(:empty)) footer {
     content: 'Vira Motor • Örnek sipariş';
   }
 }
+
+/* Product detail and model fitment */
+.sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+dialog.wide {
+  width: min(94vw, 740px);
+}
+.product-info {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 22px;
+  align-items: center;
+}
+.product-info .large {
+  height: 226px;
+  margin: 0;
+  mix-blend-mode: multiply;
+}
+.product-photo {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--paper);
+}
+.data-table {
+  margin: 0;
+  font-size: 14px;
+}
+.data-table > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+.data-table > div + div {
+  border-top: 1px solid #e9eef5;
+}
+.data-table dt,
+.compare dt {
+  color: #506077;
+}
+.data-table dd,
+.compare dd {
+  margin: 0;
+  font-weight: 630;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.detail-extra {
+  grid-column: 1/-1;
+  display: grid;
+  gap: 16px;
+}
+.detail-extra .data-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 30px;
+}
+.detail-extra .data-table > div {
+  border-top: 1px solid #e9eef5;
+}
+.detail-actions {
+  flex-wrap: wrap;
+}
+.detail-actions button {
+  flex: auto;
+}
+.fits {
+  padding: 14px 18px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+.fits label {
+  min-width: min(170px, 100%);
+  flex: 1;
+}
+.fits button {
+  min-height: 44px;
+}
+.compare-top,
+.compare-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.compare-top img {
+  display: block;
+  mix-blend-mode: multiply;
+  width: 100%;
+  height: clamp(94px, 18vh, 160px);
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+.compare-top select {
+  min-width: 0;
+  font-weight: 650;
+}
+.compare-top > div {
+  min-width: 0;
+}
+.compare dl {
+  margin: 12px 0;
+}
+.compare dl > div {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+  border-top: 1px solid #e8ebf1;
+  padding: 9px 6px;
+}
+.compare dt {
+  text-align: center;
+  grid-column: 2;
+  grid-row: 1;
+}
+.compare dd:first-of-type {
+  text-align: left;
+}
+.compare dd {
+  grid-row: 1;
+}
+@media (max-width: 680px) {
+  .product-info {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .product-info .large {
+    height: 145px;
+  }
+  .detail-extra .data-table {
+    grid-template-columns: 1fr;
+  }
+  .product-info .stack {
+    gap: 10px;
+  }
+  .compare-top select,
+  .compare-links .btn {
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+  .compare dl > div {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .compare dt {
+    grid-column: 1/-1;
+    grid-row: 1;
+    font-size: 12px;
+  }
+  .compare dd {
+    grid-row: 2;
+    text-align: center !important;
+  }
+  .fits {
+    padding: 12px;
+    gap: 10px;
+  }
+  .fits label {
+    min-width: 125px;
+  }
+  .fits select {
+    min-width: 0;
+    font-size: 14px;
+  }
+  .fits button {
+    min-height: 34px;
+  }
+}

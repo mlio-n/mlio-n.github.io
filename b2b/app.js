@@ -17,46 +17,36 @@ import {
   deliver,
   service,
   seed,
+  upgrade,
 } from './model.js';
 
 const $ = (s) => document.querySelector(s);
 const modal = $('dialog');
 const main = $('main');
 const key = 'vira:dealer:v1';
-const esc = (s) =>
-  String(s)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
-const money = (n) => n.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' TL';
-const date = (t) =>
-  new Date(t).toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric' });
-const norm = (s) =>
-  s
-    .toLocaleLowerCase('tr')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f\s-]/g, '')
-    .replaceAll('ı', 'i');
-const icon = (name, size = 19) =>
-  `<svg class="icon" width="${size}" height="${size}" aria-hidden="true"><use href="./assets/icons.svg#${name}"></use></svg>`;
-const btn = (action, label, cls = '', desc = '') =>
-  `<button type="button" data-do="${action}" class="${cls}" ${desc ? `aria-label="${esc(desc)}" title="${esc(desc)}"` : ''}>${label}</button>`;
-const ib = (action, i, text, cls = '') => btn(action, icon(i), 'square ' + cls, text);
-const photo = (p, cls = '') => `<img class="${cls}" src="./assets/${p.id}.webp" alt="${p.name}">`;
-const tag = (text, kind = '') => `<span class="tag ${kind}">${text}</span>`;
-const pair = (a, b) => `<div class="row spread"><span>${a}</span><strong>${b}</strong></div>`;
-const box = (s) => `<div class="panel stack">${s}</div>`;
-const empty = (title, s = '') => `<div class="empty">${icon('box', 34)}<h3>${title}</h3>${s}</div>`;
-const link = (page, label, cls = 'btn') => `<a class="${cls}" href="#${page}">${label}</a>`;
-const options = (arr) => arr.map((s, i) => `<option value="${i}">${s}</option>`).join('');
-const submit = (label, extra = '') => `<button type="submit" class="btn primary ${extra}">${label}</button>`;
-const num = (name, label, value, min, max) =>
-  `<label>${label}<input name="${name}" type="number" inputmode="numeric" required step="1" min="${min}" max="${max}" value="${value}"></label>`;
-const field = (name, label, placeholder) =>
-  `<label>${label}<input name="${name}" required maxlength="60" placeholder="${placeholder}" autocomplete="off"></label>`;
-const form = (action, body, label) =>
-  `<form data-form="${action}" class="stack">${body}${submit(label)}</form>`;
+import {
+  esc,
+  money,
+  date,
+  icon,
+  btn,
+  ib,
+  photo,
+  tag,
+  pair,
+  box,
+  empty,
+  link,
+  options,
+  submit,
+  num,
+  field,
+  form,
+  selectOptions,
+  statTable,
+} from './ui.js';
+import { comparison, productInfo } from './product-view.js';
+import { models, spares, matchesFor, normalize as norm, catalogRows } from './products.js';
 const status = (o) => tag(stages[o.stage], ['amber', '', '', 'green', 'red', 'red'][o.stage]);
 const getOrder = (id) => db.orders.find((o) => o.id === +id);
 const getBike = (vin) => db.bikes.find((b) => b.vin === vin);
@@ -73,7 +63,7 @@ try {
 } catch {
   storageOK = false;
 }
-db ??= seed();
+db = upgrade(db ?? seed());
 function save() {
   try {
     localStorage.setItem(key, JSON.stringify(db));
@@ -88,7 +78,8 @@ function toast(text) {
   el.textContent = text;
   toastTimer = setTimeout(() => (el.textContent = ''), 3500);
 }
-function show(title, html) {
+function show(title, html, wide = false) {
+  modal.classList.toggle('wide', wide);
   $('#toast').textContent = '';
   modal.innerHTML = `<div class="dialog-head row spread"><h2 id="title">${title}</h2>${ib('close', 'x', 'Kapat')}</div><div class="body stack">${html}<p class="error" role="alert"></p></div>`;
   if (!modal.open) modal.showModal();
@@ -101,7 +92,16 @@ function go(page) {
   else location.hash = page;
 }
 
-const fresh = () => ({ cat: 'Tümü', search: '', stock: false, cc: '', sort: '', view: 'grid' });
+const fresh = () => ({
+  cat: 'Tümü',
+  search: '',
+  stock: false,
+  cc: '',
+  model: '',
+  type: '',
+  sort: '',
+  view: 'grid',
+});
 let filter = fresh(),
   tab = 0,
   query = '';
@@ -171,27 +171,22 @@ function results() {
     : '';
   quickCart();
   const f = filter;
-  const shown = products.filter(
-    (p) =>
-      (f.cat === 'Tümü' ||
-        f.cat === p.category ||
-        (f.cat === 'Favorilerim' && db.favorites.includes(p.id))) &&
-      (!f.stock || db.stock[p.id]) &&
-      (!f.cc || p.cc === +f.cc) &&
-      norm([p.name, p.type, p.color, p.sku, p.category, p.cc + ' cc'].join(' ')).includes(norm(f.search)),
-  );
-  if (f.sort)
-    shown.sort((a, b) =>
-      f.sort === 'stock'
-        ? db.stock[b.id] - db.stock[a.id]
-        : (a.price - b.price) * (f.sort === 'asc' ? 1 : -1),
-    );
+  const shown = catalogRows(f, db);
+  const groups = [...new Set(spares.map((p) => p.type))];
+  const partControls =
+    f.cat === 'Yedek parça'
+      ? `<div class="fits row">
+   <label>Motor modeli<select id="match-model">${selectOptions([['', 'Tüm modeller'], ...models.map((p) => [p.id, p.name])], f.model)}</select></label>
+   <label>Parça grubu<select id="match-type">${selectOptions([['', 'Tüm gruplar'], ...groups.map((g) => [g, g])], f.type)}</select></label>
+   ${f.model !== '' ? btn('product:' + f.model, 'Modeli incele ' + icon('arrow-right', 16), 'row text') : ''}
+  </div>`
+      : '';
   $('#controls').innerHTML =
     `<div class="toolbar row spread"><div class="tabs row">${['Tümü', 'Motosiklet', 'Scooter', 'Yedek parça', 'Favorilerim'].map((s, i) => btn('cat:' + s, (i === 4 ? icon('heart', 16) : '') + s, f.cat === s ? 'selected' : '')).join('')}</div>
     <div class="row actions">${btn('filter', icon('sliders-horizontal', 16) + 'Filtrele' + (f.stock || f.cc ? ' •' : ''), 'btn')}
     <label class="sort row">${icon('arrow-up-down', 16)}<select id="sort" aria-label="Sıralama"><option value="">Sırala</option><option value="asc">Artan fiyat</option><option value="desc">Azalan fiyat</option><option value="stock">Stok adedi</option></select></label>
     <div class="views row">${ib('grid', 'grid-2x2', 'Kart görünümü', f.view === 'grid' ? 'selected' : '')}${ib('list', 'list', 'Liste görünümü', f.view === 'list' ? 'selected' : '')}</div></div></div>
-    ${f.search || f.cc || f.stock ? `<div class="row summary">${[esc(f.search), f.cc ? f.cc + ' cc' : '', f.stock ? 'Stokta olanlar' : ''].filter(Boolean).join(' · ')}${btn('clear', 'Temizle ' + icon('x', 15), 'text row')}</div>` : ''}`;
+    ${partControls}${f.search || f.cc || f.stock || f.model !== '' || f.type ? `<div class="row summary">${[esc(f.search), f.cc ? f.cc + ' cc' : '', f.stock ? 'Stokta olanlar' : ''].filter(Boolean).join(' · ')}${btn('clear', 'Temizle ' + icon('x', 15), 'text row')}</div>` : ''}`;
   $('#sort').value = f.sort;
   const selected = $('.tabs .selected');
   selected.parentElement.scrollLeft = selected.offsetLeft - selected.parentElement.offsetLeft - 45;
@@ -228,12 +223,10 @@ function card(p) {
   </article>`;
 }
 function details(p) {
-  show(
-    p.name,
-    `${photo(p, 'large')}${pair(p.sku, availability(p.id))}${pair('Sınıf', p.type)}${pair(p.cc ? 'Renk' : 'Uyum', p.color)}${p.cc ? pair('Motor hacmi', p.cc + ' cc') : ''}
-    ${pair('Bayi fiyatı', money(p.price) + ' + KDV')}${pair('KDV dahil', money(p.price * 1.2))}
-    ${p.cc ? '<p>3 veya daha fazla motosiklette sepette %5 ek iskonto uygulanır.</p>' : ''}${addButton(p)}`,
-  );
+  show(p.name, productInfo(p, availability, addButton, db.parts), true);
+}
+function compare(first, second) {
+  show('Model karşılaştırma', comparison(products[first], products[second], availability), true);
 }
 function breakdown(b) {
   return `<div class="bill stack">${pair('Ara toplam', money(b.list))}${b.discount ? pair('Kampanya iskontosu (%5)', '− ' + money(b.discount)) : ''}
@@ -451,7 +444,7 @@ function bike(b) {
     content += form(
       'reserve:' + b.vin,
       field('customer', 'Örnek müşteri', 'Örn. Can Yılmaz') +
-        num('price', 'Satış bedeli (KDV dahil, TL)', Math.round(b.cost * 1.5), 1, 10000000) +
+        num('price', 'Satış bedeli (KDV dahil, TL)', p.retail, 1, 10000000) +
         num('deposit', 'Kapora (TL)', 0, 0, 10000000),
       'Rezervasyon oluştur',
     );
@@ -493,8 +486,9 @@ function bike(b) {
           'service:' + b.vin,
           num('km', 'Kilometre', '', b.services[0]?.km || 0, 999999) +
             field('issue', 'Servis işlemi', 'Örn. Periyodik bakım') +
-            `<label>Kullanılan parça<select name="part"><option value="">Parça kullanılmadı</option>${products
-              .filter((p) => !p.cc)
+            `<label>Kullanılan parça<select name="part"><option value="">Parça kullanılmadı</option>${matchesFor(
+              b.id,
+            )
               .map(
                 (p) =>
                   `<option value="${p.id}" ${db.parts[b.branch][p.id] ? '' : 'disabled'}>${p.name} (stok ${db.parts[b.branch][p.id]})</option>`,
@@ -618,13 +612,16 @@ function click(action) {
         'Filtrele',
         form(
           'filters',
-          `<label>Motor hacmi<select name="cc"><option value="">Tümü</option>${[50, 125, 250, 300, 450].map((n) => `<option value="${n}" ${+filter.cc === n ? 'selected' : ''}>${n} cc</option>`).join('')}</select></label>
+          `${filter.cat === 'Yedek parça' ? '' : `<label>Motor hacmi<select name="cc"><option value="">Tümü</option>${[50, 125, 250, 300, 450].map((n) => `<option value="${n}" ${+filter.cc === n ? 'selected' : ''}>${n} cc</option>`).join('')}</select></label>`}
       <label class="row"><input type="checkbox" name="stock" ${filter.stock ? 'checked' : ''}> Yalnızca stoktakiler</label>`,
           'Uygula',
         ) + btn('clear', 'Tüm filtreleri temizle', 'text'),
       );
     case 'cat':
       filter.cat = id;
+      filter.cc = '';
+      filter.model = '';
+      filter.type = '';
       results();
       return;
     case 'grid':
@@ -645,6 +642,21 @@ function click(action) {
       save();
       results();
       return;
+    case 'fit':
+      filter = { ...fresh(), cat: 'Yedek parça', model: id };
+      modal.close();
+      header();
+      results();
+      $('#catalog').scrollIntoView();
+      return;
+    case 'compare': {
+      const base = products[id];
+      const other =
+        models.find((m) => m.id !== base.id && m.cc === base.cc) ??
+        models.find((m) => m.id !== base.id && m.type === base.type) ??
+        models[0];
+      return compare(id, other.id);
+    }
     case 'product':
       return details(products[id]);
     case 'add':
@@ -747,7 +759,7 @@ function submitForm(el) {
       requestAnimationFrame(() => $('#catalog')?.scrollIntoView());
       return;
     case 'filters':
-      filter.cc = f.cc;
+      filter.cc = f.cc || '';
       filter.stock = !!f.stock;
       modal.close();
       results();
@@ -820,6 +832,15 @@ document.addEventListener('submit', (e) => {
 document.addEventListener('change', (e) => {
   const el = e.target;
   if (el.name === 'branch') draft.branch = el.value;
+  if (el.id === 'compare-0' || el.id === 'compare-1') {
+    compare($('#compare-0').value, $('#compare-1').value);
+    document.getElementById(el.id).focus({ preventScroll: true });
+  }
+  if (el.id === 'match-model' || el.id === 'match-type') {
+    filter[el.id === 'match-model' ? 'model' : 'type'] = el.value;
+    results();
+    document.getElementById(el.id).focus({ preventScroll: true });
+  }
   if (el.id === 'sort') {
     filter.sort = el.value;
     results();
@@ -865,7 +886,7 @@ window.addEventListener('hashchange', () => {
 window.addEventListener('storage', (e) => {
   if (e.key === key && e.newValue) {
     draft.note = '';
-    db = JSON.parse(e.newValue);
+    db = upgrade(JSON.parse(e.newValue));
     modal.close();
     render();
     toast('Başka bir sekmedeki değişiklikler yüklendi.');
